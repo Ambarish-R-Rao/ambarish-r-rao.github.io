@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Step-by-Step Integer Multiplication & Bracket Rule Trainer</title>
+<style>
+  :root {
+    --bg: #FAF9F6;
+    --surface: #FFFFFF;
+    --text: #1E293B;
+    --text-muted: #475569;
+    --border: #CBD5E1;
+    --primary: #1D4ED8;
+    --primary-hover: #1E40AF;
+    --primary-soft: #EFF6FF;
+    --num1-bg: #DBEAFE;
+    --num1-text: #1E3A8A;
+    --num1-border: #93C5FD;
+    --num2-bg: #FEF3C7;
+    --num2-text: #78350F;
+    --num2-border: #FCD34D;
+    --sign-bg: #ECFDF5;
+    --sign-text: #065F46;
+    --sign-border: #6EE7B7;
+    --ans-bg: #F3E8FF;
+    --ans-text: #581C87;
+    --ans-border: #C4B5FD;
+    --danger-soft: #FFF1F2;
+    --danger-text: #881337;
+    --danger-border: #FECDD3;
+    --radius: 14px;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-math: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app-shell {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px 16px 48px 16px;
+  }
+
+  /* Header */
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .brand p {
+    margin: 2px 0 0 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .stats-pill-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Controls Strip */
+  .controls-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  button {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    min-height: 48px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  button:hover:not(:disabled) {
+    background: #F1F5F9;
+  }
+
+  button:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  button.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+  }
+
+  button.btn-primary:hover:not(:disabled) {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+  }
+
+  button.btn-sm {
+    min-height: 40px;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+  }
+
+  button.btn-toggle.active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  /* Progress Rail */
+  .progress-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  /* Problem Banner */
+  .problem-banner {
+    background: var(--surface);
+    border: 2px solid var(--text);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+
+  .problem-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .problem-statement {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  /* Color-Coded Tokens */
+  .tok {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 8px;
+    font-family: var(--font-math);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    border: 2px solid transparent;
+    line-height: 1.3;
+  }
+
+  .tok-a {
+    background: var(--num1-bg);
+    color: var(--num1-text);
+    border-color: var(--num1-border);
+  }
+
+  .tok-b {
+    background: var(--num2-bg);
+    color: var(--num2-text);
+    border-color: var(--num2-border);
+  }
+
+  .tok-sign {
+    background: var(--sign-bg);
+    color: var(--sign-text);
+    border-color: var(--sign-border);
+  }
+
+  .tok-ans {
+    background: var(--ans-bg);
+    color: var(--ans-text);
+    border-color: var(--ans-border);
+  }
+
+  .tok-op {
+    background: #F1F5F9;
+    color: #0F172A;
+    border-color: #CBD5E1;
+  }
+
+  /* Audit Trail (Solved So Far) */
+  .audit-trail {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .audit-heading {
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin: 4px 0 2px 2px;
+  }
+
+  .completed-step {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-left: 5px solid #94A3B8;
+    border-radius: 10px;
+    padding: 10px 14px;
+    opacity: 0.88;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+  }
+
+  .completed-step-title {
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .completed-step-result {
+    font-family: var(--font-math);
+    font-weight: 800;
+    color: var(--text);
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 8px;
+  }
+
+  /* Active Step Card */
+  .step-card {
+    background: var(--surface);
+    border: 2px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    animation: gentleIn 0.2s ease;
+  }
+
+  @keyframes gentleIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .step-badge {
+    display: inline-block;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid #BFDBFE;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rule-chip {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #334155;
+    background: #F1F5F9;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .step-title {
+    margin: 4px 0 8px 0;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .what-we-do {
+    margin: 0 0 16px 0;
+    font-size: 1.05rem;
+    color: var(--text);
+    font-weight: 600;
+    background: #F8FAFC;
+    border-left: 4px solid var(--primary);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+  }
+
+  /* Visual Math Stage */
+  .math-stage {
+    background: #F8FAFC;
+    border: 2px dashed #CBD5E1;
+    border-radius: 12px;
+    padding: 18px 16px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  .math-big {
+    font-family: var(--font-math);
+    font-size: 1.45rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  .sub-arrow {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    margin: 6px 0;
+    font-weight: 800;
+  }
+
+  /* Workbook Note & Bracket Examples (from 002 PDF) */
+  .note-callout {
+    background: #FFFFFF;
+    border: 2px solid var(--sign-border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 4px auto;
+    max-width: 560px;
+    text-align: left;
+  }
+
+  .note-tag {
+    display: inline-block;
+    background: var(--sign-bg);
+    color: var(--sign-text);
+    border: 1px solid var(--sign-border);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+
+  .note-text {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .examples-table {
+    width: 100%;
+    max-width: 540px;
+    margin: 6px auto 0 auto;
+    border-collapse: collapse;
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 1rem;
+  }
+
+  .examples-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .examples-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .examples-table .ex-arrow {
+    text-align: center;
+    color: var(--primary);
+    font-weight: 900;
+    width: 36px;
+  }
+
+  .examples-table .ex-expr {
+    font-family: var(--font-math);
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 1.08rem;
+  }
+
+  .pdf-underline {
+    display: inline-block;
+    border-bottom: 3px solid var(--primary);
+    padding-bottom: 2px;
+  }
+
+  .compare-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .compare-pill {
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-family: var(--font-math);
+    font-weight: 800;
+    font-size: 1.05rem;
+    border: 2px solid transparent;
+  }
+
+  .compare-avoid {
+    background: var(--danger-soft);
+    color: var(--danger-text);
+    border-color: var(--danger-border);
+  }
+
+  .compare-clean {
+    background: var(--sign-bg);
+    color: var(--sign-text);
+    border-color: var(--sign-border);
+  }
+
+  /* Sign Matrix Table */
+  .sign-rule-box {
+    display: inline-grid;
+    grid-template-columns: auto auto auto auto auto;
+    align-items: center;
+    gap: 10px;
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 8px auto;
+  }
+
+  .rule-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.2;
+    font-weight: 800;
+    font-size: 1rem;
+  }
+
+  .rule-stack small {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* Vertical Multiplication Column (like the PDF 8 / x5 = 40) */
+  .vert-mult {
+    display: inline-grid;
+    grid-template-columns: 36px 56px;
+    justify-content: center;
+    font-family: var(--font-math);
+    font-size: 1.9rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 24px;
+    margin: 6px auto;
+    text-align: right;
+  }
+
+  .vert-mult .vm-row-op {
+    border-bottom: 3px solid var(--text);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+
+  .vert-mult .vm-ans {
+    color: var(--primary);
+    padding-top: 2px;
+  }
+
+  /* Repeated Addition Chips */
+  .rep-add-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .add-chip {
+    background: #FFFFFF;
+    border: 2px solid var(--num1-border);
+    color: var(--num1-text);
+    font-family: var(--font-math);
+    font-weight: 800;
+    font-size: 1.2rem;
+    padding: 6px 12px;
+    border-radius: 8px;
+  }
+
+  .add-plus {
+    font-family: var(--font-math);
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--text-muted);
+  }
+
+  /* Boxed Final Answer */
+  .boxed-answer {
+    display: inline-block;
+    border: 3px solid var(--text);
+    background: var(--ans-bg);
+    color: var(--ans-text);
+    font-family: var(--font-math);
+    font-size: 1.85rem;
+    font-weight: 900;
+    padding: 6px 18px;
+    border-radius: 8px;
+    margin: 0 4px;
+  }
+
+  /* Active Recall Input Zone */
+  .checkpoint-box {
+    background: #FFFBEB;
+    border: 2px solid #FCD34D;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+
+  .checkpoint-q {
+    font-weight: 800;
+    margin: 0 0 10px 0;
+    color: #78350F;
+    font-size: 1rem;
+  }
+
+  .choice-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .choice-btn {
+    flex: 1 1 130px;
+    background: #FFFFFF;
+    border: 2px solid #CBD5E1;
+    color: var(--text);
+    font-family: var(--font-math);
+    font-weight: 800;
+  }
+
+  .choice-btn.correct {
+    background: var(--sign-bg);
+    border-color: #10B981;
+    color: var(--sign-text);
+  }
+
+  .choice-btn.wrong {
+    background: var(--danger-soft);
+    border-color: var(--danger-border);
+    color: var(--danger-text);
+  }
+
+  .input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .ans-input {
+    width: 140px;
+    min-height: 48px;
+    font-family: var(--font-math);
+    font-size: 1.25rem;
+    font-weight: 800;
+    padding: 8px 12px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    text-align: center;
+    background: #FFFFFF;
+    color: var(--text);
+  }
+
+  .ans-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #BFDBFE;
+  }
+
+  .feedback-msg {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .feedback-ok {
+    background: var(--sign-bg);
+    color: var(--sign-text);
+    border: 1px solid var(--sign-border);
+  }
+
+  .feedback-hint {
+    background: var(--danger-soft);
+    color: var(--danger-text);
+    border: 1px solid var(--danger-border);
+  }
+
+  /* Collapsible Why & Hint */
+  .helper-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .info-panel {
+    background: #F1F5F9;
+    border-left: 4px solid #64748B;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .hint-panel {
+    background: #FEF3C7;
+    border-left: 4px solid #D97706;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    color: #78350F;
+    margin-bottom: 12px;
+  }
+
+  /* Navigation Footer */
+  .nav-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .nav-footer button {
+    min-width: 140px;
+  }
+
+  /* Summary Card */
+  .summary-card {
+    background: var(--surface);
+    border: 2px solid #10B981;
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    text-align: center;
+    margin-top: 12px;
+    animation: gentleIn 0.25s ease;
+  }
+
+  .summary-card h2 {
+    margin: 0 0 6px 0;
+    color: #065F46;
+    font-size: 1.5rem;
+  }
+
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+
+  .summary-table th, .summary-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .summary-table th {
+    background: #F8FAFC;
+    color: var(--text-muted);
+    font-weight: 800;
+    width: 34%;
+  }
+
+  .summary-table td {
+    font-family: var(--font-math);
+    font-weight: 700;
+  }
+
+  /* Teacher Settings Drawer */
+  .settings-drawer {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    font-size: 0.92rem;
+  }
+
+  .settings-drawer h3 {
+    margin: 0 0 8px 0;
+    font-size: 1rem;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* Accessibility & Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .app-shell { padding: 12px 10px 40px 10px; }
+    .step-card { padding: 14px; }
+    .problem-statement { font-size: 1.25rem; }
+    .math-big { font-size: 1.2rem; }
+    .nav-footer button { flex: 1 1 45%; min-width: 0; }
+    .sign-rule-box { gap: 6px; padding: 10px 10px; }
+    .examples-table td { padding: 7px 8px; font-size: 0.92rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <header class="top-bar">
+    <div class="brand">
+      <h1>Integer Multiplication Trainer</h1>
+      <p>One tiny step at a time. Bracket rule included. No timers.</p>
+    </div>
+    <div class="stats-pill-row">
+      <div class="stat-pill" id="stat-completed">Completed: 0</div>
+      <div class="stat-pill" id="stat-streak">Streak: 0</div>
+    </div>
+  </header>
+
+  <div class="controls-strip">
+    <div class="btn-group">
+      <button type="button" id="btn-mode-guided" class="btn-sm btn-toggle active">Guided Walkthrough</button>
+      <button type="button" id="btn-mode-practice" class="btn-sm btn-toggle">Active Recall</button>
+    </div>
+    <div class="btn-group">
+      <button type="button" id="btn-settings-toggle" class="btn-sm">Teacher Info</button>
+      <button type="button" id="btn-new-top" class="btn-sm btn-primary">New Numbers</button>
+    </div>
+  </div>
+
+  <div id="settings-drawer" class="settings-drawer hidden">
+    <h3>Active Number Rules (Editable in CONFIG)</h3>
+    <p style="margin: 0 0 6px 0;">
+      <strong>Range:</strong> Integers from <code>-10</code> to <code>+10</code> (including -10 and +10).<br>
+      <strong>Excluded values:</strong> <code>0</code>, <code>1</code>, and <code>-1</code> are strictly excluded from both numbers.<br>
+      <strong>Valid Pool:</strong> <code>[-10, -9, -8, -7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7, 8, 9, 10]</code> (18 numbers each, 324 unique pairs).<br>
+      <strong>Total Micro-Steps:</strong> 17 steps (all 11 foundation steps + 6 bracket-rule &amp; negative-notation micro-steps).
+    </p>
+    <p style="margin: 0; color: var(--text-muted); font-size: 0.85rem;">
+      Tip: To change ranges later, open this HTML file in any text editor and update the <code>CONFIG</code> block at the top of the <code>&lt;script&gt;</code> tag.
+    </p>
+  </div>
+
+  <div class="progress-card">
+    <div class="progress-meta">
+      <span id="progress-text">Step 1 of 17</span>
+      <span id="progress-pct">6%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <section class="problem-banner" aria-label="Current Problem">
+    <div class="problem-label">Your Question</div>
+    <div class="problem-statement" id="problem-statement">Loading...</div>
+  </section>
+
+  <section id="audit-trail" class="audit-trail hidden" aria-label="Completed steps so far">
+    <div class="audit-heading">Solved So Far (Keep Checking Your Path)</div>
+    <div id="audit-list"></div>
+  </section>
+
+  <main id="active-step-area"></main>
+
+  <section id="summary-area" class="hidden"></section>
+</div>
+
+<script>
+/* =====================================================================
+ * CONFIG: Adjust ranges, exclusions, and default mode here.
+ * ===================================================================== */
+const CONFIG = {
+  minVal: -10,
+  maxVal: 10,
+  excludedValues: [0, 1, -1],
+  defaultMode: 'guided', // 'guided' or 'practice'
+  storageKey: 'offline_int_mult_trainer_v1'
+};
+
+/* =====================================================================
+ * MATH ENGINE: Clean sampling, sign & bracket helpers, zero precision bugs
+ * ===================================================================== */
+const MathEngine = {
+  getValidPool() {
+    const pool = [];
+    for (let i = CONFIG.minVal; i <= CONFIG.maxVal; i++) {
+      if (!CONFIG.excludedValues.includes(i)) {
+        pool.push(i);
+      }
+    }
+    return pool;
+  },
+
+  generatePair() {
+    const pool = this.getValidPool();
+    // Bounded rejection sampling loop for safety
+    for (let attempt = 0; attempt < 500; attempt++) {
+      const a = pool[Math.floor(Math.random() * pool.length)];
+      const b = pool[Math.floor(Math.random() * pool.length)];
+      if (
+        a >= CONFIG.minVal && a <= CONFIG.maxVal &&
+        b >= CONFIG.minVal && b <= CONFIG.maxVal &&
+        !CONFIG.excludedValues.includes(a) &&
+        !CONFIG.excludedValues.includes(b)
+      ) {
+        return { a, b };
+      }
+    }
+    // Safe deterministic fallback matching 002 PDF example
+    return { a: 8, b: -5 };
+  },
+
+  formatSigned(n) {
+    return n > 0 ? `+${n}` : `${n}`;
+  },
+
+  signWord(n) {
+    return n < 0 ? 'Negative' : 'Positive';
+  },
+
+  signSymbol(n) {
+    return n < 0 ? '−' : '+';
+  },
+
+  wrapIfNeg(n) {
+    return n < 0 ? `(${n})` : `${n}`;
+  },
+
+  buildSteps(a, b) {
+    const absA = Math.abs(a);
+    const absB = Math.abs(b);
+    const productAbs = absA * absB;
+    const finalAns = a * b;
+    const signA = this.signWord(a);
+    const signB = this.signWord(b);
+    const sameSign = (a < 0 && b < 0) || (a > 0 && b > 0);
+    const finalSignWord = sameSign ? 'Positive' : 'Negative';
+    const finalSignSym = sameSign ? '+' : '−';
+    const finalFormatted = `${finalAns}`;
+
+    const aDisp = this.wrapIfNeg(a);
+    const bDisp = this.wrapIfNeg(b);
+    const hasNeg = a < 0 || b < 0;
+    const cleanExpr = `${aDisp} × ${bDisp}`;
+    const rawExpr = `${a} × ${b}`;
+
+    // Build repeated addition pieces (add absA, absB times)
+    const repeatTerms = [];
+    for (let i = 0; i < absB; i++) {
+      repeatTerms.push(absA);
+    }
+    const repeatChipsHTML = repeatTerms
+      .map((val) => `<span class="add-chip">${val}</span>`)
+      .join('<span class="add-plus">+</span>');
+
+    // Step 8 bracketed-expression checkpoint options (guaranteed distinct for all 4 sign cases)
+    let step8Options = [];
+    let step8Misconceptions = {};
+    if (a > 0 && b < 0) {
+      step8Options = [
+        { label: `${a} × ${b}`, value: 'noBracket' },
+        { label: cleanExpr, value: 'right' },
+        { label: `(${a}) × ${b}`, value: 'wrongBracket' }
+      ];
+      step8Misconceptions = {
+        noBracket: `Careful! ${b} is negative, so it must sit inside a bracket: ${bDisp}. That keeps × and − from bumping into each other.`,
+        wrongBracket: `Look closely! ${a} is positive (no bracket needed), while ${b} is negative (needs a bracket).`
+      };
+    } else if (a < 0 && b > 0) {
+      step8Options = [
+        { label: `${a} × ${b}`, value: 'noBracket' },
+        { label: `${a} × (${b})`, value: 'wrongBracket' },
+        { label: cleanExpr, value: 'right' }
+      ];
+      step8Misconceptions = {
+        noBracket: `Careful! ${a} is negative, so our workbook rule says to put it inside a bracket: ${aDisp}.`,
+        wrongBracket: `Look closely! ${a} is the negative number (needs a bracket), while ${b} is positive (no bracket needed).`
+      };
+    } else if (a < 0 && b < 0) {
+      step8Options = [
+        { label: `${a} × ${b}`, value: 'noBracket' },
+        { label: cleanExpr, value: 'right' },
+        { label: `${aDisp} × ${b}`, value: 'oneBracket' }
+      ];
+      step8Misconceptions = {
+        noBracket: `Both ${a} and ${b} are negative! Each negative number needs its own bracket.`,
+        oneBracket: `Almost there! You wrapped ${a}, but ${b} is negative too—so ${b} also goes inside a bracket: ${bDisp}.`
+      };
+    } else {
+      step8Options = [
+        { label: `${a} × (-${b})`, value: 'extraMinus' },
+        { label: cleanExpr, value: 'right' },
+        { label: `(${a}) × (${b})`, value: 'extraBracket' }
+      ];
+      step8Misconceptions = {
+        extraMinus: `Careful! Both ${a} and ${b} are positive in this question—do not add a minus sign.`,
+        extraBracket: `Brackets are only needed for negative numbers. Because both ${a} and ${b} are positive, write them plain: ${cleanExpr}.`
+      };
+    }
+
+    // Step 16 boxed-equation checkpoint options (guaranteed distinct for all 324 pairs, including 2 × 2)
+    let step16Options = [];
+    let step16Misconceptions = {};
+    if (hasNeg) {
+      step16Options = [
+        { label: `${cleanExpr} = ${-finalAns}`, value: 'wrongSign' },
+        { label: `${cleanExpr} = ${finalFormatted}`, value: 'right' },
+        { label: `${rawExpr} = ${finalFormatted}`, value: 'noBracket' }
+      ];
+      step16Misconceptions = {
+        wrongSign: `Check the sign rule from Step 9! ${signA} × ${signB} = ${finalSignWord}, so the answer must be ${finalFormatted}.`,
+        noBracket: `Your answer ${finalFormatted} is right, but remember the bracket rule from Step 4: put every negative number inside a bracket (${cleanExpr}).`
+      };
+    } else {
+      const addTrap = (a + b !== finalAns) ? (a + b) : (finalAns + a);
+      step16Options = [
+        { label: `${cleanExpr} = ${-finalAns}`, value: 'wrongSign' },
+        { label: `${cleanExpr} = ${finalFormatted}`, value: 'right' },
+        { label: `${cleanExpr} = ${addTrap}`, value: 'wrongVal' }
+      ];
+      step16Misconceptions = {
+        wrongSign: `Check Step 9! Positive × Positive always gives a Positive answer (${finalFormatted}).`,
+        wrongVal: `Check Step 14! ${absA} × ${absB} = ${productAbs}, not ${addTrap}.`
+      };
+    }
+
+    return [
+      {
+        id: 1,
+        title: 'Read the Question Carefully',
+        ruleName: 'Understanding "Product"',
+        whatWeDo: 'Find the two numbers and remember that "product" means multiply.',
+        visualHTML: `
+          <div class="math-big">
+            Find the <strong>product</strong> of
+            <span class="tok tok-a">${a}</span> and <span class="tok tok-b">${b}</span>
+          </div>
+          <div class="sub-arrow">↓ &nbsp; "product" means × (multiply) &nbsp; ↓</div>
+          <div class="math-big">
+            <span class="tok tok-a">${a}</span>
+            <span class="tok tok-op">×</span>
+            <span class="tok tok-b">${b}</span>
+            = ?
+          </div>
+        `,
+        summaryResult: `Product of ${a} and ${b} → multiply (×)`,
+        whyItWorks: 'In mathematics, "product" is always the name for the answer when you multiply two numbers together. It never means add or subtract.',
+        checkpoint: {
+          type: 'choice',
+          question: 'What math operation does the word "product" tell us to do?',
+          options: [
+            { label: 'Multiply (×)', value: 'mult' },
+            { label: 'Add (+)', value: 'add' },
+            { label: 'Subtract (−)', value: 'sub' }
+          ],
+          correctValue: 'mult',
+          misconceptions: {
+            add: 'Close! Adding gives the "sum". "Product" means multiply (×).',
+            sub: 'Subtracting gives the "difference". "Product" means multiply (×).'
+          },
+          hints: [
+            'Think about the four words: sum (+), difference (−), product (×), quotient (÷).',
+            'We are working on multiplication today.',
+            'The answer is Multiply (×).'
+          ]
+        }
+      },
+      {
+        id: 2,
+        title: 'Check the Sign of the First Number',
+        ruleName: 'Sign Identification',
+        whatWeDo: `Look in front of ${a} to see if it is Positive or Negative.`,
+        visualHTML: `
+          <div class="math-big">
+            First number: <span class="tok tok-a">${a}</span>
+          </div>
+          <div class="sub-arrow">↓</div>
+          <div class="math-big">
+            ${a < 0
+              ? `It has a minus sign (<strong>−</strong>) in front → <span class="tok tok-sign">Negative number</span>`
+              : `It has no minus sign in front → <span class="tok tok-sign">Positive number</span>`
+            }
+          </div>
+        `,
+        summaryResult: `${a} is ${signA}`,
+        whyItWorks: 'A number with a minus sign (−) in front is less than zero (Negative). If there is no sign in front, it is greater than zero (Positive).',
+        checkpoint: {
+          type: 'choice',
+          question: `What kind of number is ${a}?`,
+          options: [
+            { label: 'Negative number (−)', value: 'Negative' },
+            { label: 'Positive number (+)', value: 'Positive' }
+          ],
+          correctValue: signA,
+          misconceptions: {
+            [a < 0 ? 'Positive' : 'Negative']: a < 0
+              ? `Look carefully at the left side of ${a}. There is a minus sign (−), so it is Negative.`
+              : `There is no minus sign in front of ${a}. Numbers without a minus sign are Positive.`
+          },
+          hints: [
+            'Look right before the digit. Do you see a little dash (−)?',
+            a < 0 ? 'Yes, there is a (−) sign, which means Negative.' : 'No minus sign means Positive.',
+            `The first number ${a} is ${signA}.`
+          ]
+        }
+      },
+      {
+        id: 3,
+        title: 'Check the Sign of the Second Number',
+        ruleName: 'Sign Identification',
+        whatWeDo: `Look in front of ${b} to see if it is Positive or Negative.`,
+        visualHTML: `
+          <div class="math-big">
+            Second number: <span class="tok tok-b">${b}</span>
+          </div>
+          <div class="sub-arrow">↓</div>
+          <div class="math-big">
+            ${b < 0
+              ? `It has a minus sign (<strong>−</strong>) in front → <span class="tok tok-sign">Negative number</span>`
+              : `It has no minus sign in front → <span class="tok tok-sign">Positive number</span>`
+            }
+          </div>
+        `,
+        summaryResult: `${b} is ${signB}`,
+        whyItWorks: 'Every number we multiply carries its own sign. Checking them one by one keeps your brain calm and stops silly mistakes.',
+        checkpoint: {
+          type: 'choice',
+          question: `What kind of number is ${b}?`,
+          options: [
+            { label: 'Negative number (−)', value: 'Negative' },
+            { label: 'Positive number (+)', value: 'Positive' }
+          ],
+          correctValue: signB,
+          misconceptions: {
+            [b < 0 ? 'Positive' : 'Negative']: b < 0
+              ? `Look to the left of ${b}. That minus sign (−) makes it Negative.`
+              : `There is no minus sign in front of ${b}, so it is Positive.`
+          },
+          hints: [
+            'Check if there is a minus sign (−) directly in front of the second number.',
+            b < 0 ? 'There is a (−) sign in front.' : 'There is no (−) sign in front.',
+            `The second number ${b} is ${signB}.`
+          ]
+        }
+      },
+      {
+        id: 4,
+        title: 'Learn the Bracket Rule for Negative Numbers',
+        ruleName: 'Workbook Note: Negative Brackets',
+        whatWeDo: 'Remember: in multiplication, always place any negative number inside a bracket ( ).',
+        visualHTML: `
+          <div class="note-callout">
+            <span class="note-tag">Workbook Note</span>
+            <p class="note-text">
+              When in multiplication, represent a <strong>negative number</strong> inside a <strong>bracket</strong> <code>( )</code>.
+            </p>
+          </div>
+          <div class="sub-arrow">↓ &nbsp; How each type of number looks &nbsp; ↓</div>
+          <div class="math-big" style="font-size:1.18rem;">
+            Positive number → stays plain (example: <span class="tok tok-a">8</span>)<br>
+            Negative number → goes inside a bracket (example: <span class="tok tok-b">(-5)</span>)
+          </div>
+        `,
+        summaryResult: 'Negative numbers go inside brackets ( )',
+        whyItWorks: 'Putting a bracket around a negative number builds a neat wall around its minus sign (−). That way, the multiply sign (×) and minus sign (−) never crash into each other.',
+        checkpoint: {
+          type: 'choice',
+          question: 'When writing multiplication, which kind of number must go inside a bracket ( )?',
+          options: [
+            { label: 'Positive number (+)', value: 'Positive' },
+            { label: 'Negative number (−)', value: 'Negative' },
+            { label: 'No numbers ever need brackets', value: 'None' }
+          ],
+          correctValue: 'Negative',
+          misconceptions: {
+            Positive: 'Positive numbers have no minus sign to protect, so they stay plain. Put the bracket around a negative number.',
+            None: 'Read the Workbook Note box above: a negative number must be placed inside a bracket during multiplication.'
+          },
+          hints: [
+            'Re-read the green Workbook Note box in the center of the card.',
+            'Which sign can clash with the multiply sign ×? The minus sign (−)!',
+            'Always put a Negative number (−) inside a bracket.'
+          ]
+        }
+      },
+      {
+        id: 5,
+        title: 'Study the 5 Workbook Bracket Examples',
+        ruleName: 'Bracket Pattern Gallery',
+        whatWeDo: 'Scan all 5 examples to see how every negative number sits safely inside a bracket.',
+        visualHTML: `
+          <div style="font-size:0.95rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">
+            For example (Notice where the brackets go!):
+          </div>
+          <table class="examples-table" aria-label="Five bracket rule examples">
+            <tr>
+              <td>1. Product of <strong>6</strong> and <strong>-11</strong></td>
+              <td class="ex-arrow">⇒</td>
+              <td class="ex-expr">6 × <span class="tok tok-sign">(-11)</span></td>
+            </tr>
+            <tr>
+              <td>2. Product of <strong>-2</strong> and <strong>6</strong></td>
+              <td class="ex-arrow">⇒</td>
+              <td class="ex-expr"><span class="tok tok-sign">(-2)</span> × 6</td>
+            </tr>
+            <tr>
+              <td>3. Product of <strong>-3</strong> and <strong>-10</strong></td>
+              <td class="ex-arrow">⇒</td>
+              <td class="ex-expr"><span class="tok tok-sign">(-3)</span> × <span class="tok tok-sign">(-10)</span></td>
+            </tr>
+            <tr>
+              <td>4. Product of <strong>8</strong> and <strong>-3</strong></td>
+              <td class="ex-arrow">⇒</td>
+              <td class="ex-expr">8 × <span class="tok tok-sign">(-3)</span></td>
+            </tr>
+            <tr>
+              <td>5. Product of <strong>-6</strong> and <strong>11</strong></td>
+              <td class="ex-arrow">⇒</td>
+              <td class="ex-expr"><span class="tok tok-sign">(-6)</span> × 11</td>
+            </tr>
+          </table>
+        `,
+        summaryResult: 'Checked all 5 bracket examples',
+        whyItWorks: 'Whether the negative number is first, second, or in both spots, the exact same rule works every time: wrap every negative number in brackets, and leave positive numbers plain.',
+        checkpoint: {
+          type: 'choice',
+          question: 'Using the examples above, how do we write "Product of -3 and -10"?',
+          options: [
+            { label: '-3 × -10', value: 'none' },
+            { label: '(-3) × (-10)', value: 'both' },
+            { label: '(-3) × 10', value: 'lostSign' }
+          ],
+          correctValue: 'both',
+          misconceptions: {
+            none: 'Look at Example 3 in the table! Both -3 and -10 are negative, so both must be inside brackets.',
+            lostSign: 'Careful! We must keep the minus sign on -10 and wrap it in a bracket: (-10).'
+          },
+          hints: [
+            'Check Example 3 in the table above.',
+            'Are one or both numbers negative in "-3 and -10"? Both are negative!',
+            'The correct form is (-3) × (-10).'
+          ]
+        }
+      },
+      {
+        id: 6,
+        title: 'Apply the Bracket Rule to the First Number',
+        ruleName: 'Formatting First Number',
+        whatWeDo: a < 0
+          ? `Because ${a} is negative, wrap it inside a bracket.`
+          : `Because ${a} is positive, keep it plain with no bracket.`,
+        visualHTML: `
+          <div class="math-big">
+            First number: <span class="tok tok-a">${a}</span>
+            &nbsp;(${signA})
+          </div>
+          <div class="sub-arrow">↓ &nbsp; ${a < 0 ? 'Negative → Put inside a bracket ( )' : 'Positive → No bracket needed'} &nbsp; ↓</div>
+          <div class="math-big">
+            Write first number as: <span class="tok tok-a">${aDisp}</span>
+          </div>
+        `,
+        summaryResult: `First number written as ${aDisp}`,
+        whyItWorks: a < 0
+          ? `Since ${a} is negative, writing ${aDisp} keeps the minus sign clearly attached to ${absA} right from the start.`
+          : `Since ${a} is positive, it has no minus sign that could cause confusion, so ${a} stays clean without brackets.`,
+        checkpoint: {
+          type: 'choice',
+          question: `How should we write the first number (${a}) in our multiplication?`,
+          options: [
+            { label: `(${a})`, value: 'bracket' },
+            { label: `${a}`, value: 'plain' }
+          ],
+          correctValue: a < 0 ? 'bracket' : 'plain',
+          misconceptions: {
+            [a < 0 ? 'plain' : 'bracket']: a < 0
+              ? `${a} is a negative number, so our rule says to put it inside a bracket: (${a}).`
+              : `${a} is a positive number, so it does not need a bracket. Just write ${a}.`
+          },
+          hints: [
+            `Check Step 2: is ${a} Positive or Negative? It is ${signA}.`,
+            a < 0 ? 'Negative numbers go inside brackets ( ).' : 'Positive numbers stay plain without brackets.',
+            `Write the first number as ${aDisp}.`
+          ]
+        }
+      },
+      {
+        id: 7,
+        title: 'Apply the Bracket Rule to the Second Number',
+        ruleName: 'Formatting Second Number',
+        whatWeDo: b < 0
+          ? `Because ${b} is negative, wrap it inside a bracket.`
+          : `Because ${b} is positive, keep it plain with no bracket.`,
+        visualHTML: `
+          <div class="math-big">
+            Second number: <span class="tok tok-b">${b}</span>
+            &nbsp;(${signB})
+          </div>
+          <div class="sub-arrow">↓ &nbsp; ${b < 0 ? 'Negative → Put inside a bracket ( )' : 'Positive → No bracket needed'} &nbsp; ↓</div>
+          <div class="math-big">
+            Write second number as: <span class="tok tok-b">${bDisp}</span>
+          </div>
+          ${b < 0 ? `<div style="margin-top:8px; font-size:0.95rem; color:var(--text-muted);">The left bracket <strong>(</strong> acts like a safety wall between <strong>×</strong> and <strong>−</strong>.</div>` : ''}
+        `,
+        summaryResult: `Second number written as ${bDisp}`,
+        whyItWorks: b < 0
+          ? `Writing × ${bDisp} prevents the multiply symbol (×) and minus sign (−) from sitting right next to each other, so nobody mistakes it for subtraction.`
+          : `Because ${b} is positive, × ${b} is already crystal clear and needs no brackets.`,
+        checkpoint: {
+          type: 'choice',
+          question: `How should we write the second number (${b}) in our multiplication?`,
+          options: [
+            { label: `${b}`, value: 'plain' },
+            { label: `(${b})`, value: 'bracket' }
+          ],
+          correctValue: b < 0 ? 'bracket' : 'plain',
+          misconceptions: {
+            [b < 0 ? 'plain' : 'bracket']: b < 0
+              ? `${b} is negative! Wrap it in a bracket (${b}) so × and − never bump into each other.`
+              : `${b} is positive, so leave it plain as ${b} with no bracket.`
+          },
+          hints: [
+            `Check Step 3: is ${b} Positive or Negative? It is ${signB}.`,
+            b < 0 ? 'Negative numbers always go inside brackets ( ).' : 'Positive numbers stay plain without brackets.',
+            `Write the second number as ${bDisp}.`
+          ]
+        }
+      },
+      {
+        id: 8,
+        title: 'Write the Bracketed Multiplication Expression',
+        ruleName: 'Clean Multiplication Setup',
+        whatWeDo: 'Combine your formatted first number, the × sign, and your formatted second number.',
+        visualHTML: `
+          <div class="math-big" style="font-size:1.65rem;">
+            <span class="tok tok-a">${aDisp}</span>
+            <span class="pdf-underline"><span class="tok tok-op">×</span></span>
+            <span class="${b < 0 ? 'pdf-underline' : ''}"><span class="tok tok-b">${bDisp}</span></span>
+            = ?
+          </div>
+          ${hasNeg ? `
+            <div class="compare-row">
+              <div class="compare-pill compare-avoid">Avoid: <s>${rawExpr}</s></div>
+              <div class="compare-pill compare-clean">Clean: ${cleanExpr}</div>
+            </div>
+          ` : `
+            <div class="compare-row">
+              <div class="compare-pill compare-clean">Both positive → Clean: ${cleanExpr}</div>
+            </div>
+          `}
+        `,
+        summaryResult: `${cleanExpr} = ?`,
+        whyItWorks: 'Writing the clean, properly bracketed expression before calculating is a classic math habit—it guarantees you read every sign accurately.',
+        checkpoint: {
+          type: 'choice',
+          question: 'Which multiplication expression follows the bracket rule properly?',
+          options: step8Options,
+          correctValue: 'right',
+          misconceptions: step8Misconceptions,
+          hints: [
+            `Step 6 gave us ${aDisp} and Step 7 gave us ${bDisp}.`,
+            'Put the multiply sign (×) right between those two pieces.',
+            `The clean expression is ${cleanExpr}.`
+          ]
+        }
+      },
+      {
+        id: 9,
+        title: 'Match the Sign Rule',
+        ruleName: 'Rule for Signs in Multiplication',
+        whatWeDo: 'Combine the two sign words to find the sign of our final answer.',
+        visualHTML: `
+          <div class="sign-rule-box">
+            <div class="rule-stack"><span class="tok tok-a">${signA}</span><small>number</small></div>
+            <div style="font-size:1.4rem;font-weight:900;">×</div>
+            <div class="rule-stack"><span class="tok tok-b">${signB}</span><small>number</small></div>
+            <div style="font-size:1.4rem;font-weight:900;">=</div>
+            <div class="rule-stack"><span class="tok tok-sign">${finalSignWord}</span><small>number</small></div>
+          </div>
+          <div class="math-big" style="margin-top:12px; font-size:1.15rem;">
+            ${sameSign
+              ? '<strong>SAME signs</strong> always give a <strong>POSITIVE (+)</strong> answer.'
+              : '<strong>DIFFERENT signs</strong> always give a <strong>NEGATIVE (−)</strong> answer.'
+            }
+          </div>
+        `,
+        summaryResult: `${signA} × ${signB} = ${finalSignWord} (${finalSignSym})`,
+        whyItWorks: 'Easy memory trick: "Same signs make a smile (+). Different signs make a frown (−)." So (+)×(+)=+, (−)×(−)=+, (+)×(−)=−, and (−)×(+)=−.',
+        checkpoint: {
+          type: 'choice',
+          question: `${signA} number × ${signB} number gives what sign?`,
+          options: [
+            { label: 'Positive (+)', value: 'Positive' },
+            { label: 'Negative (−)', value: 'Negative' }
+          ],
+          correctValue: finalSignWord,
+          misconceptions: {
+            [sameSign ? 'Negative' : 'Positive']: sameSign
+              ? 'Wait! Both numbers have the SAME sign. Two matching signs always turn into Positive (+).'
+              : 'Wait! The two numbers have DIFFERENT signs (one + and one −). Different signs always give Negative (−).'
+          },
+          hints: [
+            sameSign ? 'Are the two signs the same or different? They are the SAME.' : 'Are the two signs the same or different? They are DIFFERENT.',
+            sameSign ? 'Same signs → Positive (+).' : 'Different signs → Negative (−).',
+            `The final sign will be ${finalSignWord} (${finalSignSym}).`
+          ]
+        }
+      },
+      {
+        id: 10,
+        title: 'Hide the Signs for Now',
+        ruleName: 'Separate Sign from Size (First Number)',
+        whatWeDo: 'Write down only the plain numbers without their signs or brackets.',
+        visualHTML: `
+          <div class="math-big">
+            <span class="tok tok-a">${aDisp}</span> → plain number is <span class="tok tok-a">${absA}</span>
+          </div>
+          <div class="math-big" style="margin-top:8px;">
+            <span class="tok tok-b">${bDisp}</span> → plain number is <span class="tok tok-b">${absB}</span>
+          </div>
+          <div class="sub-arrow">↓ &nbsp; Now multiply only the plain numbers &nbsp; ↓</div>
+          <div class="math-big">
+            <span class="tok tok-a">${absA}</span> <span class="tok tok-op">×</span> <span class="tok tok-b">${absB}</span>
+          </div>
+        `,
+        summaryResult: `Plain numbers: ${absA} and ${absB}`,
+        whyItWorks: 'Because we already found the final sign in Step 9, we can temporarily ignore the signs and brackets and focus 100% on simple whole-number multiplication.',
+        checkpoint: {
+          type: 'number',
+          question: `What is the plain (positive) value of ${aDisp} without its sign or brackets?`,
+          correctValue: absA,
+          misconceptions: {
+            [String(-absA)]: a < 0
+              ? 'Remove the minus sign (−) and brackets so it becomes a plain positive number.'
+              : 'Do not add a minus sign! The plain number is always positive.'
+          },
+          hints: [
+            `Simply drop any minus sign (−) and brackets around ${aDisp}.`,
+            `How far is ${a} from 0 on the number line?`,
+            `The plain number is ${absA}.`
+          ]
+        }
+      },
+      {
+        id: 11,
+        title: 'Confirm the Second Plain Number',
+        ruleName: 'Separate Sign from Size (Second Number)',
+        whatWeDo: `Peel off any bracket and minus sign from ${bDisp} to get its plain size.`,
+        visualHTML: `
+          <div class="math-big">
+            Second number: <span class="tok tok-b">${bDisp}</span>
+          </div>
+          <div class="sub-arrow">↓ &nbsp; ${b < 0 ? 'Drop the brackets ( ) and minus sign −' : 'Already plain and positive'} &nbsp; ↓</div>
+          <div class="math-big">
+            Plain number is <span class="tok tok-b">${absB}</span>
+          </div>
+        `,
+        summaryResult: `${bDisp} → plain number ${absB}`,
+        whyItWorks: 'When multiplying the sizes of two numbers, brackets and minus signs step aside temporarily—we already saved the final sign safely in Step 9.',
+        checkpoint: {
+          type: 'number',
+          question: `What is the plain (positive) value of ${bDisp} without its sign or brackets?`,
+          correctValue: absB,
+          misconceptions: {
+            [String(-absB)]: b < 0
+              ? 'Drop the minus sign (−) and the brackets so only the plain positive number remains.'
+              : 'Keep it positive! A plain number never has a minus sign.'
+          },
+          hints: [
+            `Drop any brackets and minus sign on ${bDisp}.`,
+            `Just write the bare positive digit(s) of ${b}.`,
+            `The plain number is ${absB}.`
+          ]
+        }
+      },
+      {
+        id: 12,
+        title: 'See It as Repeated Addition',
+        ruleName: 'Meaning of Multiplication',
+        whatWeDo: `To understand ${absA} × ${absB}, add ${absA} together ${absB} times.`,
+        visualHTML: `
+          <div class="math-big">
+            <span class="tok tok-a">${absA}</span> × <span class="tok tok-b">${absB}</span>
+            &nbsp;means&nbsp;
+            <strong>${absB} groups of ${absA}</strong>
+          </div>
+          <div class="rep-add-grid">
+            ${repeatChipsHTML}
+          </div>
+        `,
+        summaryResult: `${absA} added ${absB} times`,
+        whyItWorks: 'Multiplication is just a fast shortcut for adding the exact same number over and over again.',
+        checkpoint: {
+          type: 'choice',
+          question: `How many times do we add ${absA} together for ${absA} × ${absB}?`,
+          options: [
+            { label: `${absB} times`, value: String(absB) },
+            { label: `${absA + absB} times`, value: String(absA + absB) },
+            { label: `${absB + 1} times`, value: String(absB + 1) }
+          ],
+          correctValue: String(absB),
+          misconceptions: {
+            [String(absA + absB)]: `Do not add ${absA} and ${absB}. The second number (${absB}) tells how many times to repeat.`,
+            [String(absB + 1)]: `Look closely at the second number: it is ${absB}.`
+          },
+          hints: [
+            'The second number tells you how many groups to make.',
+            'Count the blue boxes shown above.',
+            `We add ${absA} together ${absB} times.`
+          ]
+        }
+      },
+      {
+        id: 13,
+        title: 'Set Up Vertical Multiplication',
+        ruleName: 'Column Alignment (Workbook Style)',
+        whatWeDo: `Stack ${absA} and ${absB} neatly in a column just like in your notebook.`,
+        visualHTML: `
+          <div style="font-size:0.95rem; color:var(--text-muted); margin-bottom:6px;">Place the second number below with the × sign:</div>
+          <div class="vert-mult">
+            <div class="vm-row-op" style="text-align:left;">×</div>
+            <div class="vm-row-op"><span style="color:var(--num1-text)">${absA}</span><br><span style="color:var(--num2-text)">${absB}</span></div>
+            <div></div>
+            <div style="color:var(--text-muted);">?</div>
+          </div>
+        `,
+        summaryResult: `Column setup: ${absA} × ${absB}`,
+        whyItWorks: 'Writing multiplication vertically keeps digits lined up cleanly so your eyes never lose track of which two numbers you are multiplying.',
+        checkpoint: {
+          type: 'choice',
+          question: 'Are we adding or multiplying the numbers in the column?',
+          options: [
+            { label: 'Adding (+)', value: 'add' },
+            { label: 'Multiplying (×)', value: 'mult' }
+          ],
+          correctValue: 'mult',
+          misconceptions: {
+            add: 'Look at the symbol on the left side of the column. It is × (multiply), not +.'
+          },
+          hints: [
+            'Look at the symbol in the bottom-left above the line.',
+            'It is a cross (×), which means multiply.',
+            'We are multiplying.'
+          ]
+        }
+      },
+      {
+        id: 14,
+        title: 'Multiply the Plain Numbers',
+        ruleName: 'Times Table Calculation',
+        whatWeDo: `Find the exact answer to ${absA} × ${absB}.`,
+        visualHTML: `
+          <div class="vert-mult">
+            <div class="vm-row-op" style="text-align:left;">×</div>
+            <div class="vm-row-op"><span style="color:var(--num1-text)">${absA}</span><br><span style="color:var(--num2-text)">${absB}</span></div>
+            <div></div>
+            <div class="vm-ans">${productAbs}</div>
+          </div>
+          <div class="math-big" style="margin-top:8px;">
+            <span class="tok tok-a">${absA}</span> × <span class="tok tok-b">${absB}</span> = <span class="tok tok-ans">${productAbs}</span>
+          </div>
+        `,
+        summaryResult: `${absA} × ${absB} = ${productAbs}`,
+        whyItWorks: `Adding ${absA} together ${absB} times gives ${productAbs}. (Check: ${repeatTerms.join(' + ')} = ${productAbs}.)`,
+        checkpoint: {
+          type: 'number',
+          question: `What is ${absA} × ${absB}?`,
+          correctValue: productAbs,
+          misconceptions: {
+            [String(absA + absB)]: `Careful! ${absA} + ${absB} = ${absA + absB}. Here we need to multiply (${absA} × ${absB}).`,
+            [String(Math.abs(absA - absB))]: `That's subtracting! We need to multiply ${absA} × ${absB}.`
+          },
+          hints: [
+            `Try skip-counting by ${absA} a total of ${absB} times.`,
+            `Add them up: ${repeatTerms.join(' + ')}.`,
+            `${absA} × ${absB} = ${productAbs}.`
+          ]
+        }
+      },
+      {
+        id: 15,
+        title: 'Bring Back the Final Sign',
+        ruleName: 'Attaching the Sign Rule Result',
+        whatWeDo: `Put the sign from Step 9 (${finalSignSym}) in front of ${productAbs}.`,
+        visualHTML: `
+          <div class="math-big">
+            Sign from Step 9: <span class="tok tok-sign">${finalSignWord} (${finalSignSym})</span>
+          </div>
+          <div class="math-big" style="margin-top:8px;">
+            Number from Step 14: <span class="tok tok-ans">${productAbs}</span>
+          </div>
+          <div class="sub-arrow">↓ &nbsp; Put them together &nbsp; ↓</div>
+          <div class="math-big">
+            <span class="tok tok-sign">${finalSignSym}</span>
+            <span class="tok tok-ans">${productAbs}</span>
+            &nbsp;=&nbsp;
+            <span class="boxed-answer">${finalFormatted}</span>
+          </div>
+          ${finalAns > 0 ? `<div style="margin-top:8px; font-size:0.95rem; color:var(--text-muted);">Remember: for a positive final answer, we can simply write <strong>${finalFormatted}</strong> (the + sign is understood).</div>` : ''}
+        `,
+        summaryResult: `${finalSignSym} with ${productAbs} → ${finalFormatted}`,
+        whyItWorks: 'The number tells us the size. The sign tells us which side of zero the answer lives on (left of zero for negative, right of zero for positive).',
+        checkpoint: {
+          type: 'number',
+          question: `Write the final answer with its correct sign (${finalSignSym === '−' ? 'include the minus sign' : 'positive number'}):`,
+          correctValue: finalAns,
+          misconceptions: {
+            [String(-finalAns)]: finalAns < 0
+              ? `You got the right size (${productAbs}), but forgot the minus sign (−)! Because the signs were different, the answer is ${finalAns}.`
+              : `You got the right size (${productAbs}), but the two signs were the SAME. Same signs give a Positive answer: ${finalAns}.`
+          },
+          hints: [
+            `Combine ${finalSignWord} (${finalSignSym}) with ${productAbs}.`,
+            finalAns < 0 ? `Put a minus sign right in front of ${productAbs}.` : `Keep it positive: just ${productAbs}.`,
+            `The combined answer is ${finalFormatted}.`
+          ]
+        }
+      },
+      {
+        id: 16,
+        title: 'Write the Boxed Equation',
+        ruleName: 'Clean Final Equation (With Brackets)',
+        whatWeDo: 'Write the complete bracketed math sentence and put a box around the answer.',
+        visualHTML: `
+          <div class="math-big" style="font-size:1.7rem;">
+            <span class="tok tok-a">${aDisp}</span>
+            <span class="pdf-underline"><span class="tok tok-op">×</span></span>
+            <span class="${b < 0 ? 'pdf-underline' : ''}"><span class="tok tok-b">${bDisp}</span></span>
+            =
+            <span class="boxed-answer">${finalFormatted}</span>
+          </div>
+        `,
+        summaryResult: `${cleanExpr} = [${finalFormatted}]`,
+        whyItWorks: 'Showing any negative number inside a bracket AND boxing the final answer makes your written work clean, unambiguous, and easy to check.',
+        checkpoint: {
+          type: 'choice',
+          question: 'Which equation has BOTH the right brackets and the right answer?',
+          options: step16Options,
+          correctValue: 'right',
+          misconceptions: step16Misconceptions,
+          hints: [
+            `Remember Step 8: the clean left side is ${cleanExpr}.`,
+            `Remember Step 15: the final answer is ${finalFormatted}.`,
+            `Correct equation: ${cleanExpr} = ${finalFormatted}.`
+          ]
+        }
+      },
+      {
+        id: 17,
+        title: 'Write the Final Sentence',
+        ruleName: 'Answering in Words',
+        whatWeDo: 'Finish with a clear, full-sentence answer just like in your workbook.',
+        visualHTML: `
+          <div class="math-big" style="font-family: var(--font-sans); font-size: 1.35rem; background:#FFFFFF; border:2px solid var(--ans-border); border-radius:12px; padding:16px;">
+            <strong>Ans:</strong> The product of <span class="tok tok-a">'${a}'</span> and <span class="tok tok-b">'${b}'</span> is <span class="tok tok-ans">'${finalFormatted}'</span>.
+          </div>
+        `,
+        summaryResult: `Ans: The product of '${a}' and '${b}' is '${finalFormatted}'.`,
+        whyItWorks: 'Putting the final answer back into a short sentence confirms you answered the exact question that was asked.',
+        checkpoint: {
+          type: 'choice',
+          question: 'Are you ready to celebrate and finish this problem?',
+          options: [
+            { label: `Yes! The product is ${finalFormatted}`, value: 'yes' }
+          ],
+          correctValue: 'yes',
+          misconceptions: {},
+          hints: [
+            'You did all the hard work already!',
+            'Click the choice button above to unlock Finish Problem.',
+            `Click "Yes! The product is ${finalFormatted}".`
+          ]
+        }
+      }
+    ];
+  }
+};
+
+/* =====================================================================
+ * STATE MACHINE & UI CONTROLLER
+ * ===================================================================== */
+const state = {
+  a: 8,
+  b: -5,
+  steps: [],
+  currentIndex: 0,
+  mode: CONFIG.defaultMode, // 'guided' | 'practice'
+  stepSolved: false,
+  hintTier: 0,
+  whyOpen: false,
+  completedProblem: false,
+  stats: { completed: 0, streak: 0 }
+};
+
+function loadStats() {
+  try {
+    const raw = localStorage.getItem(CONFIG.storageKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state.stats.completed = Number(parsed.completed) || 0;
+      state.stats.streak = Number(parsed.streak) || 0;
+    }
+  } catch (e) {
+    // Offline fallback if storage disabled
+  }
+  updateStatsUI();
+}
+
+function saveStats() {
+  try {
+    localStorage.setItem(CONFIG.storageKey, JSON.stringify(state.stats));
+  } catch (e) {}
+  updateStatsUI();
+}
+
+function updateStatsUI() {
+  document.getElementById('stat-completed').textContent = `Completed: ${state.stats.completed}`;
+  document.getElementById('stat-streak').textContent = `Streak: ${state.stats.streak}`;
+}
+
+function startNewProblem() {
+  const pair = MathEngine.generatePair();
+  state.a = pair.a;
+  state.b = pair.b;
+  state.steps = MathEngine.buildSteps(state.a, state.b);
+  state.currentIndex = 0;
+  state.stepSolved = false;
+  state.hintTier = 0;
+  state.whyOpen = false;
+  state.completedProblem = false;
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderAll() {
+  // Problem Banner (matching 002 PDF wording)
+  document.getElementById('problem-statement').innerHTML =
+    `Find the product of <span class="tok tok-a">${state.a}</span> and <span class="tok tok-b">${state.b}</span>.`;
+
+  // Progress bar
+  const total = state.steps.length;
+  const shownStepNum = state.completedProblem ? total : state.currentIndex + 1;
+  const pct = Math.round((shownStepNum / total) * 100);
+  document.getElementById('progress-text').textContent = state.completedProblem
+    ? `All ${total} Steps Completed!`
+    : `Step ${shownStepNum} of ${total}`;
+  document.getElementById('progress-pct').textContent = `${pct}%`;
+  document.getElementById('progress-fill').style.width = `${pct}%`;
+
+  // Audit trail (Solved So Far)
+  const auditTrail = document.getElementById('audit-trail');
+  const auditList = document.getElementById('audit-list');
+  const completedCount = state.completedProblem ? state.steps.length : state.currentIndex;
+
+  if (completedCount === 0) {
+    auditTrail.classList.add('hidden');
+  } else {
+    auditTrail.classList.remove('hidden');
+    auditList.innerHTML = state.steps.slice(0, completedCount).map((s) => `
+      <div class="completed-step">
+        <span class="completed-step-title">✓ Step ${s.id}: ${s.title}</span>
+        <span class="completed-step-result">${s.summaryResult}</span>
+      </div>
+    `).join('');
+  }
+
+  // Toggle Summary vs Active Step
+  const activeArea = document.getElementById('active-step-area');
+  const summaryArea = document.getElementById('summary-area');
+
+  if (state.completedProblem) {
+    activeArea.classList.add('hidden');
+    summaryArea.classList.remove('hidden');
+    renderSummary();
+    return;
+  }
+
+  summaryArea.classList.add('hidden');
+  activeArea.classList.remove('hidden');
+  renderActiveStep();
+}
+
+function renderActiveStep() {
+  const step = state.steps[state.currentIndex];
+  const isFirst = state.currentIndex === 0;
+  const isLast = state.currentIndex === state.steps.length - 1;
+  const needPracticeUnlock = state.mode === 'practice' && !state.stepSolved;
+
+  let checkpointHTML = '';
+  if (state.mode === 'practice') {
+    const cp = step.checkpoint;
+    let controls = '';
+    if (cp.type === 'choice') {
+      controls = `<div class="choice-row">` + cp.options.map((opt) =>
+        `<button type="button" class="choice-btn" data-val="${opt.value}">${opt.label}</button>`
+      ).join('') + `</div>`;
+    } else {
+      controls = `
+        <div class="input-row">
+          <input type="number" step="1" class="ans-input" id="practice-input" placeholder="?" aria-label="Your answer">
+          <button type="button" class="btn-primary" id="btn-check-num">Check</button>
+        </div>
+      `;
+    }
+
+    checkpointHTML = `
+      <div class="checkpoint-box">
+        <p class="checkpoint-q">Your turn: ${cp.question}</p>
+        ${controls}
+        <div id="feedback-slot"></div>
+      </div>
+    `;
+  }
+
+  const hintText = state.hintTier > 0 ? step.checkpoint.hints[Math.min(state.hintTier - 1, step.checkpoint.hints.length - 1)] : '';
+
+  const area = document.getElementById('active-step-area');
+  area.innerHTML = `
+    <article class="step-card">
+      <div class="step-badge-row">
+        <span class="step-badge">Step ${step.id} of ${state.steps.length}</span>
+        <span class="rule-chip">${step.ruleName}</span>
+      </div>
+      <h2 class="step-title">${step.title}</h2>
+      <p class="what-we-do">${step.whatWeDo}</p>
+
+      <div class="math-stage">
+        ${step.visualHTML}
+      </div>
+
+      ${checkpointHTML}
+
+      <div class="helper-row">
+        <button type="button" class="btn-sm" id="btn-why">${state.whyOpen ? 'Hide Why' : 'Why does this work?'}</button>
+        ${state.mode === 'practice' ? `<button type="button" class="btn-sm" id="btn-hint">Need a Hint? ${state.hintTier > 0 ? `(${state.hintTier}/3)` : ''}</button>` : ''}
+      </div>
+
+      ${state.whyOpen ? `<div class="info-panel"><strong>Why:</strong> ${step.whyItWorks}</div>` : ''}
+      ${state.hintTier > 0 ? `<div class="hint-panel"><strong>Hint ${state.hintTier}:</strong> ${hintText}</div>` : ''}
+
+      <div class="nav-footer">
+        <button type="button" id="btn-prev" ${isFirst ? 'disabled' : ''}>← Previous Step</button>
+        <button type="button" id="btn-next" class="btn-primary" ${needPracticeUnlock ? 'disabled' : ''}>
+          ${isLast ? 'Finish Problem ✓' : 'Next Step →'}
+        </button>
+      </div>
+    </article>
+  `;
+
+  // Bind step buttons
+  document.getElementById('btn-prev').addEventListener('click', () => {
+    if (state.currentIndex > 0) {
+      state.currentIndex -= 1;
+      state.stepSolved = true;
+      state.hintTier = 0;
+      state.whyOpen = false;
+      renderAll();
+    }
+  });
+
+  document.getElementById('btn-next').addEventListener('click', () => {
+    if (isLast) {
+      state.completedProblem = true;
+      state.stats.completed += 1;
+      state.stats.streak += 1;
+      saveStats();
+      renderAll();
+      document.getElementById('summary-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      state.currentIndex += 1;
+      state.stepSolved = false;
+      state.hintTier = 0;
+      state.whyOpen = false;
+      renderAll();
+      document.getElementById('active-step-area').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  });
+
+  document.getElementById('btn-why').addEventListener('click', () => {
+    state.whyOpen = !state.whyOpen;
+    renderActiveStep();
+  });
+
+  const hintBtn = document.getElementById('btn-hint');
+  if (hintBtn) {
+    hintBtn.addEventListener('click', () => {
+      if (state.hintTier < 3) {
+        state.hintTier += 1;
+      }
+      if (state.hintTier >= 3) {
+        // Tier 3 allows calm zero-penalty reveal and unlock
+        state.stepSolved = true;
+      }
+      renderActiveStep();
+      if (state.stepSolved) {
+        const fb = document.getElementById('feedback-slot');
+        if (fb) {
+          fb.innerHTML = `<div class="feedback-msg feedback-ok">You can now click Next Step to continue.</div>`;
+        }
+      }
+    });
+  }
+
+  // Bind practice interactions
+  if (state.mode === 'practice') {
+    const cp = step.checkpoint;
+    if (cp.type === 'choice') {
+      area.querySelectorAll('.choice-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-val');
+          const fb = document.getElementById('feedback-slot');
+          area.querySelectorAll('.choice-btn').forEach((b) => b.classList.remove('wrong', 'correct'));
+
+          if (val === cp.correctValue) {
+            btn.classList.add('correct');
+            state.stepSolved = true;
+            document.getElementById('btn-next').disabled = false;
+            fb.innerHTML = `<div class="feedback-msg feedback-ok">Correct! Click Next Step when you are ready.</div>`;
+          } else {
+            btn.classList.add('wrong');
+            const customMsg = cp.misconceptions && cp.misconceptions[val];
+            fb.innerHTML = `<div class="feedback-msg feedback-hint">${customMsg || 'Not quite yet. Try again or click Need a Hint.'}</div>`;
+          }
+        });
+      });
+    } else {
+      const checkNum = () => {
+        const inp = document.getElementById('practice-input');
+        const raw = inp.value.trim();
+        const fb = document.getElementById('feedback-slot');
+        if (raw === '' || isNaN(Number(raw))) {
+          fb.innerHTML = `<div class="feedback-msg feedback-hint">Please type a whole number first.</div>`;
+          return;
+        }
+        const numVal = Number(raw);
+        if (numVal === cp.correctValue) {
+          state.stepSolved = true;
+          document.getElementById('btn-next').disabled = false;
+          fb.innerHTML = `<div class="feedback-msg feedback-ok">Spot on! ${numVal} is right. Click Next Step to continue.</div>`;
+        } else {
+          const customMsg = cp.misconceptions && cp.misconceptions[String(numVal)];
+          fb.innerHTML = `<div class="feedback-msg feedback-hint">${customMsg || 'Good try! Check the step above or click Need a Hint.'}</div>`;
+        }
+      };
+      document.getElementById('btn-check-num').addEventListener('click', checkNum);
+      document.getElementById('practice-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') checkNum();
+      });
+    }
+  }
+}
+
+function renderSummary() {
+  const a = state.a;
+  const b = state.b;
+  const absA = Math.abs(a);
+  const absB = Math.abs(b);
+  const ans = a * b;
+  const signA = MathEngine.signWord(a);
+  const signB = MathEngine.signWord(b);
+  const finalSignWord = (a < 0) === (b < 0) ? 'Positive' : 'Negative';
+  const cleanExpr = `${MathEngine.wrapIfNeg(a)} × ${MathEngine.wrapIfNeg(b)}`;
+
+  const summary = document.getElementById('summary-area');
+  summary.innerHTML = `
+    <div class="summary-card">
+      <h2>Well Done! You Completed All ${state.steps.length} Steps</h2>
+      <p style="margin:0; color:var(--text-muted);">Every single step—including the bracket rule—is now clearly solved from start to finish.</p>
+
+      <table class="summary-table">
+        <tr><th>Question</th><td>Find the product of ${a} and ${b}.</td></tr>
+        <tr><th>Bracketed Setup</th><td>${cleanExpr}</td></tr>
+        <tr><th>Sign Rule</th><td>${signA} × ${signB} = ${finalSignWord}</td></tr>
+        <tr><th>Plain Numbers</th><td>${absA} × ${absB} = ${absA * absB}</td></tr>
+        <tr><th>Boxed Equation</th><td>${cleanExpr} = [${ans}]</td></tr>
+        <tr><th>Final Answer</th><td>Ans: The product of '${a}' and '${b}' is '${ans}'.</td></tr>
+      </table>
+
+      <div class="btn-group" style="justify-content:center; margin-top:16px;">
+        <button type="button" class="btn-primary" id="btn-summary-new">Practice Another (New Numbers)</button>
+        <button type="button" id="btn-summary-review">Review Steps Again</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('btn-summary-new').addEventListener('click', startNewProblem);
+  document.getElementById('btn-summary-review').addEventListener('click', () => {
+    state.completedProblem = false;
+    state.currentIndex = 0;
+    state.stepSolved = true;
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+function setMode(newMode) {
+  state.mode = newMode;
+  document.getElementById('btn-mode-guided').classList.toggle('active', newMode === 'guided');
+  document.getElementById('btn-mode-practice').classList.toggle('active', newMode === 'practice');
+  state.stepSolved = false;
+  state.hintTier = 0;
+  renderAll();
+}
+
+// Global Controls
+document.getElementById('btn-mode-guided').addEventListener('click', () => setMode('guided'));
+document.getElementById('btn-mode-practice').addEventListener('click', () => setMode('practice'));
+document.getElementById('btn-new-top').addEventListener('click', startNewProblem);
+document.getElementById('btn-settings-toggle').addEventListener('click', () => {
+  document.getElementById('settings-drawer').classList.toggle('hidden');
+});
+
+// Keyboard Navigation (ArrowRight / Enter for Next, ArrowLeft for Previous)
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT' || state.completedProblem) return;
+  if (e.key === 'ArrowRight' || (e.key === 'Enter' && e.target.tagName !== 'BUTTON')) {
+    const nextBtn = document.getElementById('btn-next');
+    if (nextBtn && !nextBtn.disabled) nextBtn.click();
+  } else if (e.key === 'ArrowLeft') {
+    const prevBtn = document.getElementById('btn-prev');
+    if (prevBtn && !prevBtn.disabled) prevBtn.click();
+  }
+});
+
+// Boot on DOMContentLoaded
+document.addEventListener('DOMContentLoaded', () => {
+  loadStats();
+  startNewProblem();
+});
+</script>
+</body>
+</html>
