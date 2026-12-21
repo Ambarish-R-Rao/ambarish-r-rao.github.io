@@ -1,0 +1,4318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Step-by-Step Univariate Function &amp; Graph Plotting Trainer</title>
+<style>
+  :root {
+    --bg: #FAF9F6;
+    --surface: #FFFFFF;
+    --text: #1E293B;
+    --text-muted: #475569;
+    --border: #CBD5E1;
+    --primary: #1D4ED8;
+    --primary-hover: #1E40AF;
+    --primary-soft: #EFF6FF;
+    --num1-bg: #DBEAFE;
+    --num1-text: #1E3A8A;
+    --num1-border: #93C5FD;
+    --num2-bg: #FEF3C7;
+    --num2-text: #78350F;
+    --num2-border: #FCD34D;
+    --sign-bg: #ECFDF5;
+    --sign-text: #065F46;
+    --sign-border: #6EE7B7;
+    --ans-bg: #F3E8FF;
+    --ans-text: #581C87;
+    --ans-border: #C4B5FD;
+    --danger-soft: #FFF1F2;
+    --danger-text: #881337;
+    --danger-border: #FECDD3;
+    --radius: 14px;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-math: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app-shell {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px 16px 48px 16px;
+  }
+
+  /* Header */
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .brand p {
+    margin: 2px 0 0 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .stats-pill-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Controls Strip */
+  .controls-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  button {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    min-height: 48px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  button:hover:not(:disabled) {
+    background: #F1F5F9;
+  }
+
+  button:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  button.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+  }
+
+  button.btn-primary:hover:not(:disabled) {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+  }
+
+  button.btn-sm {
+    min-height: 40px;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+  }
+
+  button.btn-toggle.active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  /* Progress Rail */
+  .progress-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  /* Problem Banner */
+  .problem-banner {
+    background: var(--surface);
+    border: 2px solid var(--text);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+
+  .problem-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .problem-statement {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* Color-Coded Tokens */
+  .tok {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 8px;
+    font-family: var(--font-math);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    border: 2px solid transparent;
+    line-height: 1.3;
+  }
+
+  .tok-a {
+    background: var(--num1-bg);
+    color: var(--num1-text);
+    border-color: var(--num1-border);
+  }
+
+  .tok-b {
+    background: var(--num2-bg);
+    color: var(--num2-text);
+    border-color: var(--num2-border);
+  }
+
+  .tok-sign {
+    background: var(--sign-bg);
+    color: var(--sign-text);
+    border-color: var(--sign-border);
+  }
+
+  .tok-ans {
+    background: var(--ans-bg);
+    color: var(--ans-text);
+    border-color: var(--ans-border);
+  }
+
+  .tok-op {
+    background: #F1F5F9;
+    color: #0F172A;
+    border-color: #CBD5E1;
+  }
+
+  /* Audit Trail (Solved So Far) */
+  .audit-trail {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .audit-heading-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0 2px 2px;
+  }
+
+  .audit-heading {
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  .audit-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .completed-step {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-left: 5px solid #94A3B8;
+    border-radius: 10px;
+    padding: 8px 14px;
+    opacity: 0.88;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.92rem;
+  }
+
+  .completed-step-title {
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .completed-step-result {
+    font-family: var(--font-math);
+    font-weight: 800;
+    color: var(--text);
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Active Step Card */
+  .step-card {
+    background: var(--surface);
+    border: 2px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    animation: gentleIn 0.2s ease;
+  }
+
+  @keyframes gentleIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .step-badge {
+    display: inline-block;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid #BFDBFE;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rule-chip {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #334155;
+    background: #F1F5F9;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .step-title {
+    margin: 4px 0 8px 0;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .what-we-do {
+    margin: 0 0 16px 0;
+    font-size: 1.05rem;
+    color: var(--text);
+    font-weight: 600;
+    background: #F8FAFC;
+    border-left: 4px solid var(--primary);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+  }
+
+  /* Visual Math Stage */
+  .math-stage {
+    background: #F8FAFC;
+    border: 2px dashed #CBD5E1;
+    border-radius: 12px;
+    padding: 18px 14px;
+    margin-bottom: 16px;
+    text-align: center;
+    overflow-x: auto;
+  }
+
+  .math-big {
+    font-family: var(--font-math);
+    font-size: 1.32rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    line-height: 1.65;
+  }
+
+  .sub-arrow {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    margin: 6px 0;
+    font-weight: 800;
+  }
+
+  .note-callout {
+    background: #FFFFFF;
+    border: 2px solid var(--sign-border);
+    border-radius: 12px;
+    padding: 12px 15px;
+    margin: 6px auto;
+    max-width: 580px;
+    text-align: left;
+  }
+
+  .note-tag {
+    display: inline-block;
+    background: var(--sign-bg);
+    color: var(--sign-text);
+    border: 1px solid var(--sign-border);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+
+  .note-text {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* Function Machine Diagram */
+  .machine-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 10px auto;
+  }
+
+  .machine-box {
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    min-width: 130px;
+  }
+
+  .machine-box small {
+    display: block;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .machine-arrow {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--primary);
+  }
+
+  /* Sign Rule Strip */
+  .sign-rule-box {
+    display: inline-grid;
+    grid-template-columns: auto auto auto auto auto;
+    align-items: center;
+    gap: 8px;
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin: 8px auto;
+  }
+
+  .rule-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.2;
+    font-weight: 800;
+    font-size: 0.95rem;
+  }
+
+  .rule-stack small {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  /* Repeated Addition Chips */
+  .rep-add-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .add-chip {
+    background: #FFFFFF;
+    border: 2px solid var(--num1-border);
+    color: var(--num1-text);
+    font-family: var(--font-math);
+    font-weight: 800;
+    font-size: 1.08rem;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  .add-plus {
+    font-family: var(--font-math);
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+  }
+
+  /* X-Y Workbook Table */
+  .xy-table {
+    width: 100%;
+    max-width: 580px;
+    margin: 10px auto 4px auto;
+    border-collapse: collapse;
+    background: #FFFFFF;
+    border: 2px solid var(--text);
+    border-radius: 10px;
+    overflow: hidden;
+    font-family: var(--font-math);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .xy-table th, .xy-table td {
+    border: 1px solid var(--border);
+    padding: 9px 8px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 1.02rem;
+  }
+
+  .xy-table th {
+    background: #F1F5F9;
+    color: var(--text);
+    width: 24%;
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+  }
+
+  .xy-table td.cell-active {
+    background: var(--primary-soft);
+    outline: 2px solid var(--primary);
+    color: var(--primary);
+  }
+
+  .xy-table td.cell-target {
+    background: var(--ans-bg);
+    color: var(--ans-text);
+  }
+
+  .xy-table td.cell-x {
+    background: #FFFBEB;
+    color: var(--num2-text);
+  }
+
+  .xy-table td.cell-y {
+    background: #FAF5FF;
+    color: var(--ans-text);
+  }
+
+  /* Ordered Pairs Grid */
+  .pairs-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .pair-card {
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-family: var(--font-math);
+    font-weight: 800;
+    font-size: 1.05rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pair-card.pair-target {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+
+  .pair-card small {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  /* Inline SVG Graph Wrapper */
+  .svg-frame {
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    margin: 8px auto;
+    max-width: 520px;
+  }
+
+  .svg-frame svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .scale-pill {
+    display: inline-block;
+    margin-top: 6px;
+    background: var(--sign-bg);
+    color: var(--sign-text);
+    border: 1px solid var(--sign-border);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.85rem;
+    font-weight: 800;
+  }
+
+  .move-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    max-width: 560px;
+    margin: 10px auto 4px auto;
+    text-align: left;
+  }
+
+  .move-card {
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.94rem;
+    font-weight: 700;
+  }
+
+  .move-card.move-x {
+    border-color: var(--num2-border);
+    background: #FFFBEB;
+    color: var(--num2-text);
+  }
+
+  .move-card.move-y {
+    border-color: var(--ans-border);
+    background: #FAF5FF;
+    color: var(--ans-text);
+  }
+
+  .move-card small {
+    display: block;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    opacity: 0.85;
+    margin-bottom: 2px;
+  }
+
+  /* Boxed Final Answer */
+  .boxed-answer {
+    display: inline-block;
+    border: 3px solid var(--text);
+    background: var(--ans-bg);
+    color: var(--ans-text);
+    font-family: var(--font-math);
+    font-size: 1.65rem;
+    font-weight: 900;
+    padding: 5px 16px;
+    border-radius: 8px;
+    margin: 0 4px;
+  }
+
+  /* Active Recall Input Zone */
+  .checkpoint-box {
+    background: #FFFBEB;
+    border: 2px solid #FCD34D;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+
+  .checkpoint-q {
+    font-weight: 800;
+    margin: 0 0 10px 0;
+    color: #78350F;
+    font-size: 1rem;
+  }
+
+  .choice-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .choice-btn {
+    flex: 1 1 160px;
+    background: #FFFFFF;
+    border: 2px solid #CBD5E1;
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-align: center;
+    padding: 10px 12px;
+    line-height: 1.35;
+  }
+
+  .choice-btn.correct {
+    background: var(--sign-bg);
+    border-color: #10B981;
+    color: var(--sign-text);
+  }
+
+  .choice-btn.wrong {
+    background: var(--danger-soft);
+    border-color: var(--danger-border);
+    color: var(--danger-text);
+  }
+
+  .input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .ans-input {
+    width: 150px;
+    min-height: 48px;
+    font-family: var(--font-math);
+    font-size: 1.25rem;
+    font-weight: 800;
+    padding: 8px 12px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    text-align: center;
+    background: #FFFFFF;
+    color: var(--text);
+  }
+
+  .ans-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #BFDBFE;
+  }
+
+  .feedback-msg {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .feedback-ok {
+    background: var(--sign-bg);
+    color: var(--sign-text);
+    border: 1px solid var(--sign-border);
+  }
+
+  .feedback-hint {
+    background: var(--danger-soft);
+    color: var(--danger-text);
+    border: 1px solid var(--danger-border);
+  }
+
+  /* Collapsible Why & Cumulative IBQ Hint Trail */
+  .helper-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .info-panel {
+    background: #F1F5F9;
+    border-left: 4px solid #64748B;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .hint-panel {
+    background: #FEF3C7;
+    border-left: 4px solid #D97706;
+    border-radius: 0 10px 10px 0;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .hint-item {
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.94rem;
+    color: #78350F;
+  }
+
+  .hint-item.hint-latest {
+    background: #FFFFFF;
+    border: 2px solid #D97706;
+    box-shadow: 0 2px 6px rgba(180, 83, 9, 0.08);
+  }
+
+  .hint-meta {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #92400E;
+    margin-bottom: 3px;
+  }
+
+  .hint-q {
+    font-weight: 800;
+    color: var(--text);
+    margin: 0 0 4px 0;
+  }
+
+  .hint-a {
+    margin: 0;
+    padding-left: 12px;
+    border-left: 3px solid #F59E0B;
+    color: #334155;
+    font-weight: 600;
+  }
+
+  /* Navigation Footer */
+  .nav-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .nav-footer button {
+    min-width: 140px;
+  }
+
+  /* Summary Card */
+  .summary-card {
+    background: var(--surface);
+    border: 2px solid #10B981;
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    text-align: center;
+    margin-top: 12px;
+    animation: gentleIn 0.25s ease;
+  }
+
+  .summary-card h2 {
+    margin: 0 0 6px 0;
+    color: #065F46;
+    font-size: 1.45rem;
+  }
+
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    text-align: left;
+    font-size: 0.94rem;
+  }
+
+  .summary-table th, .summary-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .summary-table th {
+    background: #F8FAFC;
+    color: var(--text-muted);
+    font-weight: 800;
+    width: 34%;
+  }
+
+  .summary-table td {
+    font-family: var(--font-math);
+    font-weight: 700;
+  }
+
+  /* Teacher Settings Drawer */
+  .settings-drawer {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+  }
+
+  .settings-drawer h3 {
+    margin: 0 0 8px 0;
+    font-size: 1rem;
+  }
+
+  .manifest-list {
+    margin: 8px 0 0 0;
+    padding: 8px 10px;
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    max-height: 180px;
+    overflow-y: auto;
+    font-family: var(--font-math);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  /* Step Error Boundary Fallback */
+  .error-boundary-card {
+    background: var(--danger-soft);
+    border: 2px solid var(--danger-border);
+    border-radius: var(--radius);
+    padding: 18px;
+    color: var(--danger-text);
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .app-shell { padding: 12px 10px 40px 10px; }
+    .step-card { padding: 14px; }
+    .problem-statement { font-size: 1.15rem; }
+    .math-big { font-size: 1.12rem; }
+    .nav-footer button { flex: 1 1 45%; min-width: 0; }
+    .sign-rule-box { gap: 5px; padding: 8px; }
+    .xy-table th, .xy-table td { padding: 6px 4px; font-size: 0.88rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <header class="top-bar">
+    <div class="brand">
+      <h1>Univariate Function &amp; Graph Plotting Trainer</h1>
+      <p>From zero graph basics to plotting &amp; reading f(x) = mx. No timers.</p>
+    </div>
+    <div class="stats-pill-row">
+      <div class="stat-pill" id="stat-completed">Completed: 0</div>
+      <div class="stat-pill" id="stat-streak">Streak: 0</div>
+    </div>
+  </header>
+
+  <div class="controls-strip">
+    <div class="btn-group">
+      <button type="button" id="btn-mode-guided" class="btn-sm btn-toggle active">Guided Walkthrough</button>
+      <button type="button" id="btn-mode-practice" class="btn-sm btn-toggle">Active Recall</button>
+    </div>
+    <div class="btn-group">
+      <button type="button" id="btn-settings-toggle" class="btn-sm">Teacher Info</button>
+      <button type="button" id="btn-new-top" class="btn-sm btn-primary">New Numbers</button>
+    </div>
+  </div>
+
+  <div id="settings-drawer" class="settings-drawer hidden">
+    <h3>Active Problem Rules &amp; Step Manifest (Editable in CONFIG)</h3>
+    <div id="teacher-info-body"></div>
+  </div>
+
+  <div class="progress-card">
+    <div class="progress-meta">
+      <span id="progress-text">Step 1 of 25</span>
+      <span id="progress-pct">4%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <section class="problem-banner" id="problem-banner" data-region="problem-banner" aria-label="Current Problem">
+    <div class="problem-label">Your Question</div>
+    <div class="problem-statement" id="problem-statement">Loading...</div>
+  </section>
+
+  <section id="audit-trail" class="audit-trail hidden" data-region="audit-trail" aria-label="Completed steps so far">
+    <div class="audit-heading-row">
+      <div class="audit-heading">Solved So Far (Your Unbroken Path)</div>
+      <button type="button" id="btn-toggle-audit" class="btn-sm">Hide Trail</button>
+    </div>
+    <div id="audit-list" class="audit-list"></div>
+  </section>
+
+  <main id="active-step-area"></main>
+
+  <section id="summary-area" class="hidden" data-region="summary-card"></section>
+</div>
+
+<script>
+'use strict';
+
+/* =====================================================================
+ * STEP MANIFEST (1 Class = 1 Atomic Micro-Step | Keyed by stepKey)
+ * ---------------------------------------------------------------------
+ * 01 | read_function_question  | Step_01_ReadFunctionQuestion  | reads: params, derived.fnExpr
+ * 02 | identify_variables      | Step_02_IdentifyVariables     | reads: params, derived.fnExpr
+ * 03 | unpack_hidden_multiply  | Step_03_UnpackHiddenMultiply  | reads: params, derived.mDisp
+ * 04 | substitute_target_x     | Step_04_SubstituteTargetX     | reads: params, derived.mDisp, derived.targetXDisp
+ * 05 | evaluate_target_y       | Step_05_EvaluateTargetY       | reads: params, derived.targetPoint
+ * 06 | why_four_x_values       | Step_06_WhyFourXValues        | reads: params.xs, params.targetX
+ * 07 | compute_point_1         | Step_07_ComputePoint1         | reads: params.m, derived.points[0]
+ * 08 | compute_point_2         | Step_08_ComputePoint2         | reads: params.m, derived.points[1]
+ * 09 | compute_point_3         | Step_09_ComputePoint3         | reads: params.m, derived.points[2]
+ * 10 | compute_point_4         | Step_10_ComputePoint4         | reads: params.m, derived.points[3]
+ * 11 | review_xy_table         | Step_11_ReviewXYTable         | reads: derived.points, derived.targetPoint
+ * 12 | form_ordered_pairs      | Step_12_FormOrderedPairs      | reads: derived.points, derived.targetPoint
+ * 13 | meet_axes_number_lines  | Step_13_MeetAxesNumberLines   | reads: derived.xLimit, derived.yLimit
+ * 14 | meet_the_origin         | Step_14_MeetTheOrigin         | reads: derived.xLimit, derived.yLimit
+ * 15 | meet_four_quadrants     | Step_15_MeetFourQuadrants     | reads: derived.targetPoint
+ * 16 | choose_y_axis_scale     | Step_16_ChooseYAxisScale      | reads: derived.yStep, derived.yLimit, derived.maxAbsY
+ * 17 | read_between_ticks      | Step_17_ReadBetweenTicks      | reads: derived.scaleDemoPoint, derived.yStep
+ * 18 | plot_point_1            | Step_18_PlotPoint1            | reads: derived.points[0..0], derived.yStep, derived.yLimit
+ * 19 | plot_point_2            | Step_19_PlotPoint2            | reads: derived.points[0..1], derived.yStep, derived.yLimit
+ * 20 | plot_point_3            | Step_20_PlotPoint3            | reads: derived.points[0..2], derived.yStep, derived.yLimit
+ * 21 | plot_point_4            | Step_21_PlotPoint4            | reads: derived.points[0..3], derived.yStep, derived.yLimit
+ * 22 | connect_straight_line   | Step_22_ConnectStraightLine   | reads: params.m, derived.points, derived.slopeDirection
+ * 23 | read_answer_from_graph  | Step_23_ReadAnswerFromGraph   | reads: derived.targetPoint, derived.points
+ * 24 | graph_truth_crosscheck  | Step_24_GraphTruthCrossCheck  | reads: params.m, derived.slopeDirection, derived.targetPoint
+ * 25 | final_answer_statement  | Step_25_FinalAnswerStatement  | reads: params, derived.fnExpr, derived.targetPoint
+ * ===================================================================== */
+
+/* ================= [MODULE: CONFIG] ================= */
+const CONFIG = Object.freeze({
+  topicTitle: 'Evaluating & Graphing Univariate Linear Functions f(x) = mx',
+  coeffMin: -10,
+  coeffMax: 10,
+  coeffExcluded: Object.freeze([-1, 0, 1]),
+  xMin: -4,
+  xMax: 4,
+  xSampleCount: 4,
+  xAxisLimit: 5,
+  defaultMode: 'guided', // 'guided' or 'practice'
+  storageKey: 'offline_univariate_graph_trainer_v1',
+  maxSampleAttempts: 500,
+  showDebugManifest: true
+});
+
+/* ================= [MODULE: MATH_TOOLKIT] ================= */
+class MathToolkit {
+  static deepFreeze(obj) {
+    if (obj === null || typeof obj !== 'object') return obj;
+    Object.freeze(obj);
+    Object.keys(obj).forEach((key) => {
+      MathToolkit.deepFreeze(obj[key]);
+    });
+    return obj;
+  }
+
+  static cleanZero(n) {
+    return Object.is(n, -0) || n === 0 ? 0 : n;
+  }
+
+  static escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  static getValidCoeffPool() {
+    const pool = [];
+    for (let i = CONFIG.coeffMin; i <= CONFIG.coeffMax; i++) {
+      if (!CONFIG.coeffExcluded.includes(i)) {
+        pool.push(i);
+      }
+    }
+    return pool;
+  }
+
+  static getValidXPool() {
+    const pool = [];
+    for (let i = CONFIG.xMin; i <= CONFIG.xMax; i++) {
+      pool.push(i);
+    }
+    return pool;
+  }
+
+  static generateProblemParams() {
+    const coeffPool = MathToolkit.getValidCoeffPool();
+    const xPool = MathToolkit.getValidXPool();
+
+    for (let attempt = 0; attempt < CONFIG.maxSampleAttempts; attempt++) {
+      const m = coeffPool[Math.floor(Math.random() * coeffPool.length)];
+      // Fisher-Yates shuffle copy of xPool to pick 4 distinct values in [-4, 4]
+      const shuffled = [...xPool];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = shuffled[i];
+        shuffled[i] = shuffled[j];
+        shuffled[j] = tmp;
+      }
+      const xs = shuffled.slice(0, CONFIG.xSampleCount).sort((a, b) => a - b);
+      const nonZeroIndices = xs
+        .map((val, idx) => (val !== 0 ? idx : -1))
+        .filter((idx) => idx !== -1);
+
+      if (
+        !CONFIG.coeffExcluded.includes(m) &&
+        m >= CONFIG.coeffMin && m <= CONFIG.coeffMax &&
+        xs.length === CONFIG.xSampleCount &&
+        nonZeroIndices.length >= 1
+      ) {
+        const targetIndex = nonZeroIndices[Math.floor(Math.random() * nonZeroIndices.length)];
+        const targetX = xs[targetIndex];
+        return { m, xs, targetIndex, targetX };
+      }
+    }
+
+    // Safe deterministic fallback matching workbook PDF example
+    return { m: -9, xs: [1, 2, 3, 4], targetIndex: 3, targetX: 4 };
+  }
+
+  static wrapIfNeg(n) {
+    const clean = MathToolkit.cleanZero(n);
+    return clean < 0 ? `(${clean})` : `${clean}`;
+  }
+
+  static signWord(n) {
+    const clean = MathToolkit.cleanZero(n);
+    if (clean === 0) return 'Zero';
+    return clean < 0 ? 'Negative' : 'Positive';
+  }
+
+  static signSymbol(n) {
+    const clean = MathToolkit.cleanZero(n);
+    if (clean === 0) return '0';
+    return clean < 0 ? '−' : '+';
+  }
+
+  static formatFunction(m) {
+    return `f(x) = ${m}x`;
+  }
+
+  static formatPoint(x, y) {
+    return `(${MathToolkit.cleanZero(x)}, ${MathToolkit.cleanZero(y)})`;
+  }
+
+  static describeQuadrant(x, y) {
+    const cx = MathToolkit.cleanZero(x);
+    const cy = MathToolkit.cleanZero(y);
+    if (cx === 0 && cy === 0) {
+      return { code: 'Origin', label: 'Origin (center where both axes meet)', signs: '(0, 0)' };
+    }
+    if (cx === 0) {
+      return { code: 'YAxis', label: 'Right on the y-axis', signs: cy > 0 ? '(0, +)' : '(0, −)' };
+    }
+    if (cy === 0) {
+      return { code: 'XAxis', label: 'Right on the x-axis', signs: cx > 0 ? '(+, 0)' : '(−, 0)' };
+    }
+    if (cx > 0 && cy > 0) {
+      return { code: 'Q1', label: 'Quadrant I (Top-Right)', signs: '(+, +)' };
+    }
+    if (cx < 0 && cy > 0) {
+      return { code: 'Q2', label: 'Quadrant II (Top-Left)', signs: '(−, +)' };
+    }
+    if (cx < 0 && cy < 0) {
+      return { code: 'Q3', label: 'Quadrant III (Bottom-Left)', signs: '(−, −)' };
+    }
+    return { code: 'Q4', label: 'Quadrant IV (Bottom-Right)', signs: '(+, −)' };
+  }
+
+  static describeHorizontalMove(x) {
+    const cx = MathToolkit.cleanZero(x);
+    if (cx === 0) return 'Stay at 0 (do not move left or right)';
+    const steps = Math.abs(cx);
+    const unit = steps === 1 ? 'unit' : 'units';
+    return cx > 0 ? `Move RIGHT ${steps} ${unit}` : `Move LEFT ${steps} ${unit}`;
+  }
+
+  static describeVerticalMove(y) {
+    const cy = MathToolkit.cleanZero(y);
+    if (cy === 0) return 'Stay at 0 (do not move up or down)';
+    const steps = Math.abs(cy);
+    const unit = steps === 1 ? 'unit' : 'units';
+    return cy > 0 ? `Move UP ${steps} ${unit}` : `Move DOWN ${steps} ${unit}`;
+  }
+
+  static describeShortMoveX(x) {
+    const cx = MathToolkit.cleanZero(x);
+    if (cx === 0) return 'Stay at 0';
+    return cx > 0 ? `Right ${cx}` : `Left ${Math.abs(cx)}`;
+  }
+
+  static describeShortMoveY(y) {
+    const cy = MathToolkit.cleanZero(y);
+    if (cy === 0) return 'Stay at 0';
+    return cy > 0 ? `Up ${cy}` : `Down ${Math.abs(cy)}`;
+  }
+
+  static chooseYScale(maxAbsY) {
+    const yStep = maxAbsY <= 12 ? 2 : 5;
+    const yTickCount = Math.max(4, Math.ceil((maxAbsY + 1) / yStep));
+    const yLimit = yTickCount * yStep;
+    return { yStep, yTickCount, yLimit };
+  }
+
+  static describeTickPosition(y, yStep) {
+    const cy = MathToolkit.cleanZero(y);
+    const onTick = (cy % yStep === 0);
+    if (onTick) {
+      return {
+        onTick: true,
+        lowTick: cy,
+        highTick: cy,
+        closerTick: cy,
+        distFromCloser: 0,
+        plainText: `${cy} lands directly ON the labeled tick mark ${cy}.`
+      };
+    }
+    const lowerMag = Math.floor(Math.abs(cy) / yStep) * yStep;
+    const upperMag = lowerMag + yStep;
+    const tickNearZero = cy < 0 ? -lowerMag : lowerMag;
+    const tickFarZero = cy < 0 ? -upperMag : upperMag;
+    const lowTick = Math.min(tickNearZero, tickFarZero);
+    const highTick = Math.max(tickNearZero, tickFarZero);
+    const distLow = Math.abs(cy - lowTick);
+    const distHigh = Math.abs(highTick - cy);
+    const closerTick = distLow <= distHigh ? lowTick : highTick;
+    const distFromCloser = Math.min(distLow, distHigh);
+    return {
+      onTick: false,
+      lowTick,
+      highTick,
+      closerTick,
+      distFromCloser,
+      plainText: `${cy} sits between ${lowTick} and ${highTick} (${distFromCloser} ${distFromCloser === 1 ? 'unit' : 'units'} away from ${closerTick}).`
+    };
+  }
+
+  static buildMultiplicationRunningHints(m, x, y, stepLabel) {
+    const absM = Math.abs(m);
+    const absX = Math.abs(x);
+    const mDisp = MathToolkit.wrapIfNeg(m);
+    const xDisp = MathToolkit.wrapIfNeg(x);
+
+    if (x === 0) {
+      return [
+        {
+          tag: 'Spot the Input',
+          q: `What number are we plugging in for x in ${stepLabel}?`,
+          a: `We are plugging in x = 0, so we need to compute ${mDisp} × 0.`
+        },
+        {
+          tag: 'Zero Property',
+          q: `What happens whenever ANY number is multiplied by 0?`,
+          a: `Zero groups of ${absM} is always 0. Any number times 0 equals 0.`
+        },
+        {
+          tag: 'Final Value',
+          q: `So what is the exact output value for f(0)?`,
+          a: `f(0) = ${mDisp} × 0 = 0. Type 0 to unlock Next Step.`
+        }
+      ];
+    }
+
+    const signM = MathToolkit.signWord(m);
+    const signX = MathToolkit.signWord(x);
+    const sameSign = (m < 0 && x < 0) || (m > 0 && x > 0);
+    const finalSignWord = sameSign ? 'Positive' : 'Negative';
+    const finalSignSym = sameSign ? '+' : '−';
+    const absProd = absM * absX;
+
+    const hints = [
+      {
+        tag: 'Spot Both Signs',
+        q: `What are the signs of ${mDisp} and ${xDisp}?`,
+        a: `${mDisp} is ${signM} and ${xDisp} is ${signX}.`
+      },
+      {
+        tag: 'Lock the Sign Rule',
+        q: `Are ${signM} and ${signX} the SAME sign or DIFFERENT signs, and what answer sign do they make?`,
+        a: sameSign
+          ? `They are the SAME sign. Same signs always multiply to give a Positive (+) answer.`
+          : `They are DIFFERENT signs. Different signs always multiply to give a Negative (−) answer.`
+      },
+      {
+        tag: 'Multiply Plain Sizes',
+        q: `Ignoring signs for a moment, what plain multiplication do we need to solve?`,
+        a: `We multiply ${absM} × ${absX}, which means adding ${absM} together ${absX} ${absX === 1 ? 'time' : 'times'}.`
+      }
+    ];
+
+    if (absX === 1) {
+      hints.push({
+        tag: 'Times 1 Bridge',
+        q: `What is ${absM} × 1?`,
+        a: `One group of ${absM} is just ${absM}, so ${absM} × 1 = ${absM}.`
+      });
+    } else {
+      let running = absM;
+      for (let g = 2; g <= absX; g++) {
+        const nextTotal = running + absM;
+        hints.push({
+          tag: `Running Total (${g} of ${absX})`,
+          q: g === 2
+            ? `Start adding groups of ${absM}: what is ${running} + ${absM}?`
+            : `Add the next ${absM} to our running total ${running}: what is ${running} + ${absM}?`,
+          a: `${running} + ${absM} = ${nextTotal}.${g === absX ? ` That completes all ${absX} groups, so ${absM} × ${absX} = ${absProd}.` : ''}`
+        });
+        running = nextTotal;
+      }
+    }
+
+    hints.push({
+      tag: 'Combine Sign & Size',
+      q: `Now attach our locked ${finalSignWord} (${finalSignSym}) sign to ${absProd}: what is the exact value of f(${x})?`,
+      a: `${finalSignSym} with ${absProd} gives ${y}. So f(${x}) = ${y}.`
+    });
+
+    return hints;
+  }
+}
+
+/* ================= [MODULE: PROBLEM_CONTEXT] ================= */
+class ProblemContext {
+  constructor(params, displayNumberResolver) {
+    const { m, xs, targetIndex, targetX } = params;
+    const points = xs.map((x, index) => {
+      const y = MathToolkit.cleanZero(m * x);
+      return {
+        index,
+        pointNum: index + 1,
+        x,
+        y,
+        absM: Math.abs(m),
+        absX: Math.abs(x),
+        absY: Math.abs(y),
+        xDisp: MathToolkit.wrapIfNeg(x),
+        signM: MathToolkit.signWord(m),
+        signX: MathToolkit.signWord(x),
+        signY: MathToolkit.signWord(y),
+        pairText: MathToolkit.formatPoint(x, y),
+        quadrant: MathToolkit.describeQuadrant(x, y),
+        moveXText: MathToolkit.describeHorizontalMove(x),
+        moveYText: MathToolkit.describeVerticalMove(y),
+        shortMoveX: MathToolkit.describeShortMoveX(x),
+        shortMoveY: MathToolkit.describeShortMoveY(y),
+        isTarget: index === targetIndex
+      };
+    });
+
+    const targetPoint = points[targetIndex];
+    const maxAbsY = Math.max(...points.map((p) => p.absY), Math.abs(m));
+    const { yStep, yTickCount, yLimit } = MathToolkit.chooseYScale(maxAbsY);
+
+    // Prefer a non-zero point that lands between y-axis ticks for the scale-reading lesson; fallback to targetPoint
+    const betweenTickCandidate = points.find((p) => p.y !== 0 && p.y % yStep !== 0);
+    const scaleDemoPoint = betweenTickCandidate || targetPoint;
+    const scaleDemoTickInfo = MathToolkit.describeTickPosition(scaleDemoPoint.y, yStep);
+
+    this.problemId = `m=${m}|xs=${xs.join(',')}|tx=${targetX}|v=1`;
+    this.params = {
+      m,
+      xs: [...xs],
+      targetIndex,
+      targetX
+    };
+    this.derived = {
+      fnExpr: MathToolkit.formatFunction(m),
+      mDisp: MathToolkit.wrapIfNeg(m),
+      targetXDisp: MathToolkit.wrapIfNeg(targetX),
+      targetY: targetPoint.y,
+      targetPoint,
+      points,
+      maxAbsY,
+      xLimit: CONFIG.xAxisLimit,
+      yStep,
+      yTickCount,
+      yLimit,
+      scaleDemoPoint,
+      scaleDemoTickInfo,
+      slopeDirection: m > 0 ? 'uphill' : 'downhill'
+    };
+    this.invariants = {
+      coeffInRange: m >= CONFIG.coeffMin && m <= CONFIG.coeffMax && !CONFIG.coeffExcluded.includes(m),
+      fourDistinctXs: new Set(xs).size === CONFIG.xSampleCount,
+      allXsInRange: xs.every((v) => v >= CONFIG.xMin && v <= CONFIG.xMax),
+      targetMatchesFormula: targetPoint.y === MathToolkit.cleanZero(m * targetX),
+      allPointsFitScale: points.every((p) => Math.abs(p.y) < yLimit && Math.abs(p.x) < CONFIG.xAxisLimit)
+    };
+    this._resolver = displayNumberResolver;
+
+    MathToolkit.deepFreeze(this.params);
+    MathToolkit.deepFreeze(this.derived);
+    MathToolkit.deepFreeze(this.invariants);
+    Object.freeze(this);
+  }
+
+  getDisplayNumber(stepKey) {
+    return this._resolver(stepKey);
+  }
+}
+
+/* ================= [MODULE: MATH_NOTATION_RENDERER] ================= */
+class MathNotationRenderer {
+  static tok(text, variant) {
+    return `<span class="tok tok-${variant}">${MathToolkit.escapeHtml(text)}</span>`;
+  }
+
+  static boxed(text) {
+    return `<span class="boxed-answer">${MathToolkit.escapeHtml(text)}</span>`;
+  }
+
+  static repeatChips(absM, absX) {
+    if (absX === 0) {
+      return `<div class="rep-add-grid"><span class="add-chip">0 groups of ${absM} = 0</span></div>`;
+    }
+    const chips = [];
+    for (let i = 0; i < absX; i++) {
+      chips.push(`<span class="add-chip">${absM}</span>`);
+    }
+    return `<div class="rep-add-grid">${chips.join('<span class="add-plus">+</span>')}</div>`;
+  }
+
+  static xyTable(ctx, opts = {}) {
+    const { revealedCount = 4, activeIndex = -1, highlightTarget = false } = opts;
+    const pts = ctx.derived.points;
+    const xCells = pts.map((p, idx) => {
+      const cls = idx === activeIndex ? 'cell-active' : 'cell-x';
+      return `<td class="${cls}">${p.x}</td>`;
+    }).join('');
+
+    const calcCells = pts.map((p, idx) => {
+      const show = idx < revealedCount;
+      const cls = idx === activeIndex ? 'cell-active' : '';
+      return `<td class="${cls}" style="font-size:0.86rem;">${show ? `${ctx.derived.mDisp}×${p.xDisp}` : '?'}</td>`;
+    }).join('');
+
+    const yCells = pts.map((p, idx) => {
+      const show = idx < revealedCount;
+      let cls = show ? 'cell-y' : '';
+      if (idx === activeIndex) cls = 'cell-active';
+      else if (highlightTarget && p.isTarget) cls = 'cell-target';
+      return `<td class="${cls}">${show ? p.y : '?'}</td>`;
+    }).join('');
+
+    return `
+      <table class="xy-table" aria-label="Function input output table">
+        <tr><th>x (Input)</th>${xCells}</tr>
+        <tr><th>Rule (${ctx.params.m}x)</th>${calcCells}</tr>
+        <tr><th>y = f(x)</th>${yCells}</tr>
+      </table>
+    `;
+  }
+
+  static axesIntroSVG() {
+    return `
+      <div class="svg-frame">
+        <svg viewBox="0 0 460 250" role="img" aria-label="Horizontal x-axis and vertical y-axis crossing at zero">
+          <rect x="0" y="0" width="460" height="250" fill="#FFFFFF" rx="8"/>
+          <!-- Horizontal x-axis -->
+          <line x1="36" y1="125" x2="424" y2="125" stroke="#B45309" stroke-width="3.5"/>
+          <polygon points="428,125 416,118 416,132" fill="#B45309"/>
+          <polygon points="32,125 44,118 44,132" fill="#B45309"/>
+          <!-- Vertical y-axis -->
+          <line x1="230" y1="24" x2="230" y2="226" stroke="#6D28D9" stroke-width="3.5"/>
+          <polygon points="230,20 223,32 237,32" fill="#6D28D9"/>
+          <polygon points="230,230 223,218 237,218" fill="#6D28D9"/>
+          <!-- Ticks on x -->
+          ${[-3,-2,-1,1,2,3].map((v) => {
+            const px = 230 + v * 52;
+            return `<line x1="${px}" y1="119" x2="${px}" y2="131" stroke="#B45309" stroke-width="2"/>
+                    <text x="${px}" y="148" text-anchor="middle" font-size="13" font-weight="800" fill="#78350F">${v}</text>`;
+          }).join('')}
+          <!-- Ticks on y -->
+          ${[-2,-1,1,2].map((v) => {
+            const py = 125 - v * 38;
+            return `<line x1="224" y1="${py}" x2="236" y2="${py}" stroke="#6D28D9" stroke-width="2"/>
+                    <text x="215" y="${py + 4}" text-anchor="end" font-size="13" font-weight="800" fill="#581C87">${v}</text>`;
+          }).join('')}
+          <!-- Origin dot -->
+          <circle cx="230" cy="125" r="5.5" fill="#1E293B"/>
+          <!-- Labels -->
+          <rect x="294" y="88" width="122" height="26" rx="6" fill="#FEF3C7" stroke="#FCD34D"/>
+          <text x="355" y="105" text-anchor="middle" font-size="12" font-weight="800" fill="#78350F">x-axis: RIGHT (+)</text>
+          <rect x="40" y="88" width="122" height="26" rx="6" fill="#FEF3C7" stroke="#FCD34D"/>
+          <text x="101" y="105" text-anchor="middle" font-size="12" font-weight="800" fill="#78350F">x-axis: LEFT (−)</text>
+          <rect x="244" y="24" width="114" height="26" rx="6" fill="#F3E8FF" stroke="#C4B5FD"/>
+          <text x="301" y="41" text-anchor="middle" font-size="12" font-weight="800" fill="#581C87">y-axis: UP (+)</text>
+          <rect x="244" y="200" width="126" height="26" rx="6" fill="#F3E8FF" stroke="#C4B5FD"/>
+          <text x="307" y="217" text-anchor="middle" font-size="12" font-weight="800" fill="#581C87">y-axis: DOWN (−)</text>
+        </svg>
+      </div>
+    `;
+  }
+
+  static originSVG() {
+    return `
+      <div class="svg-frame">
+        <svg viewBox="0 0 460 220" role="img" aria-label="The Origin at coordinates 0, 0 where x-axis and y-axis cross">
+          <rect x="0" y="0" width="460" height="220" fill="#FFFFFF" rx="8"/>
+          ${[-4,-3,-2,-1,0,1,2,3,4].map((i) => `<line x1="${230 + i * 44}" y1="20" x2="${230 + i * 44}" y2="200" stroke="#E2E8F0" stroke-width="1"/>`).join('')}
+          ${[-2,-1,0,1,2].map((i) => `<line x1="40" y1="${110 - i * 40}" x2="420" y2="${110 - i * 40}" stroke="#E2E8F0" stroke-width="1"/>`).join('')}
+          <line x1="36" y1="110" x2="424" y2="110" stroke="#1E293B" stroke-width="2.5"/>
+          <line x1="230" y1="18" x2="230" y2="202" stroke="#1E293B" stroke-width="2.5"/>
+          <text x="415" y="102" font-size="13" font-weight="800" fill="#1E293B">x</text>
+          <text x="238" y="30" font-size="13" font-weight="800" fill="#1E293B">y</text>
+          <!-- Glowing center ring -->
+          <circle cx="230" cy="110" r="18" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="4 3"/>
+          <circle cx="230" cy="110" r="7" fill="#1D4ED8"/>
+          <rect x="252" y="54" width="152" height="44" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+          <text x="328" y="73" text-anchor="middle" font-size="13" font-weight="800" fill="#1E3A8A">ORIGIN = (0, 0)</text>
+          <text x="328" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">Always start here!</text>
+          <line x1="252" y1="88" x2="239" y2="103" stroke="#1D4ED8" stroke-width="2"/>
+        </svg>
+      </div>
+    `;
+  }
+
+  static quadrantsSVG(targetQuadrantCode) {
+    const qBox = (x, y, code, title, signs, dirs) => {
+      const active = code === targetQuadrantCode;
+      return `
+        <rect x="${x}" y="${y}" width="176" height="92" rx="10"
+              fill="${active ? '#EFF6FF' : '#F8FAFC'}"
+              stroke="${active ? '#1D4ED8' : '#CBD5E1'}"
+              stroke-width="${active ? '3' : '1.5'}"/>
+        <text x="${x + 88}" y="${y + 24}" text-anchor="middle" font-size="13" font-weight="800" fill="${active ? '#1D4ED8' : '#1E293B'}">${title}</text>
+        <text x="${x + 88}" y="${y + 47}" text-anchor="middle" font-size="15" font-weight="800" fill="${active ? '#1E3A8A' : '#334155'}">${signs}</text>
+        <text x="${x + 88}" y="${y + 70}" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">${dirs}</text>
+      `;
+    };
+    return `
+      <div class="svg-frame">
+        <svg viewBox="0 0 440 248" role="img" aria-label="Four quadrants of a coordinate plane showing positive and negative sign patterns">
+          <rect x="0" y="0" width="440" height="248" fill="#FFFFFF" rx="8"/>
+          ${qBox(24, 18, 'Q2', 'Quadrant II', '( − , + )', 'Left, then Up')}
+          ${qBox(240, 18, 'Q1', 'Quadrant I', '( + , + )', 'Right, then Up')}
+          ${qBox(24, 138, 'Q3', 'Quadrant III', '( − , − )', 'Left, then Down')}
+          ${qBox(240, 138, 'Q4', 'Quadrant IV', '( + , − )', 'Right, then Down')}
+          <!-- Axes -->
+          <line x1="16" y1="124" x2="424" y2="124" stroke="#1E293B" stroke-width="2.5"/>
+          <line x1="220" y1="10" x2="220" y2="238" stroke="#1E293B" stroke-width="2.5"/>
+          <circle cx="220" cy="124" r="5" fill="#1E293B"/>
+        </svg>
+      </div>
+    `;
+  }
+
+  static rulerZoomSVG(yVal, yStep, tickInfo) {
+    // Show a zoomed vertical y-axis segment around yVal
+    const centerTick = tickInfo.onTick ? yVal : tickInfo.lowTick;
+    const ticks = [];
+    for (let k = -1; k <= 2; k++) {
+      ticks.push(centerTick + k * yStep);
+    }
+    const minT = Math.min(...ticks);
+    const maxT = Math.max(...ticks);
+    const toY = (val) => 200 - ((val - minT) / (maxT - minT)) * 165;
+    const py = toY(yVal);
+
+    return `
+      <div class="svg-frame" style="max-width:440px;">
+        <svg viewBox="0 0 420 225" role="img" aria-label="Zoomed-in y-axis ruler showing where ${yVal} sits on a scale of ${yStep}">
+          <rect x="0" y="0" width="420" height="225" fill="#FFFFFF" rx="8"/>
+          <line x1="115" y1="22" x2="115" y2="208" stroke="#1E293B" stroke-width="3"/>
+          ${ticks.map((t) => {
+            const ty = toY(t);
+            return `
+              <line x1="103" y1="${ty}" x2="127" y2="${ty}" stroke="#1E293B" stroke-width="2.5"/>
+              <text x="92" y="${ty + 5}" text-anchor="end" font-size="14" font-weight="800" fill="#1E293B">${t}</text>
+            `;
+          }).join('')}
+          <!-- Minor 1-unit helper notches inside the bracketed interval -->
+          ${!tickInfo.onTick ? Array.from({ length: yStep - 1 }, (_, i) => {
+            const minorVal = tickInfo.lowTick + (i + 1);
+            const my = toY(minorVal);
+            return `<line x1="109" y1="${my}" x2="121" y2="${my}" stroke="#94A3B8" stroke-width="1.5"/>`;
+          }).join('') : ''}
+          <!-- Highlighted y value -->
+          <circle cx="115" cy="${py}" r="7.5" fill="#581C87" stroke="#FFFFFF" stroke-width="2"/>
+          <line x1="124" y1="${py}" x2="164" y2="${py}" stroke="#581C87" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <rect x="166" y="${Math.max(14, Math.min(168, py - 24))}" width="234" height="48" rx="8" fill="#F3E8FF" stroke="#C4B5FD" stroke-width="2"/>
+          <text x="283" y="${Math.max(14, Math.min(168, py - 24)) + 20}" text-anchor="middle" font-size="14" font-weight="800" fill="#581C87">y = ${yVal}</text>
+          <text x="283" y="${Math.max(14, Math.min(168, py - 24)) + 38}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">
+            ${tickInfo.onTick ? `Right on tick ${yVal}!` : `Between ${tickInfo.lowTick} & ${tickInfo.highTick} (${tickInfo.distFromCloser} from ${tickInfo.closerTick})`}
+          </text>
+        </svg>
+      </div>
+    `;
+  }
+
+  static coordinateGraphSVG(ctx, opts = {}) {
+    const {
+      plottedIndices = [],
+      activeMoveIndex = -1,
+      showLine = false,
+      showTargetReadout = false,
+      highlightOrigin = false
+    } = opts;
+
+    const W = 460;
+    const H = 400;
+    const left = 54;
+    const right = 428;
+    const top = 26;
+    const bottom = 370;
+    const xLimit = ctx.derived.xLimit; // 5
+    const yLimit = ctx.derived.yLimit;
+    const yStep = ctx.derived.yStep;
+    const yTickCount = ctx.derived.yTickCount;
+
+    const toSvgX = (xVal) => left + ((xVal + xLimit) / (2 * xLimit)) * (right - left);
+    const toSvgY = (yVal) => bottom - ((yVal + yLimit) / (2 * yLimit)) * (bottom - top);
+    const ox = toSvgX(0);
+    const oy = toSvgY(0);
+
+    // Vertical grid lines
+    const vGrid = [];
+    for (let xv = -xLimit; xv <= xLimit; xv++) {
+      const sx = toSvgX(xv);
+      vGrid.push(`<line x1="${sx.toFixed(1)}" y1="${top}" x2="${sx.toFixed(1)}" y2="${bottom}" stroke="${xv === 0 ? '#1E293B' : '#E2E8F0'}" stroke-width="${xv === 0 ? 2.2 : 1}"/>`);
+      if (xv !== 0 && Math.abs(xv) < xLimit) {
+        vGrid.push(`<line x1="${sx.toFixed(1)}" y1="${(oy - 4).toFixed(1)}" x2="${sx.toFixed(1)}" y2="${(oy + 4).toFixed(1)}" stroke="#1E293B" stroke-width="1.5"/>`);
+        vGrid.push(`<text x="${sx.toFixed(1)}" y="${(oy + 17).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">${xv}</text>`);
+      }
+    }
+
+    // Horizontal grid lines
+    const hGrid = [];
+    for (let k = -yTickCount; k <= yTickCount; k++) {
+      const yv = k * yStep;
+      const sy = toSvgY(yv);
+      hGrid.push(`<line x1="${left}" y1="${sy.toFixed(1)}" x2="${right}" y2="${sy.toFixed(1)}" stroke="${yv === 0 ? '#1E293B' : '#E2E8F0'}" stroke-width="${yv === 0 ? 2.2 : 1}"/>`);
+      if (yv !== 0 && Math.abs(k) < yTickCount) {
+        hGrid.push(`<line x1="${(ox - 4).toFixed(1)}" y1="${sy.toFixed(1)}" x2="${(ox + 4).toFixed(1)}" y2="${sy.toFixed(1)}" stroke="#1E293B" stroke-width="1.5"/>`);
+        hGrid.push(`<text x="${(ox - 8).toFixed(1)}" y="${(sy + 4).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="700" fill="#334155">${yv}</text>`);
+      }
+    }
+
+    // Clipped straight line f(x) = mx
+    let lineMarkup = '';
+    if (showLine) {
+      const m = ctx.params.m;
+      const xClip = Math.min(xLimit - 0.25, (yLimit * 0.94) / Math.abs(m));
+      const xStart = -xClip;
+      const yStart = m * xStart;
+      const xEnd = xClip;
+      const yEnd = m * xEnd;
+      const sx1 = toSvgX(xStart);
+      const sy1 = toSvgY(yStart);
+      const sx2 = toSvgX(xEnd);
+      const sy2 = toSvgY(yEnd);
+
+      // Compute clean arrowheads along line direction
+      const dx = sx2 - sx1;
+      const dy = sy2 - sy1;
+      const len = Math.hypot(dx, dy) || 1;
+      const ux = dx / len;
+      const uy = dy / len;
+      const arrowHead = (px, py, dir) => {
+        const bx = px - dir * ux * 10;
+        const by = py - dir * uy * 10;
+        const nx = -uy * 5;
+        const ny = ux * 5;
+        return `<polygon points="${px.toFixed(1)},${py.toFixed(1)} ${(bx + nx).toFixed(1)},${(by + ny).toFixed(1)} ${(bx - nx).toFixed(1)},${(by - ny).toFixed(1)}" fill="#1D4ED8"/>`;
+      };
+
+      lineMarkup = `
+        <line x1="${sx1.toFixed(1)}" y1="${sy1.toFixed(1)}" x2="${sx2.toFixed(1)}" y2="${sy2.toFixed(1)}" stroke="#1D4ED8" stroke-width="3"/>
+        ${arrowHead(sx2, sy2, 1)}
+        ${arrowHead(sx1, sy1, -1)}
+        <rect x="${left + 6}" y="${top + 6}" width="118" height="24" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+        <text x="${left + 65}" y="${top + 22}" text-anchor="middle" font-size="12" font-weight="800" fill="#1E3A8A">${ctx.derived.fnExpr}</text>
+      `;
+    }
+
+    // Two-move dashed guide arrows for activeMoveIndex
+    let moveMarkup = '';
+    if (activeMoveIndex >= 0 && activeMoveIndex < ctx.derived.points.length) {
+      const p = ctx.derived.points[activeMoveIndex];
+      const px = toSvgX(p.x);
+      const py = toSvgY(p.y);
+      if (p.x !== 0) {
+        moveMarkup += `<line x1="${ox.toFixed(1)}" y1="${oy.toFixed(1)}" x2="${px.toFixed(1)}" y2="${oy.toFixed(1)}" stroke="#D97706" stroke-width="3.2" stroke-dasharray="6 4"/>`;
+        moveMarkup += `<circle cx="${px.toFixed(1)}" cy="${oy.toFixed(1)}" r="4" fill="#D97706"/>`;
+      }
+      if (p.y !== 0) {
+        moveMarkup += `<line x1="${px.toFixed(1)}" y1="${oy.toFixed(1)}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="#7C3AED" stroke-width="3.2" stroke-dasharray="6 4"/>`;
+      }
+    }
+
+    // Target readout dashed lines (x-axis -> line -> y-axis)
+    let targetReadoutMarkup = '';
+    if (showTargetReadout) {
+      const tp = ctx.derived.targetPoint;
+      const px = toSvgX(tp.x);
+      const py = toSvgY(tp.y);
+      targetReadoutMarkup = `
+        <line x1="${px.toFixed(1)}" y1="${oy.toFixed(1)}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="#059669" stroke-width="2.8" stroke-dasharray="5 4"/>
+        <line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${ox.toFixed(1)}" y2="${py.toFixed(1)}" stroke="#059669" stroke-width="2.8" stroke-dasharray="5 4"/>
+        <circle cx="${px.toFixed(1)}" cy="${oy.toFixed(1)}" r="5" fill="#D97706" stroke="#FFFFFF" stroke-width="1.5"/>
+        <circle cx="${ox.toFixed(1)}" cy="${py.toFixed(1)}" r="5.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.5"/>
+      `;
+    }
+
+    // Highlight origin if requested
+    const originHighlight = highlightOrigin
+      ? `<circle cx="${ox.toFixed(1)}" cy="${oy.toFixed(1)}" r="10" fill="none" stroke="#059669" stroke-width="2.5" stroke-dasharray="3 2"/>`
+      : '';
+
+    // Plotted point dots & smart non-clipping labels
+    const dotsMarkup = plottedIndices.map((idx) => {
+      const p = ctx.derived.points[idx];
+      const px = toSvgX(p.x);
+      const py = toSvgY(p.y);
+      const isCurrent = idx === activeMoveIndex;
+      const isTarget = p.isTarget && (showTargetReadout || showLine);
+      const fill = isTarget ? '#059669' : (isCurrent ? '#7C3AED' : '#1D4ED8');
+      const r = isCurrent || isTarget ? 6.8 : 5.2;
+
+      // Smart label anchor so labels never clip off left/right/top/bottom
+      const labelRight = p.x < 2;
+      const lx = labelRight ? Math.min(right - 4, px + 10) : Math.max(left + 4, px - 10);
+      const anchor = labelRight ? 'start' : 'end';
+      const ly = p.y >= 0 ? Math.max(top + 14, py - 8) : Math.min(bottom - 6, py + 16);
+
+      return `
+        <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r}" fill="${fill}" stroke="#FFFFFF" stroke-width="2"/>
+        <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-size="11.5" font-weight="800"
+              fill="${fill}" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">${p.pairText}</text>
+      `;
+    }).join('');
+
+    return `
+      <div class="svg-frame">
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Coordinate plane graph for ${ctx.derived.fnExpr}">
+          <rect x="0" y="0" width="${W}" height="${H}" fill="#FFFFFF" rx="8"/>
+          ${vGrid.join('')}
+          ${hGrid.join('')}
+          <!-- Axis arrowheads -->
+          <polygon points="${right + 4},${oy.toFixed(1)} ${right - 6},${(oy - 5).toFixed(1)} ${right - 6},${(oy + 5).toFixed(1)}" fill="#1E293B"/>
+          <polygon points="${left - 4},${oy.toFixed(1)} ${left + 6},${(oy - 5).toFixed(1)} ${left + 6},${(oy + 5).toFixed(1)}" fill="#1E293B"/>
+          <polygon points="${ox.toFixed(1)},${top - 4} ${(ox - 5).toFixed(1)},${top + 6} ${(ox + 5).toFixed(1)},${top + 6}" fill="#1E293B"/>
+          <polygon points="${ox.toFixed(1)},${bottom + 4} ${(ox - 5).toFixed(1)},${bottom - 6} ${(ox + 5).toFixed(1)},${bottom - 6}" fill="#1E293B"/>
+          <!-- Axis end labels -->
+          <text x="${right + 8}" y="${(oy + 4).toFixed(1)}" font-size="12" font-weight="800" fill="#1E293B">x</text>
+          <text x="${left - 20}" y="${(oy + 4).toFixed(1)}" font-size="12" font-weight="800" fill="#1E293B">−x</text>
+          <text x="${(ox + 8).toFixed(1)}" y="${top + 6}" font-size="12" font-weight="800" fill="#1E293B">y</text>
+          <text x="${(ox + 8).toFixed(1)}" y="${bottom + 14}" font-size="12" font-weight="800" fill="#1E293B">−y</text>
+          <text x="${(ox - 8).toFixed(1)}" y="${(oy + 14).toFixed(1)}" text-anchor="end" font-size="10.5" font-weight="800" fill="#64748B">0</text>
+          ${lineMarkup}
+          ${moveMarkup}
+          ${targetReadoutMarkup}
+          ${originHighlight}
+          ${dotsMarkup}
+        </svg>
+        <div class="scale-pill">Scale: x-axis = 1 unit per box &nbsp;|&nbsp; y-axis = ${yStep} units per box</div>
+      </div>
+    `;
+  }
+}
+
+/* ================= [MODULE: CHECKPOINT_VALIDATOR] ================= */
+class CheckpointValidator {
+  static evaluate(checkpoint, rawInput) {
+    if (checkpoint.type === 'choice') {
+      const val = String(rawInput);
+      if (val === String(checkpoint.correctValue)) {
+        return {
+          ok: true,
+          normalizedInput: val,
+          feedbackCode: 'CORRECT',
+          feedbackMessage: 'Correct! Click Next Step when you are ready.'
+        };
+      }
+      const custom = checkpoint.misconceptions && checkpoint.misconceptions[val];
+      return {
+        ok: false,
+        normalizedInput: val,
+        feedbackCode: custom ? 'MISCONCEPTION' : 'RETRY',
+        feedbackMessage: custom || 'Not quite yet. Check the visual above or click Need a Hint.'
+      };
+    }
+
+    if (checkpoint.type === 'integer') {
+      const trimmed = String(rawInput).trim().replace(/−/g, '-');
+      if (trimmed === '' || !/^[+-]?\d+$/.test(trimmed)) {
+        return {
+          ok: false,
+          normalizedInput: trimmed,
+          feedbackCode: 'INVALID',
+          feedbackMessage: 'Please type a whole number (you can include a minus sign like -12).'
+        };
+      }
+      const parsed = MathToolkit.cleanZero(Number(trimmed));
+      const expected = MathToolkit.cleanZero(Number(checkpoint.correctValue));
+      if (parsed === expected) {
+        return {
+          ok: true,
+          normalizedInput: String(parsed),
+          feedbackCode: 'CORRECT',
+          feedbackMessage: `Spot on! ${parsed} is right. Click Next Step to continue.`
+        };
+      }
+      const custom = checkpoint.misconceptions && checkpoint.misconceptions[String(parsed)];
+      return {
+        ok: false,
+        normalizedInput: String(parsed),
+        feedbackCode: custom ? 'MISCONCEPTION' : 'RETRY',
+        feedbackMessage: custom || 'Good try! Check the step above or click Need a Hint for a bridge.'
+      };
+    }
+
+    return {
+      ok: false,
+      normalizedInput: String(rawInput),
+      feedbackCode: 'UNSUPPORTED',
+      feedbackMessage: 'Unable to check this answer type.'
+    };
+  }
+}
+
+/* ================= [MODULE: BASE_MATH_STEP] ================= */
+class BaseMathStep {
+  constructor({ stepKey, version = '1.0.0', title, ruleName, readOnlyDependencies = [] }) {
+    this.stepKey = stepKey;
+    this.version = version;
+    this.title = title;
+    this.ruleName = ruleName;
+    this.readOnlyDependencies = Object.freeze([...readOnlyDependencies]);
+  }
+
+  buildWhatWeDo(_ctx) { throw new Error(`buildWhatWeDo missing in ${this.stepKey}`); }
+  buildVisualHTML(_ctx, _ui) { throw new Error(`buildVisualHTML missing in ${this.stepKey}`); }
+  buildSummaryResult(_ctx) { throw new Error(`buildSummaryResult missing in ${this.stepKey}`); }
+  buildWhyItWorks(_ctx) { throw new Error(`buildWhyItWorks missing in ${this.stepKey}`); }
+  buildCheckpoint(_ctx) { throw new Error(`buildCheckpoint missing in ${this.stepKey}`); }
+  buildHints(_ctx) { throw new Error(`buildHints missing in ${this.stepKey}`); }
+
+  evaluate(rawInput, ctx) {
+    const checkpoint = this.buildCheckpoint(ctx);
+    return CheckpointValidator.evaluate(checkpoint, rawInput);
+  }
+
+  buildViewModel(ctx, ui) {
+    const checkpoint = this.buildCheckpoint(ctx);
+    const hints = this.buildHints(ctx);
+    const vm = {
+      stepKey: this.stepKey,
+      version: this.version,
+      title: this.title,
+      ruleName: this.ruleName,
+      whatWeDo: this.buildWhatWeDo(ctx),
+      visualHTML: this.buildVisualHTML(ctx, ui),
+      summaryResult: this.buildSummaryResult(ctx),
+      whyItWorks: this.buildWhyItWorks(ctx),
+      checkpoint: {
+        ...checkpoint,
+        hints
+      }
+    };
+    this.assertValidContract(vm);
+    return vm;
+  }
+
+  assertValidContract(vm) {
+    if (!vm.stepKey || !vm.title || !vm.whatWeDo || !vm.visualHTML || !vm.whyItWorks) {
+      throw new Error(`Incomplete view model in step ${this.stepKey}`);
+    }
+    if (!vm.checkpoint || !Array.isArray(vm.checkpoint.hints) || vm.checkpoint.hints.length < 3) {
+      throw new Error(`Step ${this.stepKey} must have at least 3 IBQ hints.`);
+    }
+    for (const h of vm.checkpoint.hints) {
+      if (!h.tag || !h.q || !h.a) {
+        throw new Error(`Malformed IBQ hint in step ${this.stepKey}`);
+      }
+    }
+    if (vm.checkpoint.type === 'choice') {
+      const vals = vm.checkpoint.options.map((o) => String(o.value));
+      if (new Set(vals).size !== vals.length) {
+        throw new Error(`Duplicate choice values in step ${this.stepKey}`);
+      }
+      if (!vals.includes(String(vm.checkpoint.correctValue))) {
+        throw new Error(`Correct choice missing in step ${this.stepKey}`);
+      }
+    }
+    const checkStrings = [vm.whatWeDo, vm.summaryResult, vm.whyItWorks, vm.checkpoint.question];
+    for (const s of checkStrings) {
+      if (String(s).includes('undefined') || String(s).includes('NaN')) {
+        throw new Error(`Invalid token (undefined/NaN) rendered in step ${this.stepKey}`);
+      }
+    }
+  }
+
+  selfTest(ctx, ui) {
+    this.buildViewModel(ctx, ui);
+    return true;
+  }
+}
+
+/* ================= [MODULE: STEP_CLASSES] ================= */
+
+class Step_01_ReadFunctionQuestion extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'read_function_question',
+      version: '1.0.0',
+      title: 'Read the Function Rule Carefully',
+      ruleName: 'Understanding f(x) Notation',
+      readOnlyDependencies: ['params.m', 'params.targetX', 'derived.fnExpr']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return `Read f(x) = ${ctx.params.m}x as a rule that takes an input x and returns an output.`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    return `
+      <div class="math-big">
+        ${ui.tok(ctx.derived.fnExpr, 'a')} &nbsp; at &nbsp; ${ui.tok(`f(${ctx.params.targetX})`, 'b')}
+      </div>
+      <div class="machine-row">
+        <div class="machine-box">
+          <small>Input goes in</small>
+          ${ui.tok(`x = ${ctx.params.targetX}`, 'b')}
+        </div>
+        <div class="machine-arrow">→</div>
+        <div class="machine-box">
+          <small>Function Machine f</small>
+          ${ui.tok(`multiply by ${ctx.params.m}`, 'a')}
+        </div>
+        <div class="machine-arrow">→</div>
+        <div class="machine-box">
+          <small>Output comes out</small>
+          ${ui.tok(`f(${ctx.params.targetX}) = ?`, 'ans')}
+        </div>
+      </div>
+      <div class="note-callout">
+        <span class="note-tag">Important Warning</span>
+        <p class="note-text">
+          <code>f(x)</code> does <strong>NOT</strong> mean "f multiplied by x". It is read "f of x"—meaning "the output of rule f when we feed in x".
+        </p>
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `Rule: ${ctx.derived.fnExpr}, find f(${ctx.params.targetX})`;
+  }
+
+  buildWhyItWorks(ctx) {
+    return `Mathematicians write f(x) like a label on a machine: f is the machine's name, and (x) is the slot where we drop in our chosen number (${ctx.params.targetX}).`;
+  }
+
+  buildCheckpoint(ctx) {
+    return {
+      type: 'choice',
+      question: `In "${ctx.derived.fnExpr}", what does the symbol f(x) mean?`,
+      options: [
+        { label: 'The output of function rule f for input x', value: 'output' },
+        { label: 'The letter f multiplied by x', value: 'mult' },
+        { label: 'f divided by x', value: 'div' }
+      ],
+      correctValue: 'output',
+      misconceptions: {
+        mult: 'Very common trap! Usually brackets mean multiply, EXCEPT in function names like f(x). Here f(x) means "output of rule f at input x".',
+        div: 'There is no division here. f(x) simply names the output value that comes out when you plug in x.'
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    return [
+      {
+        tag: 'Spot the Warning Box',
+        q: `What does the green Important Warning box say f(x) does NOT mean?`,
+        a: `It says f(x) does NOT mean "f multiplied by x".`
+      },
+      {
+        tag: 'Read the Machine',
+        q: `In the three boxes above, what comes out of the Function Machine on the right?`,
+        a: `The output f(${ctx.params.targetX}) comes out after we feed input x into rule f.`
+      },
+      {
+        tag: 'Final Bridge',
+        q: `So which choice correctly defines f(x)?`,
+        a: `"The output of function rule f for input x."`
+      }
+    ];
+  }
+}
+
+class Step_02_IdentifyVariables extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'identify_variables',
+      version: '1.0.0',
+      title: 'Spot the Independent Variable (x)',
+      ruleName: 'Univariate Function Roles',
+      readOnlyDependencies: ['params.targetX', 'derived.fnExpr']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return `Confirm that x is our single input (independent variable) and its given value is ${ctx.params.targetX}.`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    return `
+      <div class="note-callout">
+        <span class="note-tag">Word Meaning</span>
+        <p class="note-text">
+          <strong>Univariate</strong> = <strong>Uni</strong> (one) + <strong>variate</strong> (variable). There is only <strong>one</strong> input letter: ${ui.tok('x', 'b')}.
+        </p>
+      </div>
+      <div class="sub-arrow">↓ &nbsp; Two roles in ${ctx.derived.fnExpr} &nbsp; ↓</div>
+      <div class="move-cards">
+        <div class="move-card move-x">
+          <small>Independent Variable (We choose it)</small>
+          <strong>x</strong> — given value: <strong>x = ${ctx.params.targetX}</strong>
+        </div>
+        <div class="move-card move-y">
+          <small>Dependent Output (Depends on x)</small>
+          <strong>f(x)</strong> (also called <strong>y</strong> on a graph)
+        </div>
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `Independent variable x = ${ctx.params.targetX}`;
+  }
+
+  buildWhyItWorks(_ctx) {
+    return `x is called "independent" because we are free to pick any input number for x. The answer f(x) (which we plot as y) is "dependent" because its value waits on what we picked for x.`;
+  }
+
+  buildCheckpoint(ctx) {
+    return {
+      type: 'choice',
+      question: `In our question "Evaluate ${ctx.derived.fnExpr} at f(${ctx.params.targetX})", what is the given value of the independent variable x?`,
+      options: [
+        { label: `x = ${ctx.params.targetX}`, value: 'right' },
+        { label: `x = ${ctx.params.m}`, value: 'coeff' },
+        { label: `x = 0`, value: 'zero' }
+      ],
+      correctValue: 'right',
+      misconceptions: {
+        coeff: `Careful! ${ctx.params.m} is the fixed multiplier (coefficient) in front of x. The number inside f(${ctx.params.targetX}) tells us the value of x.`,
+        zero: `Look inside the brackets of f(${ctx.params.targetX}). The number sitting in x's seat is ${ctx.params.targetX}, not 0.`
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    return [
+      {
+        tag: 'Match the Seat',
+        q: `Compare f(x) with f(${ctx.params.targetX}). Which number sits in the exact same spot as x?`,
+        a: `${ctx.params.targetX} sits right inside the brackets where x was.`
+      },
+      {
+        tag: 'Separate the Coefficient',
+        q: `What job does ${ctx.params.m} do in ${ctx.derived.fnExpr}?`,
+        a: `${ctx.params.m} is the fixed number that multiplies x—it is NOT the value of x.`
+      },
+      {
+        tag: 'Final Bridge',
+        q: `So what is the given value of the independent variable x?`,
+        a: `x = ${ctx.params.targetX}.`
+      }
+    ];
+  }
+}
+
+class Step_03_UnpackHiddenMultiply extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'unpack_hidden_multiply',
+      version: '1.0.0',
+      title: 'Reveal the Hidden Multiplication Sign',
+      ruleName: 'Implicit Multiplication & Negative Brackets',
+      readOnlyDependencies: ['params.m', 'derived.mDisp']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return `Rewrite ${ctx.params.m}x with an explicit × sign so the hidden action is visible.`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const isNeg = ctx.params.m < 0;
+    return `
+      <div class="math-big">
+        ${ui.tok(`${ctx.params.m}x`, 'a')}
+      </div>
+      <div class="sub-arrow">↓ &nbsp; A number touching a letter always means multiply (×) &nbsp; ↓</div>
+      <div class="math-big">
+        ${ui.tok(ctx.derived.mDisp, 'a')} ${ui.tok('×', 'op')} ${ui.tok('x', 'b')}
+      </div>
+      <div class="note-callout" style="margin-top:12px;">
+        <span class="note-tag">Algebra Shorthand</span>
+        <p class="note-text">
+          In algebra, writers hide the <code>×</code> sign so it does not look like the letter <code>x</code>. ${isNeg ? `We also place negative numbers like <strong>${ctx.derived.mDisp}</strong> inside brackets so signs stay neat.` : `Always mentally put the <code>×</code> back whenever you plug in a number.`}
+        </p>
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `${ctx.params.m}x means ${ctx.derived.mDisp} × x`;
+  }
+
+  buildWhyItWorks(ctx) {
+    return `Writing ${ctx.params.m} × x makes it 100% clear that we are multiplying ${ctx.params.m} by x—not adding or subtracting ${ctx.params.m} and x.`;
+  }
+
+  buildCheckpoint(ctx) {
+    return {
+      type: 'choice',
+      question: `What math operation is hiding between ${ctx.params.m} and x in "${ctx.params.m}x"?`,
+      options: [
+        { label: `Multiply: ${ctx.derived.mDisp} × x`, value: 'mult' },
+        { label: `Add: ${ctx.derived.mDisp} + x`, value: 'add' },
+        { label: `Subtract: ${ctx.derived.mDisp} − x`, value: 'sub' }
+      ],
+      correctValue: 'mult',
+      misconceptions: {
+        add: `If it meant add, there would be a visible + sign (${ctx.params.m} + x). No symbol between a number and a letter ALWAYS means multiply (×).`,
+        sub: `If it meant subtract, there would be a minus sign between ${ctx.params.m} and x (${ctx.params.m} − x). Touching means multiply (×).`
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    return [
+      {
+        tag: 'Look Between Them',
+        q: `In "${ctx.params.m}x", is there a + or − sign sitting between ${ctx.params.m} and x?`,
+        a: `No! ${ctx.params.m} and x are sitting directly side by side.`
+      },
+      {
+        tag: 'Algebra Rule',
+        q: `When a number sits directly next to a letter with no sign between them, what operation is hidden there?`,
+        a: `Multiplication (×) is hidden between them.`
+      },
+      {
+        tag: 'Final Bridge',
+        q: `So how do we rewrite ${ctx.params.m}x explicitly?`,
+        a: `Multiply: ${ctx.derived.mDisp} × x.`
+      }
+    ];
+  }
+}
+
+class Step_04_SubstituteTargetX extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'substitute_target_x',
+      version: '1.0.0',
+      title: 'Plug the Target Value into x',
+      ruleName: 'Clean Substitution',
+      readOnlyDependencies: ['params.m', 'params.targetX', 'derived.mDisp', 'derived.targetXDisp']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return `Replace x with ${ctx.derived.targetXDisp} inside our multiplication setup.`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const xNeg = ctx.params.targetX < 0;
+    return `
+      <div class="math-big">
+        f(${ui.tok('x', 'b')}) = ${ui.tok(ctx.derived.mDisp, 'a')} ${ui.tok('×', 'op')} ${ui.tok('x', 'b')}
+      </div>
+      <div class="sub-arrow">↓ &nbsp; Replace x with ${ctx.params.targetX} ${xNeg ? '(wrap negative in brackets!)' : ''} &nbsp; ↓</div>
+      <div class="math-big">
+        f(${ui.tok(ctx.params.targetX, 'b')}) = ${ui.tok(ctx.derived.mDisp, 'a')} ${ui.tok('×', 'op')} ${ui.tok(ctx.derived.targetXDisp, 'b')}
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `f(${ctx.params.targetX}) = ${ctx.derived.mDisp} × ${ctx.derived.targetXDisp}`;
+  }
+
+  buildWhyItWorks(ctx) {
+    return `Substitution works like swapping a player on a sports field: x steps off, and ${ctx.params.targetX} steps into x's exact spot. Wrapping negative numbers in brackets keeps × and − from colliding.`;
+  }
+
+  buildCheckpoint(ctx) {
+    const m = ctx.params.m;
+    const x = ctx.params.targetX;
+    const mDisp = ctx.derived.mDisp;
+    const xDisp = ctx.derived.targetXDisp;
+    const rightExpr = `${mDisp} × ${xDisp}`;
+    const addExpr = `${mDisp} + ${xDisp}`;
+    const swapExpr = x < 0 ? `${mDisp} × ${Math.abs(x)}` : `${mDisp} × (-${x})`;
+
+    return {
+      type: 'choice',
+      question: `When we plug x = ${x} into ${ctx.derived.fnExpr}, which setup is right?`,
+      options: [
+        { label: rightExpr, value: 'right' },
+        { label: addExpr, value: 'add' },
+        { label: swapExpr, value: 'wrongSign' }
+      ],
+      correctValue: 'right',
+      misconceptions: {
+        add: `Remember Step ${ctx.getDisplayNumber('unpack_hidden_multiply')}: ${m}x means multiply (×), not add (+).`,
+        wrongSign: `Check the sign of x carefully! We are plugging in x = ${x}, so its sign must stay exact (${xDisp}).`
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    return [
+      {
+        tag: 'Recall the Operation',
+        q: `From Step ${ctx.getDisplayNumber('unpack_hidden_multiply')}, what operation connects ${ctx.derived.mDisp} and x?`,
+        a: `Multiplication (×): ${ctx.derived.mDisp} × x.`
+      },
+      {
+        tag: 'Check Target x',
+        q: `What value of x are we plugging in from Step ${ctx.getDisplayNumber('identify_variables')}?`,
+        a: `We are plugging in x = ${ctx.params.targetX}${ctx.params.targetX < 0 ? `, written inside brackets as ${ctx.derived.targetXDisp}` : ''}.`
+      },
+      {
+        tag: 'Final Bridge',
+        q: `Put ${ctx.derived.targetXDisp} into x's seat after ×: what is the full setup?`,
+        a: `${ctx.derived.mDisp} × ${ctx.derived.targetXDisp}.`
+      }
+    ];
+  }
+}
+
+class Step_05_EvaluateTargetY extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'evaluate_target_y',
+      version: '1.0.0',
+      title: 'Calculate the Target Output Value',
+      ruleName: 'Sign Rule + Plain Multiplication',
+      readOnlyDependencies: ['params.m', 'params.targetX', 'derived.targetPoint']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return `Find the exact value of ${ctx.derived.mDisp} × ${ctx.derived.targetXDisp} using sign rule first, then plain numbers.`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const tp = ctx.derived.targetPoint;
+    const sameSign = (ctx.params.m < 0 && tp.x < 0) || (ctx.params.m > 0 && tp.x > 0);
+    const finalSignWord = sameSign ? 'Positive' : 'Negative';
+    const finalSignSym = sameSign ? '+' : '−';
+    return `
+      <div class="sign-rule-box">
+        <div class="rule-stack">${ui.tok(tp.signM, 'a')}<small>m = ${ctx.params.m}</small></div>
+        <div style="font-size:1.3rem;font-weight:900;">×</div>
+        <div class="rule-stack">${ui.tok(tp.signX, 'b')}<small>x = ${tp.x}</small></div>
+        <div style="font-size:1.3rem;font-weight:900;">=</div>
+        <div class="rule-stack">${ui.tok(finalSignWord, 'sign')}<small>sign (${finalSignSym})</small></div>
+      </div>
+      <div class="sub-arrow">↓ &nbsp; Plain numbers: ${tp.absM} × ${tp.absX} (${tp.absX} ${tp.absX === 1 ? 'group' : 'groups'} of ${tp.absM}) &nbsp; ↓</div>
+      ${ui.repeatChips(tp.absM, tp.absX)}
+      <div class="math-big" style="margin-top:10px;">
+        f(${ui.tok(tp.x, 'b')}) = ${ui.boxed(tp.y)}
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    const tp = ctx.derived.targetPoint;
+    return `f(${tp.x}) = ${tp.y}`;
+  }
+
+  buildWhyItWorks(ctx) {
+    const tp = ctx.derived.targetPoint;
+    return `Splitting sign and size protects your working memory: first lock the sign (Same signs → +, Different signs → −), then multiply ${tp.absM} × ${tp.absX} = ${tp.absY}, and combine them to get ${tp.y}.`;
+  }
+
+  buildCheckpoint(ctx) {
+    const tp = ctx.derived.targetPoint;
+    const m = ctx.params.m;
+    const misconceptions = {};
+    if (-tp.y !== tp.y) {
+      misconceptions[String(-tp.y)] = `Right size (${tp.absY}), wrong sign! Check the sign rule: ${tp.signM} × ${tp.signX} gives a ${tp.signY} answer (${tp.y}).`;
+    }
+    const sumTrap = m + tp.x;
+    if (sumTrap !== tp.y) {
+      misconceptions[String(sumTrap)] = `Careful! ${m} + ${tp.x} = ${sumTrap} is addition. We need multiplication: ${ctx.derived.mDisp} × ${tp.xDisp}.`;
+    }
+    return {
+      type: 'integer',
+      question: `Type the exact value of f(${tp.x}) = ${ctx.derived.mDisp} × ${tp.xDisp}:`,
+      correctValue: tp.y,
+      misconceptions
+    };
+  }
+
+  buildHints(ctx) {
+    const tp = ctx.derived.targetPoint;
+    return MathToolkit.buildMultiplicationRunningHints(ctx.params.m, tp.x, tp.y, `f(${tp.x})`);
+  }
+}
+
+class Step_06_WhyFourXValues extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'why_four_x_values',
+      version: '1.0.0',
+      title: 'Choose 4 x-Values to Build Our Graph',
+      ruleName: 'Preparing the Graph Table',
+      readOnlyDependencies: ['params.xs', 'params.targetX']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return `See our 4 chosen x-values (${ctx.params.xs.join(', ')}) from −4 to +4 so we can draw the whole line.`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const chips = ctx.params.xs.map((xv) => {
+      const isT = xv === ctx.params.targetX;
+      return `${ui.tok(`x = ${xv}${isT ? ' ★' : ''}`, isT ? 'ans' : 'b')}`;
+    }).join(' &nbsp; ');
+    return `
+      <div class="math-big">${chips}</div>
+      <div class="note-callout" style="margin-top:12px;">
+        <span class="note-tag">Why 4 Points Instead of Just 1?</span>
+        <p class="note-text">
+          • <strong>1 dot</strong> is not enough—hundreds of different lines can pass through one dot.<br>
+          • <strong>2 dots</strong> connect into a line, and <strong>4 dots</strong> act as a built-in safety check: if all 4 dots line up straight, we know our math is right!
+        </p>
+      </div>
+      ${ui.xyTable(ctx, { revealedCount: 0 })}
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `4 x-values: ${ctx.params.xs.join(', ')}`;
+  }
+
+  buildWhyItWorks(ctx) {
+    return `Our 4 x-values (${ctx.params.xs.join(', ')}) are small whole numbers between −4 and +4, and they include our target x = ${ctx.params.targetX} (marked ★) so we can see our answer right on the line.`;
+  }
+
+  buildCheckpoint(ctx) {
+    return {
+      type: 'choice',
+      question: 'Why do we calculate 4 points instead of stopping at just 1 point to draw a graph?',
+      options: [
+        { label: 'One dot cannot show a line; 4 dots show the straight line and check our work', value: 'right' },
+        { label: 'Because every graph is only allowed to have 4 dots total', value: 'onlyFour' },
+        { label: 'Because we have to add all 4 x-values together', value: 'sum' }
+      ],
+      correctValue: 'right',
+      misconceptions: {
+        onlyFour: 'A line actually has infinite points! We pick 4 easy points so we can place our ruler accurately and double-check that they line up.',
+        sum: 'We never add the x-values together. Each x-value gets its own separate y output to form one dot on the graph.'
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    return [
+      {
+        tag: 'Imagine One Dot',
+        q: `If you draw just 1 single dot on paper, how many different straight lines could pass through it?`,
+        a: `Countless lines in every direction—1 dot alone cannot tell you which way the line tilts.`
+      },
+      {
+        tag: 'Check the Safety Benefit',
+        q: `According to the green box above, what extra benefit do 4 dots give us?`,
+        a: `If all 4 dots line up cleanly on one straight edge, it confirms we made zero calculation errors.`
+      },
+      {
+        tag: 'Final Bridge',
+        q: `So why do we compute 4 points (${ctx.params.xs.join(', ')})?`,
+        a: `One dot cannot show a line; 4 dots show the straight line and check our work.`
+      }
+    ];
+  }
+}
+
+/* Base specialized class for computing Points 1..4 cleanly without duplicating structure */
+class BaseComputePointStep extends BaseMathStep {
+  constructor({ stepKey, version = '1.0.0', pointIndex }) {
+    const num = pointIndex + 1;
+    super({
+      stepKey,
+      version,
+      title: `Calculate Table Output #${num}`,
+      ruleName: `Evaluating Point ${num} of 4`,
+      readOnlyDependencies: ['params.m', `derived.points[${pointIndex}]`]
+    });
+    this.pointIndex = pointIndex;
+  }
+
+  _getPoint(ctx) {
+    return ctx.derived.points[this.pointIndex];
+  }
+
+  buildWhatWeDo(ctx) {
+    const p = this._getPoint(ctx);
+    return `Plug x = ${p.x} into ${ctx.derived.fnExpr} to find y = f(${p.x}).`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const p = this._getPoint(ctx);
+    const signBox = p.x === 0
+      ? `<div class="note-callout"><span class="note-tag">Zero Property</span><p class="note-text">Anything multiplied by <strong>0</strong> is always <strong>0</strong>: ${ctx.derived.mDisp} × 0 = 0.</p></div>`
+      : `<div class="sign-rule-box">
+           <div class="rule-stack">${ui.tok(p.signM, 'a')}<small>${ctx.params.m}</small></div>
+           <div style="font-size:1.25rem;font-weight:900;">×</div>
+           <div class="rule-stack">${ui.tok(p.signX, 'b')}<small>${p.x}</small></div>
+           <div style="font-size:1.25rem;font-weight:900;">=</div>
+           <div class="rule-stack">${ui.tok(p.signY, 'sign')}<small>sign</small></div>
+         </div>
+         ${ui.repeatChips(p.absM, p.absX)}`;
+
+    return `
+      <div class="math-big">
+        f(${ui.tok(p.x, 'b')}) = ${ui.tok(ctx.derived.mDisp, 'a')} ${ui.tok('×', 'op')} ${ui.tok(p.xDisp, 'b')} = ${ui.tok(p.y, 'ans')}
+      </div>
+      ${signBox}
+      ${p.isTarget ? `<div class="scale-pill">★ Notice: This matches our Target x = ${p.x} from Step ${ctx.getDisplayNumber('evaluate_target_y')}!</div>` : ''}
+      ${ui.xyTable(ctx, { revealedCount: this.pointIndex + 1, activeIndex: this.pointIndex })}
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    const p = this._getPoint(ctx);
+    return `x = ${p.x} → y = ${p.y}`;
+  }
+
+  buildWhyItWorks(ctx) {
+    const p = this._getPoint(ctx);
+    if (p.x === 0) {
+      return `When x = 0, multiplying ${ctx.params.m} × 0 gives 0. That proves our line passes straight through (0, 0).`;
+    }
+    return `We use the exact same rule (${ctx.derived.fnExpr}) for every column of the table: multiply ${ctx.params.m} by ${p.x} to get ${p.y}.`;
+  }
+
+  buildCheckpoint(ctx) {
+    const p = this._getPoint(ctx);
+    const m = ctx.params.m;
+    const misconceptions = {};
+    if (p.x === 0) {
+      misconceptions[String(m)] = `Careful! Multiplying by 0 does not keep ${m}. Zero groups of ${m} equals 0.`;
+    } else {
+      if (-p.y !== p.y) {
+        misconceptions[String(-p.y)] = `Your number size (${p.absY}) is right, but check the sign rule: ${p.signM} × ${p.signX} = ${p.signY}, so the answer is ${p.y}.`;
+      }
+      const addTrap = m + p.x;
+      if (addTrap !== p.y) {
+        misconceptions[String(addTrap)] = `That's adding (${m} + ${p.x} = ${addTrap}). Here we multiply ${ctx.derived.mDisp} × ${p.xDisp}.`;
+      }
+    }
+    return {
+      type: 'integer',
+      question: `What is y = f(${p.x}) when we compute ${ctx.derived.mDisp} × ${p.xDisp}?`,
+      correctValue: p.y,
+      misconceptions
+    };
+  }
+
+  buildHints(ctx) {
+    const p = this._getPoint(ctx);
+    return MathToolkit.buildMultiplicationRunningHints(ctx.params.m, p.x, p.y, `Point #${p.pointNum} (x = ${p.x})`);
+  }
+}
+
+class Step_07_ComputePoint1 extends BaseComputePointStep {
+  constructor() { super({ stepKey: 'compute_point_1', version: '1.0.0', pointIndex: 0 }); }
+}
+
+class Step_08_ComputePoint2 extends BaseComputePointStep {
+  constructor() { super({ stepKey: 'compute_point_2', version: '1.0.0', pointIndex: 1 }); }
+}
+
+class Step_09_ComputePoint3 extends BaseComputePointStep {
+  constructor() { super({ stepKey: 'compute_point_3', version: '1.0.0', pointIndex: 2 }); }
+}
+
+class Step_10_ComputePoint4 extends BaseComputePointStep {
+  constructor() { super({ stepKey: 'compute_point_4', version: '1.0.0', pointIndex: 3 }); }
+}
+
+class Step_11_ReviewXYTable extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'review_xy_table',
+      version: '1.0.0',
+      title: 'Check the Completed x–y Table',
+      ruleName: 'Reading an Input–Output Table',
+      readOnlyDependencies: ['derived.points', 'derived.targetPoint']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return `Read each vertical column as a matched pair: top row is x, bottom row is y = f(x).`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const tp = ctx.derived.targetPoint;
+    return `
+      ${ui.xyTable(ctx, { revealedCount: 4, highlightTarget: true })}
+      <div class="note-callout" style="margin-top:12px;">
+        <span class="note-tag">How to Read Columns</span>
+        <p class="note-text">
+          Always read <strong>top-to-bottom</strong> in the same column! In the purple column, input <strong>x = ${tp.x}</strong> pairs with output <strong>y = ${tp.y}</strong>.
+        </p>
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `Table done: y = [${ctx.derived.points.map((p) => p.y).join(', ')}]`;
+  }
+
+  buildWhyItWorks(_ctx) {
+    return `A neat table keeps every input x locked directly above its matching output y so you never accidentally mix an x from one column with a y from another column.`;
+  }
+
+  buildCheckpoint(ctx) {
+    const tp = ctx.derived.targetPoint;
+    const otherPt = ctx.derived.points.find((p) => !p.isTarget) || ctx.derived.points[0];
+    const misconceptions = {};
+    if (otherPt.y !== tp.y) {
+      misconceptions[String(otherPt.y)] = `Careful! ${otherPt.y} belongs to the column for x = ${otherPt.x}. Look directly below x = ${tp.x}.`;
+    }
+    if (tp.x !== tp.y) {
+      misconceptions[String(tp.x)] = `${tp.x} is the x-value in the top row. Look down into the bottom row (y = f(x)) of that same column.`;
+    }
+    return {
+      type: 'integer',
+      question: `Look at the column where x = ${tp.x}. What is its matching y value directly below it?`,
+      correctValue: tp.y,
+      misconceptions
+    };
+  }
+
+  buildHints(ctx) {
+    const tp = ctx.derived.targetPoint;
+    return [
+      {
+        tag: 'Find the Column',
+        q: `Scan the top row labeled "x (Input)"—which column holds ${tp.x}?`,
+        a: `Column #${tp.pointNum} holds x = ${tp.x}.`
+      },
+      {
+        tag: 'Move Straight Down',
+        q: `Drop your eyes straight down that exact column to the bottom row labeled "y = f(x)". What number sits there?`,
+        a: `${tp.y} sits directly below x = ${tp.x}.`
+      },
+      {
+        tag: 'Final Bridge',
+        q: `So what matching y value pairs with x = ${tp.x}?`,
+        a: `y = ${tp.y}. Type ${tp.y} to continue.`
+      }
+    ];
+  }
+}
+
+class Step_12_FormOrderedPairs extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'form_ordered_pairs',
+      version: '1.0.0',
+      title: 'Write Each Column as an Ordered Pair (x, y)',
+      ruleName: 'Coordinate Order: x First, y Second',
+      readOnlyDependencies: ['derived.points', 'derived.targetPoint']
+    });
+  }
+
+  buildWhatWeDo(_ctx) {
+    return 'Turn every column into a map address (x, y) with x ALWAYS first and y ALWAYS second.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const cards = ctx.derived.points.map((p) => `
+      <div class="pair-card ${p.isTarget ? 'pair-target' : ''}">
+        <small>Point ${p.pointNum}${p.isTarget ? ' ★' : ''}</small>
+        (${ui.tok(p.x, 'b')}, ${ui.tok(p.y, 'ans')})
+      </div>
+    `).join('');
+
+    return `
+      <div class="math-big">
+        Address format: ( ${ui.tok('x first', 'b')} , ${ui.tok('y second', 'ans')} )
+      </div>
+      <div class="pairs-grid">${cards}</div>
+      <div class="note-callout" style="margin-top:12px;">
+        <span class="note-tag">Easy Memory Trick</span>
+        <p class="note-text">
+          Just like the alphabet, <strong>x</strong> comes before <strong>y</strong>! Never swap them—<code>(1, -9)</code> and <code>(-9, 1)</code> are two completely different places on a graph.
+        </p>
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return ctx.derived.points.map((p) => p.pairText).join(' ');
+  }
+
+  buildWhyItWorks(_ctx) {
+    return `It is called an "ORDERED pair" because the order matters: the first number always tells you Left/Right (x), and the second number always tells you Up/Down (y).`;
+  }
+
+  buildCheckpoint(ctx) {
+    const tp = ctx.derived.targetPoint;
+    const rightPair = `(${tp.x}, ${tp.y})`;
+    const swappedPair = `(${tp.y}, ${tp.x})`; // Guaranteed distinct because |m| >= 2 and tp.x !== 0, so tp.y !== tp.x!
+    const flippedSignPair = `(${tp.x}, ${-tp.y})`;
+    return {
+      type: 'choice',
+      question: `How do we write x = ${tp.x} and y = ${tp.y} as an ordered pair (x, y)?`,
+      options: [
+        { label: swappedPair, value: 'swapped' },
+        { label: rightPair, value: 'right' },
+        { label: flippedSignPair, value: 'wrongSign' }
+      ],
+      correctValue: 'right',
+      misconceptions: {
+        swapped: `Watch out for the swap trap! ${swappedPair} puts y first. Always put x (${tp.x}) FIRST and y (${tp.y}) SECOND: ${rightPair}.`,
+        wrongSign: `Check the sign of y from Step ${ctx.getDisplayNumber('review_xy_table')}! y is ${tp.y}, not ${-tp.y}.`
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    const tp = ctx.derived.targetPoint;
+    return [
+      {
+        tag: 'Alphabet Rule',
+        q: `In an ordered pair (x, y), which letter always sits in the FIRST spot?`,
+        a: `x always sits first, and y always sits second.`
+      },
+      {
+        tag: 'Fill Both Spots',
+        q: `For our target column, what is x (first spot) and what is y (second spot)?`,
+        a: `First spot: x = ${tp.x}. Second spot: y = ${tp.y}.`
+      },
+      {
+        tag: 'Final Bridge',
+        q: `Put them inside brackets separated by a comma: what ordered pair do we get?`,
+        a: `(${tp.x}, ${tp.y}).`
+      }
+    ];
+  }
+}
+
+class Step_13_MeetAxesNumberLines extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'meet_axes_number_lines',
+      version: '1.0.0',
+      title: 'Graph Basics 1: Two Crossing Number Lines',
+      ruleName: 'x-Axis (Flat) & y-Axis (Standing)',
+      readOnlyDependencies: ['derived.xLimit', 'derived.yLimit']
+    });
+  }
+
+  buildWhatWeDo(_ctx) {
+    return 'Learn the two rulers of every graph: the flat x-axis (Left/Right) and standing y-axis (Up/Down).';
+  }
+
+  buildVisualHTML(_ctx, ui) {
+    return `
+      ${ui.axesIntroSVG()}
+      <div class="move-cards">
+        <div class="move-card move-x">
+          <small>Flat Line = x-axis</small>
+          Positive (+) goes <strong>RIGHT</strong>.<br>
+          Negative (−) goes <strong>LEFT</strong>.
+        </div>
+        <div class="move-card move-y">
+          <small>Standing Line = y-axis</small>
+          Positive (+) goes <strong>UP</strong>.<br>
+          Negative (−) goes <strong>DOWN</strong>.
+        </div>
+      </div>
+    `;
+  }
+
+  buildSummaryResult(_ctx) {
+    return 'x-axis = Left/Right | y-axis = Up/Down';
+  }
+
+  buildWhyItWorks(_ctx) {
+    return `Think of a building: first you walk horizontally across the lobby floor (x-axis: Left or Right), then you ride the vertical elevator (y-axis: Up or Down).`;
+  }
+
+  buildCheckpoint(_ctx) {
+    return {
+      type: 'choice',
+      question: 'Which direction on the graph represents a NEGATIVE y-value?',
+      options: [
+        { label: 'DOWN along the vertical y-axis', value: 'down' },
+        { label: 'LEFT along the horizontal x-axis', value: 'left' },
+        { label: 'UP along the vertical y-axis', value: 'up' }
+      ],
+      correctValue: 'down',
+      misconceptions: {
+        left: 'Going LEFT is for a negative x-value (flat x-axis). For y-values, we move vertically (Up or Down).',
+        up: 'Going UP is for a POSITIVE (+) y-value. Negative (−) y-values go DOWN below zero.'
+      }
+    };
+  }
+
+  buildHints(_ctx) {
+    return [
+      {
+        tag: 'Pick the Right Line',
+        q: `Does the y-axis lie flat (Left/Right) or stand tall (Up/Down)?`,
+        a: `The y-axis stands tall—it controls Up and Down.`
+      },
+      {
+        tag: 'Check Positive vs Negative',
+        q: `On a standing thermometer or elevator, are negative numbers ABOVE zero or BELOW zero?`,
+        a: `Negative numbers are BELOW zero, which means going DOWN.`
+      },
+      {
+        tag: 'Final Bridge',
+        q: `So which direction represents a negative y-value?`,
+        a: `DOWN along the vertical y-axis.`
+      }
+    ];
+  }
+}
+
+class Step_14_MeetTheOrigin extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'meet_the_origin',
+      version: '1.0.0',
+      title: 'Graph Basics 2: Always Start at the Origin (0, 0)',
+      ruleName: 'The Center Starting Point',
+      readOnlyDependencies: ['derived.xLimit', 'derived.yLimit']
+    });
+  }
+
+  buildWhatWeDo(_ctx) {
+    return 'Find the Origin (0, 0) where the x-axis and y-axis cross—every plotted dot starts here.';
+  }
+
+  buildVisualHTML(_ctx, ui) {
+    return `
+      ${ui.originSVG()}
+      <div class="note-callout">
+        <span class="note-tag">Golden Plotting Habit</span>
+        <p class="note-text">
+          Before plotting ANY point, put your pencil tip gently on <strong>(0, 0)</strong>. Counting from the wrong starting spot is the #1 reason dots land in the wrong place!
+        </p>
+      </div>
+    `;
+  }
+
+  buildSummaryResult(_ctx) {
+    return 'Origin = (0, 0), center starting point';
+  }
+
+  buildWhyItWorks(_ctx) {
+    return `"Origin" literally means "beginning". At the center crossing, x is 0 (neither left nor right) and y is 0 (neither up nor down), written (0, 0).`;
+  }
+
+  buildCheckpoint(_ctx) {
+    return {
+      type: 'choice',
+      question: 'What are the coordinates of the Origin where the x-axis and y-axis cross?',
+      options: [
+        { label: '(0, 0)', value: 'origin' },
+        { label: '(1, 1)', value: 'one' },
+        { label: '(0, 1)', value: 'zeroOne' }
+      ],
+      correctValue: 'origin',
+      misconceptions: {
+        one: '(1, 1) is 1 unit right and 1 unit up from the center. The exact center crossing is zero on both axes: (0, 0).',
+        zeroOne: '(0, 1) sits 1 unit above the center. Where both axes meet, both x and y are zero: (0, 0).'
+      }
+    };
+  }
+
+  buildHints(_ctx) {
+    return [
+      {
+        tag: 'Check x at the Center',
+        q: `At the center crossing, have you moved left or right at all?`,
+        a: `No—you have moved 0 steps horizontally, so x = 0.`
+      },
+      {
+        tag: 'Check y at the Center',
+        q: `At the center crossing, have you moved up or down at all?`,
+        a: `No—you have moved 0 steps vertically, so y = 0.`
+      },
+      {
+        tag: 'Final Bridge',
+        q: `Write x = 0 and y = 0 as an ordered pair (x, y): what is the Origin?`,
+        a: `(0, 0).`
+      }
+    ];
+  }
+}
+
+class Step_15_MeetFourQuadrants extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'meet_four_quadrants',
+      version: '1.0.0',
+      title: 'Graph Basics 3: Predict the Neighborhood (Quadrant)',
+      ruleName: 'The 4 Quadrants by Sign',
+      readOnlyDependencies: ['derived.targetPoint']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    const tp = ctx.derived.targetPoint;
+    return `Use the signs of ${tp.pairText} to predict which corner (Quadrant) it lives in.`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const tp = ctx.derived.targetPoint;
+    return `
+      ${ui.quadrantsSVG(tp.quadrant.code)}
+      <div class="math-big" style="font-size:1.15rem; margin-top:8px;">
+        Target point ${ui.tok(tp.pairText, 'ans')} has signs ${ui.tok(tp.quadrant.signs, 'sign')}
+        → <strong>${tp.quadrant.label}</strong>
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    const tp = ctx.derived.targetPoint;
+    return `${tp.pairText} lives in ${tp.quadrant.label}`;
+  }
+
+  buildWhyItWorks(ctx) {
+    const tp = ctx.derived.targetPoint;
+    return `Checking the quadrant BEFORE plotting acts like a compass: since ${tp.pairText} has signs ${tp.quadrant.signs}, you immediately know it belongs in ${tp.quadrant.label} (and any point with a 0 sits right on an axis!).`;
+  }
+
+  buildCheckpoint(ctx) {
+    const tp = ctx.derived.targetPoint;
+    const allQuads = [
+      { code: 'Q1', label: 'Quadrant I: Top-Right (+, +)' },
+      { code: 'Q2', label: 'Quadrant II: Top-Left (−, +)' },
+      { code: 'Q3', label: 'Quadrant III: Bottom-Left (−, −)' },
+      { code: 'Q4', label: 'Quadrant IV: Bottom-Right (+, −)' }
+    ];
+    const misconceptions = {};
+    allQuads.forEach((q) => {
+      if (q.code !== tp.quadrant.code) {
+        misconceptions[q.code] = `Check the signs of ${tp.pairText}: x = ${tp.x} (${tp.signX}) and y = ${tp.y} (${tp.signY}), which matches ${tp.quadrant.signs} → ${tp.quadrant.label}.`;
+      }
+    });
+    return {
+      type: 'choice',
+      question: `Which Quadrant does our target point ${tp.pairText} belong to?`,
+      options: allQuads.map((q) => ({ label: q.label, value: q.code })),
+      correctValue: tp.quadrant.code,
+      misconceptions
+    };
+  }
+
+  buildHints(ctx) {
+    const tp = ctx.derived.targetPoint;
+    return [
+      {
+        tag: 'Check Horizontal Direction',
+        q: `In ${tp.pairText}, is x = ${tp.x} positive (Right) or negative (Left)?`,
+        a: `x = ${tp.x} is ${tp.signX}, so we go ${tp.x > 0 ? 'RIGHT (+)' : 'LEFT (−)'}.`
+      },
+      {
+        tag: 'Check Vertical Direction',
+        q: `In ${tp.pairText}, is y = ${tp.y} positive (Up) or negative (Down)?`,
+        a: `y = ${tp.y} is ${tp.signY}, so we go ${tp.y > 0 ? 'UP (+)' : 'DOWN (−)'}.`
+      },
+      {
+        tag: 'Final Bridge',
+        q: `Match "${tp.x > 0 ? 'Right' : 'Left'}, then ${tp.y > 0 ? 'Up' : 'Down'}" (${tp.quadrant.signs}) to the 4 boxes above: which Quadrant is it?`,
+        a: `${tp.quadrant.label}.`
+      }
+    ];
+  }
+}
+
+class Step_16_ChooseYAxisScale extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'choose_y_axis_scale',
+      version: '1.0.0',
+      title: 'Graph Basics 4: Change the Scale of the y-Axis',
+      ruleName: 'Axis Scaling (Fitting Large y-Values)',
+      readOnlyDependencies: ['derived.yStep', 'derived.yLimit', 'derived.maxAbsY']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return `Set 1 box = 1 unit on the x-axis, and change the y-axis scale to 1 box = ${ctx.derived.yStep} units.`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { yStep, maxAbsY } = ctx.derived;
+    const ticksUp = [1, 2, 3, 4].map((k) => k * yStep).join(', ');
+    const ticksDown = [1, 2, 3, 4].map((k) => -k * yStep).join(', ');
+    return `
+      <div class="note-callout">
+        <span class="note-tag">Why Change the y-Axis Scale?</span>
+        <p class="note-text">
+          Our biggest y-value reaches <strong>${maxAbsY}</strong>! If 1 box were only 1 unit, we would need <strong>${maxAbsY} tiny boxes</strong> stacked vertically—it would fall right off the page!
+        </p>
+      </div>
+      <div class="move-cards" style="margin-top:10px;">
+        <div class="move-card move-x">
+          <small>x-Axis Scale (Small values −4 to 4)</small>
+          <strong>1 grid box = 1 unit</strong><br>
+          Ticks: …, −2, −1, 0, 1, 2, …
+        </div>
+        <div class="move-card move-y">
+          <small>y-Axis Scale (Up to ±${maxAbsY})</small>
+          <strong>1 grid box = ${yStep} units</strong><br>
+          Up: ${ticksUp}, …<br>
+          Down: ${ticksDown}, …
+        </div>
+      </div>
+      <div class="math-big" style="font-size:1.05rem; margin-top:10px;">
+        Golden Scale Law: Every box on the SAME axis must jump by the ${ui.tok(`exact same step (${yStep})`, 'sign')}.
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `Scale: x = 1/box, y = ${ctx.derived.yStep}/box`;
+  }
+
+  buildWhyItWorks(ctx) {
+    return `You are allowed to use a different scale on the x-axis (1 per box) and y-axis (${ctx.derived.yStep} per box) so big numbers fit comfortably. The only strict rule is that once you pick ${ctx.derived.yStep} for the y-axis, EVERY tick on the y-axis must jump by ${ctx.derived.yStep}.`;
+  }
+
+  buildCheckpoint(ctx) {
+    const s = ctx.derived.yStep;
+    return {
+      type: 'choice',
+      question: `On our y-axis (1 box = ${s} units), what are the first 3 labeled ticks going UP from 0?`,
+      options: [
+        { label: `${s}, ${2 * s}, ${3 * s}`, value: 'right' },
+        { label: `1, 2, 3`, value: 'one' },
+        { label: `${s}, ${s + 1}, ${s + 2}`, value: 'unequal' }
+      ],
+      correctValue: 'right',
+      misconceptions: {
+        one: `1, 2, 3 is a scale of 1 unit per box (our x-axis). Our y-axis jumps by ${s} units every box!`,
+        unequal: `Careful! Every single box on the y-axis must jump by the EXACT same step (+${s}), not +${s} then +1.`
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    const s = ctx.derived.yStep;
+    return [
+      {
+        tag: 'Read the Scale',
+        q: `How many units does 1 single grid box represent on our y-axis?`,
+        a: `1 grid box = ${s} units on the y-axis.`
+      },
+      {
+        tag: 'Skip-Count Up',
+        q: `Starting from 0 and adding ${s} each box, what are the 1st, 2nd, and 3rd ticks?`,
+        a: `1st tick: ${s}. 2nd tick: ${s} + ${s} = ${2 * s}. 3rd tick: ${2 * s} + ${s} = ${3 * s}.`
+      },
+      {
+        tag: 'Final Bridge',
+        q: `So which tick list follows the Golden Scale Law?`,
+        a: `${s}, ${2 * s}, ${3 * s}.`
+      }
+    ];
+  }
+}
+
+class Step_17_ReadBetweenTicks extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'read_between_ticks',
+      version: '1.0.0',
+      title: 'Graph Basics 5: Placing a Number on a Scaled Axis',
+      ruleName: 'Finding Values Between Ticks',
+      readOnlyDependencies: ['derived.scaleDemoPoint', 'derived.scaleDemoTickInfo', 'derived.yStep']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    const p = ctx.derived.scaleDemoPoint;
+    const info = ctx.derived.scaleDemoTickInfo;
+    return info.onTick
+      ? `See how y = ${p.y} lands squarely ON a labeled tick mark on our y-axis.`
+      : `See how to locate y = ${p.y} cleanly between ${info.lowTick} and ${info.highTick} on our scaled y-axis.`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const p = ctx.derived.scaleDemoPoint;
+    const info = ctx.derived.scaleDemoTickInfo;
+    return `
+      ${ui.rulerZoomSVG(p.y, ctx.derived.yStep, info)}
+      <div class="note-callout">
+        <span class="note-tag">Reading the Scaled Ruler</span>
+        <p class="note-text">
+          ${info.plainText}
+          ${info.onTick
+            ? ` When a number is NOT an exact multiple of ${ctx.derived.yStep}, simply find the two labeled ticks it sits between and place your dot proportionally in that gap!`
+            : ` Always find the two neighboring ticks first, then check which tick ${p.y} is closer to.`
+          }
+        </p>
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    const p = ctx.derived.scaleDemoPoint;
+    const info = ctx.derived.scaleDemoTickInfo;
+    return info.onTick
+      ? `y = ${p.y} sits right on tick ${p.y}`
+      : `y = ${p.y} sits between ${info.lowTick} & ${info.highTick}`;
+  }
+
+  buildWhyItWorks(ctx) {
+    return `Think of the space between two y-axis ticks (a jump of ${ctx.derived.yStep}) like a mini ruler divided into ${ctx.derived.yStep} equal tiny steps. Even if a number isn't printed on the axis, it still has one exact address!`;
+  }
+
+  buildCheckpoint(ctx) {
+    const p = ctx.derived.scaleDemoPoint;
+    const info = ctx.derived.scaleDemoTickInfo;
+    const s = ctx.derived.yStep;
+
+    if (info.onTick) {
+      const above = p.y + s;
+      const below = p.y - s;
+      return {
+        type: 'choice',
+        question: `On our y-axis (step = ${s}), where does y = ${p.y} land?`,
+        options: [
+          { label: `Directly ON the labeled tick ${p.y}`, value: 'right' },
+          { label: `Halfway between ${p.y} and ${above}`, value: 'above' },
+          { label: `Halfway between ${below} and ${p.y}`, value: 'below' }
+        ],
+        correctValue: 'right',
+        misconceptions: {
+          above: `${p.y} is an exact multiple of ${s}, so it sits directly on tick ${p.y}—not above it.`,
+          below: `${p.y} is an exact multiple of ${s}, so it sits directly on tick ${p.y}—not below it.`
+        }
+      };
+    }
+
+    const wrongLow = info.lowTick - s;
+    const wrongHigh = info.highTick + s;
+    return {
+      type: 'choice',
+      question: `On our y-axis (step = ${s}), which two labeled ticks does y = ${p.y} sit between?`,
+      options: [
+        { label: `Between ${info.lowTick} and ${info.highTick}`, value: 'right' },
+        { label: `Between ${wrongLow} and ${info.lowTick}`, value: 'tooLow' },
+        { label: `Between ${info.highTick} and ${wrongHigh}`, value: 'tooHigh' }
+      ],
+      correctValue: 'right',
+      misconceptions: {
+        tooLow: `Look at the zoomed ruler above: ${p.y} is higher than ${info.lowTick}, so it sits between ${info.lowTick} and ${info.highTick}.`,
+        tooHigh: `Look at the zoomed ruler above: ${p.y} is lower than ${info.highTick}, so it sits between ${info.lowTick} and ${info.highTick}.`
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    const p = ctx.derived.scaleDemoPoint;
+    const info = ctx.derived.scaleDemoTickInfo;
+    const s = ctx.derived.yStep;
+
+    if (info.onTick) {
+      return [
+        {
+          tag: 'Check Exact Multiple',
+          q: `Does ${s} divide evenly into ${p.y} with zero remainder?`,
+          a: `Yes! ${p.y} is an exact multiple of ${s}, so ${p.y} has its own printed tick mark.`
+        },
+        {
+          tag: 'Check the Purple Dot',
+          q: `Look at the purple dot on the zoomed ruler above: is it sitting on a tick line or in an empty gap?`,
+          a: `It is sitting directly on the tick line labeled ${p.y}.`
+        },
+        {
+          tag: 'Final Bridge',
+          q: `So where does y = ${p.y} land?`,
+          a: `Directly ON the labeled tick ${p.y}.`
+        }
+      ];
+    }
+
+    return [
+      {
+        tag: 'Find the Purple Dot',
+        q: `Look at the purple dot labeled "y = ${p.y}" on the zoomed ruler above. What labeled tick is directly BELOW it?`,
+        a: `The tick directly below ${p.y} is ${info.lowTick}.`
+      },
+      {
+        tag: 'Check Above the Dot',
+        q: `What labeled tick is directly ABOVE the purple dot?`,
+        a: `The tick directly above ${p.y} is ${info.highTick}.`
+      },
+      {
+        tag: 'Final Bridge',
+        q: `So which two neighboring ticks hold y = ${p.y} between them?`,
+        a: `Between ${info.lowTick} and ${info.highTick} (just ${info.distFromCloser} ${info.distFromCloser === 1 ? 'unit' : 'units'} away from ${info.closerTick}).`
+      }
+    ];
+  }
+}
+
+/* Base specialized class for plotting Points 1..4 progressively */
+class BasePlotPointStep extends BaseMathStep {
+  constructor({ stepKey, version = '1.0.0', pointIndex }) {
+    const num = pointIndex + 1;
+    super({
+      stepKey,
+      version,
+      title: `Plot Point #${num} on the Graph`,
+      ruleName: `Two-Move Walk (${num} of 4)`,
+      readOnlyDependencies: ['derived.points', 'derived.yStep', 'derived.yLimit']
+    });
+    this.pointIndex = pointIndex;
+  }
+
+  _getPoint(ctx) {
+    return ctx.derived.points[this.pointIndex];
+  }
+
+  buildWhatWeDo(ctx) {
+    const p = this._getPoint(ctx);
+    return `Start at Origin (0, 0), walk x = ${p.x}, then go y = ${p.y}, and drop dot ${p.pairText}.`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const p = this._getPoint(ctx);
+    const plotted = [];
+    for (let i = 0; i <= this.pointIndex; i++) plotted.push(i);
+    return `
+      <div class="move-cards">
+        <div class="move-card move-x">
+          <small>Move 1 (From Origin along x-axis)</small>
+          ${p.moveXText}
+        </div>
+        <div class="move-card move-y">
+          <small>Move 2 (From there along y-axis)</small>
+          ${p.moveYText}
+        </div>
+      </div>
+      ${ui.coordinateGraphSVG(ctx, { plottedIndices: plotted, activeMoveIndex: this.pointIndex })}
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    const p = this._getPoint(ctx);
+    return `Plotted ${p.pairText} (${p.shortMoveX}, ${p.shortMoveY})`;
+  }
+
+  buildWhyItWorks(ctx) {
+    const p = this._getPoint(ctx);
+    return `Every point is just a 2-step treasure map starting from (0, 0): first travel horizontally to x = ${p.x}, then travel vertically to y = ${p.y}. Both moves combine into the single dot ${p.pairText}.`;
+  }
+
+  buildCheckpoint(ctx) {
+    const p = this._getPoint(ctx);
+
+    if (p.x === 0 && p.y === 0) {
+      return {
+        type: 'choice',
+        question: 'Starting from (0, 0), where do we place the dot for (0, 0)?',
+        options: [
+          { label: 'Stay right at the Origin (0, 0) — 0 left/right and 0 up/down', value: 'right' },
+          { label: 'Move Right 1, then Up 1', value: 'one' },
+          { label: `Move Up ${ctx.derived.yStep}`, value: 'up' }
+        ],
+        correctValue: 'right',
+        misconceptions: {
+          one: 'Careful! Both numbers in (0, 0) are zero, so we move 0 steps horizontally and 0 steps vertically.',
+          up: 'Moving up changes y away from 0. Since y = 0 too, the dot stays right at the center Origin (0, 0).'
+        }
+      };
+    }
+
+    const rightLabel = `${p.shortMoveX}, then ${p.shortMoveY}`;
+    const flippedX = p.x > 0 ? `Left ${p.absX}` : `Right ${p.absX}`;
+    const flippedY = p.y > 0 ? `Down ${p.absY}` : `Up ${p.absY}`;
+    const wrongXLabel = `${flippedX}, then ${p.shortMoveY}`;
+    const wrongYLabel = `${p.shortMoveX}, then ${flippedY}`;
+
+    return {
+      type: 'choice',
+      question: `Starting at Origin (0, 0), which two moves plot ${p.pairText}?`,
+      options: [
+        { label: wrongXLabel, value: 'wrongX' },
+        { label: rightLabel, value: 'right' },
+        { label: wrongYLabel, value: 'wrongY' }
+      ],
+      correctValue: 'right',
+      misconceptions: {
+        wrongX: `Check Move 1 (x = ${p.x}): ${p.x > 0 ? 'positive x goes RIGHT' : 'negative x goes LEFT'}, so Move 1 is ${p.shortMoveX}.`,
+        wrongY: `Check Move 2 (y = ${p.y}): ${p.y > 0 ? 'positive y goes UP' : 'negative y goes DOWN'}, so Move 2 is ${p.shortMoveY}.`
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    const p = this._getPoint(ctx);
+    if (p.x === 0 && p.y === 0) {
+      return [
+        {
+          tag: 'Check Move 1 (x)',
+          q: `In (0, 0), what is the first number x?`,
+          a: `x = 0, which means stay at 0 (no steps left or right).`
+        },
+        {
+          tag: 'Check Move 2 (y)',
+          q: `In (0, 0), what is the second number y?`,
+          a: `y = 0, which means stay at 0 (no steps up or down).`
+        },
+        {
+          tag: 'Final Bridge',
+          q: `Where do we drop the dot for (0, 0)?`,
+          a: `Stay right at the Origin (0, 0) — 0 left/right and 0 up/down.`
+        }
+      ];
+    }
+
+    return [
+      {
+        tag: 'Move 1: Horizontal x',
+        q: `Look at the first number x = ${p.x} in ${p.pairText}. Starting at 0, do we move Right (+) or Left (−)?`,
+        a: `Because ${p.x} is ${p.signX}, we move ${p.shortMoveX} along the amber dashed arrow.`
+      },
+      {
+        tag: 'Move 2: Vertical y',
+        q: `Now look at the second number y = ${p.y}. From x = ${p.x}, do we move Up (+) or Down (−)?`,
+        a: `Because ${p.y} is ${p.signY}, we move ${p.shortMoveY} along the purple dashed arrow.`
+      },
+      {
+        tag: 'Final Bridge',
+        q: `Put Move 1 and Move 2 together in order: what are the two moves for ${p.pairText}?`,
+        a: `${p.shortMoveX}, then ${p.shortMoveY}.`
+      }
+    ];
+  }
+}
+
+class Step_18_PlotPoint1 extends BasePlotPointStep {
+  constructor() { super({ stepKey: 'plot_point_1', version: '1.0.0', pointIndex: 0 }); }
+}
+
+class Step_19_PlotPoint2 extends BasePlotPointStep {
+  constructor() { super({ stepKey: 'plot_point_2', version: '1.0.0', pointIndex: 1 }); }
+}
+
+class Step_20_PlotPoint3 extends BasePlotPointStep {
+  constructor() { super({ stepKey: 'plot_point_3', version: '1.0.0', pointIndex: 2 }); }
+}
+
+class Step_21_PlotPoint4 extends BasePlotPointStep {
+  constructor() { super({ stepKey: 'plot_point_4', version: '1.0.0', pointIndex: 3 }); }
+}
+
+class Step_22_ConnectStraightLine extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'connect_straight_line',
+      version: '1.0.0',
+      title: 'Connect All 4 Dots with One Straight Line',
+      ruleName: 'Drawing & Labeling the Linear Graph',
+      readOnlyDependencies: ['params.m', 'derived.points', 'derived.slopeDirection']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return `Place a ruler across all 4 dots, draw the straight line with arrowheads, and label it ${ctx.derived.fnExpr}.`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    return `
+      ${ui.coordinateGraphSVG(ctx, { plottedIndices: [0, 1, 2, 3], showLine: true, highlightOrigin: true })}
+      <div class="note-callout" style="margin-top:8px;">
+        <span class="note-tag">3 Things to Notice on Your Finished Line</span>
+        <p class="note-text">
+          1. <strong>Straight Line:</strong> All 4 dots sit cleanly on ONE ruler edge—our math has zero errors!<br>
+          2. <strong>Passes Through (0, 0):</strong> Because ${ctx.params.m} × 0 = 0, the line always crosses the Origin.<br>
+          3. <strong>Arrowheads on Both Ends:</strong> Arrows mean the rule ${ctx.derived.fnExpr} continues forever for every x.
+        </p>
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `Drew straight line ${ctx.derived.fnExpr} through (0, 0)`;
+  }
+
+  buildWhyItWorks(ctx) {
+    return `Every time x increases by 1, y changes by the exact same steady jump (${ctx.params.m}). A steady, constant jump always creates a perfectly straight line—never a bend or curve.`;
+  }
+
+  buildCheckpoint(ctx) {
+    return {
+      type: 'choice',
+      question: `Why do we draw arrowheads on BOTH ends of the line for ${ctx.derived.fnExpr}?`,
+      options: [
+        { label: 'To show the line continues forever for all other x-values', value: 'forever' },
+        { label: 'Because the graph stops permanently at our 4 dots', value: 'stops' },
+        { label: 'Only to decorate the drawing', value: 'decor' }
+      ],
+      correctValue: 'forever',
+      misconceptions: {
+        stops: 'The 4 dots are just 4 sample stops! You could also plug in x = 5, x = -6, or x = 2.5—the arrowheads show the line keeps going forever.',
+        decor: 'In math graphs, arrowheads carry a real meaning: they show the function extends infinitely in both directions.'
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    return [
+      {
+        tag: 'Test Another x',
+        q: `Could we also plug x = 5 or x = −5 into ${ctx.derived.fnExpr} if we had a bigger sheet of paper?`,
+        a: `Yes! The rule ${ctx.derived.fnExpr} works for EVERY number x, not only our 4 table numbers.`
+      },
+      {
+        tag: 'Read Note #3',
+        q: `In the green box above, what does Item #3 say the arrowheads on both ends mean?`,
+        a: `They mean the line keeps going forever in both directions for all other x-values.`
+      },
+      {
+        tag: 'Final Bridge',
+        q: `So why do we put arrowheads on both ends of our line?`,
+        a: `To show the line continues forever for all other x-values.`
+      }
+    ];
+  }
+}
+
+class Step_23_ReadAnswerFromGraph extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'read_answer_from_graph',
+      version: '1.0.0',
+      title: 'Read the Answer Straight Off the Graph',
+      ruleName: 'Connecting Algebra to the Graph',
+      readOnlyDependencies: ['derived.targetPoint', 'derived.points']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    const tp = ctx.derived.targetPoint;
+    return `Start at x = ${tp.x} on the x-axis, trace straight to the blue line, then turn to the y-axis to read ${tp.y}.`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const tp = ctx.derived.targetPoint;
+    return `
+      ${ui.coordinateGraphSVG(ctx, { plottedIndices: [0, 1, 2, 3], showLine: true, showTargetReadout: true })}
+      <div class="math-big" style="font-size:1.12rem; margin-top:8px;">
+        Start at ${ui.tok(`x = ${tp.x}`, 'b')} → hit blue line at ${ui.tok(tp.pairText, 'sign')} → read ${ui.tok(`y = ${tp.y}`, 'ans')}
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    const tp = ctx.derived.targetPoint;
+    return `Graph readout: at x = ${tp.x}, y = ${tp.y}`;
+  }
+
+  buildWhyItWorks(ctx) {
+    const tp = ctx.derived.targetPoint;
+    return `The algebra answer from Step ${ctx.getDisplayNumber('evaluate_target_y')} (${tp.y}) and the green dashed graph readout (${tp.y}) agree 100%. Two independent methods giving the exact same answer is how real mathematicians verify truth!`;
+  }
+
+  buildCheckpoint(ctx) {
+    const tp = ctx.derived.targetPoint;
+    const misconceptions = {};
+    if (-tp.y !== tp.y) {
+      misconceptions[String(-tp.y)] = `Check whether the green horizontal dashed line hits the y-axis ABOVE zero (+) or BELOW zero (−). It lands at ${tp.y}.`;
+    }
+    if (tp.x !== tp.y) {
+      misconceptions[String(tp.x)] = `${tp.x} is where we started on the x-axis! Follow the green dashed line across to the vertical y-axis to read ${tp.y}.`;
+    }
+    return {
+      type: 'integer',
+      question: `Following the green dashed path from x = ${tp.x} to the line and over to the y-axis, what y-value do we read?`,
+      correctValue: tp.y,
+      misconceptions
+    };
+  }
+
+  buildHints(ctx) {
+    const tp = ctx.derived.targetPoint;
+    return [
+      {
+        tag: 'Find the Starting Dot',
+        q: `Locate the amber dot on the horizontal x-axis: what x-value is it sitting on?`,
+        a: `It sits at x = ${tp.x}.`
+      },
+      {
+        tag: 'Follow to the Blue Line',
+        q: `Follow the vertical green dashed line from x = ${tp.x} until it touches the blue line: which green dot does it hit?`,
+        a: `It hits the plotted green dot ${tp.pairText}.`
+      },
+      {
+        tag: 'Turn to the y-Axis',
+        q: `Now follow the horizontal green dashed line straight to the y-axis: what y-value does it point to?`,
+        a: `It points straight to y = ${tp.y}, matching our Step ${ctx.getDisplayNumber('evaluate_target_y')} calculation!`
+      }
+    ];
+  }
+}
+
+class Step_24_GraphTruthCrossCheck extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'graph_truth_crosscheck',
+      version: '1.0.0',
+      title: 'Tilt Check: Does Our Line Lean the Right Way?',
+      ruleName: 'Independent Slope Direction Verification',
+      readOnlyDependencies: ['params.m', 'derived.slopeDirection', 'derived.targetPoint']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return `Scan your blue line from LEFT to RIGHT to verify its tilt matches the sign of ${ctx.params.m}.`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const isPos = ctx.params.m > 0;
+    return `
+      <div class="move-cards">
+        <div class="move-card" style="border-color:${isPos ? '#10B981' : '#CBD5E1'}; background:${isPos ? '#ECFDF5' : '#FFFFFF'};">
+          <small>Positive coefficient (m &gt; 0)</small>
+          Line climbs <strong>UPHILL ↗</strong> going Left to Right.
+        </div>
+        <div class="move-card" style="border-color:${!isPos ? '#10B981' : '#CBD5E1'}; background:${!isPos ? '#ECFDF5' : '#FFFFFF'};">
+          <small>Negative coefficient (m &lt; 0)</small>
+          Line drops <strong>DOWNHILL ↘</strong> going Left to Right.
+        </div>
+      </div>
+      <div class="math-big" style="margin-top:12px; font-size:1.15rem;">
+        In ${ui.tok(ctx.derived.fnExpr, 'a')}, coefficient ${ui.tok(ctx.params.m, 'a')} is ${ui.tok(MathToolkit.signWord(ctx.params.m), 'sign')}
+        → line goes <strong>${isPos ? 'UPHILL ↗' : 'DOWNHILL ↘'}</strong>!
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `Verified: m = ${ctx.params.m} → ${ctx.derived.slopeDirection} line`;
+  }
+
+  buildWhyItWorks(ctx) {
+    return ctx.params.m > 0
+      ? `Because ${ctx.params.m} is positive, whenever x steps right (+1), y climbs up (+${ctx.params.m})—making an uphill ramp.`
+      : `Because ${ctx.params.m} is negative, whenever x steps right (+1), y drops down (${ctx.params.m})—making a downhill slide.`;
+  }
+
+  buildCheckpoint(ctx) {
+    const dir = ctx.derived.slopeDirection;
+    return {
+      type: 'choice',
+      question: `Reading from LEFT to RIGHT, which way should the line for ${ctx.derived.fnExpr} tilt?`,
+      options: [
+        { label: 'Uphill (rising ↗) because coefficient is positive', value: 'uphill' },
+        { label: 'Downhill (falling ↘) because coefficient is negative', value: 'downhill' },
+        { label: 'Completely flat horizontal line (→)', value: 'flat' }
+      ],
+      correctValue: dir,
+      misconceptions: {
+        [dir === 'uphill' ? 'downhill' : 'uphill']: `Check the sign of ${ctx.params.m} in ${ctx.derived.fnExpr}! It is ${MathToolkit.signWord(ctx.params.m)}, so the line goes ${dir} from left to right.`,
+        flat: `A flat line only happens if m = 0 (y never changes). Here m = ${ctx.params.m}, so y changes every step!`
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    const isPos = ctx.params.m > 0;
+    return [
+      {
+        tag: 'Spot the Coefficient',
+        q: `What number is multiplying x in ${ctx.derived.fnExpr}?`,
+        a: `The coefficient is ${ctx.params.m}.`
+      },
+      {
+        tag: 'Check Its Sign',
+        q: `Is ${ctx.params.m} a Positive number or a Negative number?`,
+        a: `${ctx.params.m} is ${isPos ? 'Positive (> 0)' : 'Negative (< 0)'}.`
+      },
+      {
+        tag: 'Final Bridge',
+        q: `When the coefficient is ${isPos ? 'Positive' : 'Negative'}, does the line go uphill (↗) or downhill (↘) from left to right?`,
+        a: `${isPos ? 'Uphill (rising ↗) because coefficient is positive.' : 'Downhill (falling ↘) because coefficient is negative.'}`
+      }
+    ];
+  }
+}
+
+class Step_25_FinalAnswerStatement extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'final_answer_statement',
+      version: '1.0.0',
+      title: 'Write the Complete Final Workbook Answer',
+      ruleName: 'Final Answer & Graph Confirmation',
+      readOnlyDependencies: ['params.m', 'params.targetX', 'derived.fnExpr', 'derived.targetPoint']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return `State the final evaluated value of ${ctx.derived.fnExpr} at x = ${ctx.params.targetX} and confirm the graph is plotted.`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const tp = ctx.derived.targetPoint;
+    return `
+      <div class="math-big" style="margin-bottom:12px;">
+        f(${ui.tok(tp.x, 'b')}) = ${ui.boxed(tp.y)}
+      </div>
+      <div class="math-big" style="font-family: var(--font-sans); font-size: 1.15rem; background:#FFFFFF; border:2px solid var(--ans-border); border-radius:12px; padding:14px;">
+        <strong>Ans:</strong> Value of ${ui.tok(ctx.derived.fnExpr, 'a')} at ${ui.tok(`x = ${tp.x}`, 'b')} is ${ui.tok(tp.y, 'ans')}, and ${ui.tok(ctx.derived.fnExpr, 'a')} has been plotted graphically.
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    const tp = ctx.derived.targetPoint;
+    return `Ans: f(${tp.x}) = ${tp.y} (plotted)`;
+  }
+
+  buildWhyItWorks(ctx) {
+    const tp = ctx.derived.targetPoint;
+    return `Writing a complete sentence confirms you answered BOTH parts of the workbook task: finding the exact numeric value f(${tp.x}) = ${tp.y} AND plotting the full straight-line graph of ${ctx.derived.fnExpr}.`;
+  }
+
+  buildCheckpoint(ctx) {
+    const tp = ctx.derived.targetPoint;
+    return {
+      type: 'choice',
+      question: 'Which final sentence matches BOTH our calculation and our plotted graph?',
+      options: [
+        { label: `Value of ${ctx.derived.fnExpr} at x = ${tp.x} is ${tp.y}, plotted with straight line through (0, 0).`, value: 'right' },
+        { label: `Value of ${ctx.derived.fnExpr} at x = ${tp.x} is ${-tp.y}, plotted with straight line through (0, 0).`, value: 'wrongSign' },
+        { label: `Value of ${ctx.derived.fnExpr} at x = ${tp.y} is ${tp.x}, plotted as a curved U-shape.`, value: 'swapped' }
+      ],
+      correctValue: 'right',
+      misconceptions: {
+        wrongSign: `Check the sign from Step ${ctx.getDisplayNumber('evaluate_target_y')} and Step ${ctx.getDisplayNumber('read_answer_from_graph')}: f(${tp.x}) = ${tp.y}, not ${-tp.y}.`,
+        swapped: `Careful! x is ${tp.x} (not ${tp.y}), y is ${tp.y}, and ${ctx.derived.fnExpr} is always a straight line—never a curve.`
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    const tp = ctx.derived.targetPoint;
+    return [
+      {
+        tag: 'Verify Numeric Value',
+        q: `From Step ${ctx.getDisplayNumber('evaluate_target_y')}, what exact value did ${ctx.derived.mDisp} × ${tp.xDisp} give?`,
+        a: `It gave ${tp.y}, with exact sign ${tp.signY}.`
+      },
+      {
+        tag: 'Verify Graph Shape',
+        q: `From Step ${ctx.getDisplayNumber('connect_straight_line')}, what shape did all 4 plotted points form, and what center point did it pass through?`,
+        a: `All 4 points formed one straight line passing right through the Origin (0, 0).`
+      },
+      {
+        tag: 'Verify Final Sentence',
+        q: `Combining both verified facts, which final sentence is 100% accurate?`,
+        a: `"Value of ${ctx.derived.fnExpr} at x = ${tp.x} is ${tp.y}, plotted with straight line through (0, 0)."`
+      }
+    ];
+  }
+}
+
+/* ================= [MODULE: STEP_REGISTRY] ================= */
+class StepRegistry {
+  constructor(stepInstances) {
+    this._steps = Object.freeze([...stepInstances]);
+    this._indexByKey = new Map();
+    this._steps.forEach((step, idx) => {
+      if (this._indexByKey.has(step.stepKey)) {
+        throw new Error(`Duplicate stepKey registered: ${step.stepKey}`);
+      }
+      this._indexByKey.set(step.stepKey, idx);
+    });
+  }
+
+  getTotalSteps() {
+    return this._steps.length;
+  }
+
+  getStepAt(index) {
+    return this._steps[index];
+  }
+
+  getAllSteps() {
+    return this._steps;
+  }
+
+  getDisplayNumber(stepKey) {
+    if (!this._indexByKey.has(stepKey)) {
+      throw new Error(`Unknown stepKey requested: ${stepKey}`);
+    }
+    return this._indexByKey.get(stepKey) + 1;
+  }
+
+  runSelfTests(ctx, ui) {
+    const failures = [];
+    this._steps.forEach((step, idx) => {
+      try {
+        step.selfTest(ctx, ui);
+      } catch (err) {
+        failures.push({ stepKey: step.stepKey, stepNum: idx + 1, message: err.message });
+      }
+    });
+    return failures;
+  }
+}
+
+/* ================= [MODULE: HINT_ENGINE] ================= */
+class HintEngine {
+  static renderHintTrail(hints, unlockedCount) {
+    if (unlockedCount <= 0 || !Array.isArray(hints) || hints.length === 0) {
+      return '';
+    }
+    const total = hints.length;
+    const visible = Math.min(unlockedCount, total);
+    const itemsHTML = [];
+    for (let i = 0; i < visible; i++) {
+      const h = hints[i];
+      const isLatest = i === visible - 1;
+      itemsHTML.push(`
+        <div class="hint-item ${isLatest ? 'hint-latest' : ''}">
+          <div class="hint-meta">Hint ${i + 1} of ${total} · ${MathToolkit.escapeHtml(h.tag)}</div>
+          <p class="hint-q">Q: ${MathToolkit.escapeHtml(h.q)}</p>
+          <p class="hint-a">A: ${MathToolkit.escapeHtml(h.a)}</p>
+        </div>
+      `);
+    }
+    return `<div class="hint-panel" data-region="hint-panel">${itemsHTML.join('')}</div>`;
+  }
+}
+
+/* ================= [MODULE: STORAGE_SERVICE] ================= */
+class StorageService {
+  constructor(storageKey) {
+    this._key = storageKey;
+  }
+
+  loadStats() {
+    try {
+      const raw = localStorage.getItem(this._key);
+      if (!raw) return { completed: 0, streak: 0 };
+      const parsed = JSON.parse(raw);
+      return {
+        completed: Number(parsed.completed) || 0,
+        streak: Number(parsed.streak) || 0
+      };
+    } catch (_err) {
+      return { completed: 0, streak: 0 };
+    }
+  }
+
+  saveStats(stats) {
+    try {
+      localStorage.setItem(this._key, JSON.stringify({
+        completed: Number(stats.completed) || 0,
+        streak: Number(stats.streak) || 0
+      }));
+    } catch (_err) {
+      // Offline / restricted storage fallback
+    }
+  }
+}
+
+/* ================= [MODULE: STATE_MANAGER] ================= */
+class StateManager {
+  constructor(defaultMode, initialStats) {
+    this.mode = defaultMode;
+    this.stats = { ...initialStats };
+    this.ctx = null;
+    this.currentIndex = 0;
+    this.completedProblem = false;
+    this.auditVisible = true;
+    this.solvedKeys = new Set();
+    this.hintTierByKey = {};
+    this.whyOpenByKey = {};
+    this.lastFeedbackByKey = {};
+    this.lastChoiceByKey = {};
+    this.lastInputByKey = {};
+  }
+
+  startNewProblem(ctx) {
+    this.ctx = ctx;
+    this.currentIndex = 0;
+    this.completedProblem = false;
+    this.solvedKeys.clear();
+    this.hintTierByKey = {};
+    this.whyOpenByKey = {};
+    this.lastFeedbackByKey = {};
+    this.lastChoiceByKey = {};
+    this.lastInputByKey = {};
+  }
+
+  setMode(newMode) {
+    this.mode = newMode;
+  }
+
+  isSolved(stepKey) {
+    return this.solvedKeys.has(stepKey);
+  }
+
+  markSolved(stepKey) {
+    this.solvedKeys.add(stepKey);
+  }
+
+  getHintTier(stepKey) {
+    return this.hintTierByKey[stepKey] || 0;
+  }
+
+  advanceHint(stepKey, totalHints) {
+    const cur = this.getHintTier(stepKey);
+    const next = cur < totalHints ? cur + 1 : totalHints;
+    this.hintTierByKey[stepKey] = next;
+    if (next >= totalHints) {
+      this.markSolved(stepKey);
+      this.lastFeedbackByKey[stepKey] = {
+        ok: true,
+        message: 'All hint bridges shown! You can now click Next Step with zero penalty.'
+      };
+    }
+    return next;
+  }
+
+  toggleWhy(stepKey) {
+    this.whyOpenByKey[stepKey] = !this.whyOpenByKey[stepKey];
+  }
+
+  isWhyOpen(stepKey) {
+    return Boolean(this.whyOpenByKey[stepKey]);
+  }
+
+  setFeedback(stepKey, result, rawInput) {
+    this.lastFeedbackByKey[stepKey] = { ok: result.ok, message: result.feedbackMessage };
+    this.lastChoiceByKey[stepKey] = String(rawInput);
+    this.lastInputByKey[stepKey] = String(rawInput);
+    if (result.ok) {
+      this.markSolved(stepKey);
+    }
+  }
+
+  goNext(totalSteps) {
+    if (this.currentIndex < totalSteps - 1) {
+      this.currentIndex += 1;
+      return false;
+    }
+    this.completedProblem = true;
+    this.stats.completed += 1;
+    this.stats.streak += 1;
+    return true;
+  }
+
+  goPrev() {
+    if (this.currentIndex > 0) {
+      this.currentIndex -= 1;
+    }
+  }
+
+  reviewFromStart(allStepKeys) {
+    this.completedProblem = false;
+    this.currentIndex = 0;
+    allStepKeys.forEach((k) => this.solvedKeys.add(k));
+  }
+}
+
+/* ================= [MODULE: UI_RENDERER] ================= */
+class UIRenderer {
+  constructor(dom) {
+    this.dom = dom;
+  }
+
+  renderStats(stats) {
+    this.dom.statCompleted.textContent = `Completed: ${stats.completed}`;
+    this.dom.statStreak.textContent = `Streak: ${stats.streak}`;
+  }
+
+  renderModeButtons(mode) {
+    this.dom.btnModeGuided.classList.toggle('active', mode === 'guided');
+    this.dom.btnModePractice.classList.toggle('active', mode === 'practice');
+  }
+
+  renderTeacherDrawer(ctx, registry) {
+    const pool = MathToolkit.getValidCoeffPool();
+    const manifestLines = registry.getAllSteps().map((s, idx) =>
+      `${String(idx + 1).padStart(2, '0')} | ${s.stepKey.padEnd(24, ' ')} | v${s.version}`
+    ).join('\n');
+
+    this.dom.teacherInfoBody.innerHTML = `
+      <p style="margin:0 0 6px 0;">
+        <strong>Coefficient m:</strong> Integers from <code>${CONFIG.coeffMin}</code> to <code>+${CONFIG.coeffMax}</code>, strictly excluding <code>${CONFIG.coeffExcluded.join(', ')}</code>.<br>
+        <strong>Valid m Pool (${pool.length}):</strong> <code>[${pool.join(', ')}]</code><br>
+        <strong>Graph x-Values:</strong> ${CONFIG.xSampleCount} distinct integers randomly drawn from <code>${CONFIG.xMin}</code> to <code>+${CONFIG.xMax}</code> (current: <code>[${ctx.params.xs.join(', ')}]</code>, target <code>x = ${ctx.params.targetX}</code>).<br>
+        <strong>Active Problem ID:</strong> <code>${MathToolkit.escapeHtml(ctx.problemId)}</code> &nbsp;|&nbsp; <strong>Total Atomic Steps:</strong> ${registry.getTotalSteps()}
+      </p>
+      ${CONFIG.showDebugManifest ? `<pre class="manifest-list">${MathToolkit.escapeHtml(manifestLines)}</pre>` : ''}
+    `;
+  }
+
+  renderProblemBanner(ctx) {
+    this.dom.problemBanner.setAttribute('data-problem-id', ctx.problemId);
+    this.dom.problemStatement.innerHTML =
+      `Evaluate the univariate function ${MathNotationRenderer.tok(ctx.derived.fnExpr, 'a')} at ${MathNotationRenderer.tok(`f(${ctx.params.targetX})`, 'b')} and plot its graph.`;
+  }
+
+  renderProgress(currentIndex, totalSteps, completed) {
+    const shownNum = completed ? totalSteps : currentIndex + 1;
+    const pct = Math.round((shownNum / totalSteps) * 100);
+    this.dom.progressText.textContent = completed
+      ? `All ${totalSteps} Steps Completed!`
+      : `Step ${shownNum} of ${totalSteps}`;
+    this.dom.progressPct.textContent = `${pct}%`;
+    this.dom.progressFill.style.width = `${pct}%`;
+  }
+
+  renderAuditTrail(completedSummaries, auditVisible) {
+    if (completedSummaries.length === 0) {
+      this.dom.auditTrail.classList.add('hidden');
+      return;
+    }
+    this.dom.auditTrail.classList.remove('hidden');
+    this.dom.btnToggleAudit.textContent = auditVisible ? `Hide Trail (${completedSummaries.length})` : `Show Trail (${completedSummaries.length})`;
+    this.dom.auditList.classList.toggle('hidden', !auditVisible);
+    this.dom.auditList.innerHTML = completedSummaries.map((item) => `
+      <div class="completed-step" data-step-key="${item.stepKey}">
+        <span class="completed-step-title">✓ Step ${item.stepNum}: ${MathToolkit.escapeHtml(item.title)}</span>
+        <span class="completed-step-result">${MathToolkit.escapeHtml(item.summaryResult)}</span>
+      </div>
+    `).join('');
+  }
+
+  renderActiveStep({ vm, stepNum, totalSteps, state }) {
+    this.dom.summaryArea.classList.add('hidden');
+    this.dom.activeStepArea.classList.remove('hidden');
+
+    const isFirst = stepNum === 1;
+    const isLast = stepNum === totalSteps;
+    const solved = state.isSolved(vm.stepKey);
+    const needPracticeUnlock = state.mode === 'practice' && !solved;
+    const hintTier = state.getHintTier(vm.stepKey);
+    const totalHints = vm.checkpoint.hints.length;
+    const whyOpen = state.isWhyOpen(vm.stepKey);
+    const fb = state.lastFeedbackByKey[vm.stepKey];
+    const lastChoice = state.lastChoiceByKey[vm.stepKey];
+    const lastInput = state.lastInputByKey[vm.stepKey] || '';
+
+    let checkpointHTML = '';
+    if (state.mode === 'practice') {
+      const cp = vm.checkpoint;
+      let controls = '';
+      if (cp.type === 'choice') {
+        controls = `<div class="choice-row">` + cp.options.map((opt) => {
+          let cls = 'choice-btn';
+          if (fb && lastChoice === String(opt.value)) {
+            cls += fb.ok ? ' correct' : ' wrong';
+          }
+          return `<button type="button" class="${cls}" data-action="choose" data-val="${MathToolkit.escapeHtml(opt.value)}">${MathToolkit.escapeHtml(opt.label)}</button>`;
+        }).join('') + `</div>`;
+      } else {
+        controls = `
+          <div class="input-row">
+            <input type="text" inputmode="text" class="ans-input" id="practice-input" value="${MathToolkit.escapeHtml(lastInput)}" placeholder="?" aria-label="Your numeric answer">
+            <button type="button" class="btn-primary" data-action="check-num">Check</button>
+          </div>
+        `;
+      }
+
+      const fbHTML = fb
+        ? `<div class="feedback-msg ${fb.ok ? 'feedback-ok' : 'feedback-hint'}">${MathToolkit.escapeHtml(fb.message)}</div>`
+        : '';
+
+      checkpointHTML = `
+        <div class="checkpoint-box" data-region="checkpoint">
+          <p class="checkpoint-q">Your turn: ${MathToolkit.escapeHtml(cp.question)}</p>
+          ${controls}
+          <div id="feedback-slot" data-region="feedback">${fbHTML}</div>
+        </div>
+      `;
+    }
+
+    const hintBtnLabel = hintTier === 0
+      ? `Need a Hint? (0/${totalHints})`
+      : (hintTier < totalHints ? `Show Next Hint (${hintTier}/${totalHints})` : `All Hints Shown (${totalHints}/${totalHints})`);
+
+    this.dom.activeStepArea.innerHTML = `
+      <article class="step-card step--${vm.stepKey}"
+               data-region="step-card"
+               data-step-key="${vm.stepKey}"
+               data-step-num="${stepNum}"
+               data-step-total="${totalSteps}"
+               data-step-version="${vm.version}">
+        <div class="step-badge-row" data-region="badge-row">
+          <span class="step-badge">Step ${stepNum} of ${totalSteps}</span>
+          <span class="rule-chip">${MathToolkit.escapeHtml(vm.ruleName)}</span>
+        </div>
+        <h2 class="step-title" data-region="title">${MathToolkit.escapeHtml(vm.title)}</h2>
+        <p class="what-we-do" data-region="what-we-do">${MathToolkit.escapeHtml(vm.whatWeDo)}</p>
+
+        <div class="math-stage" data-region="math-stage">
+          ${vm.visualHTML}
+        </div>
+
+        ${checkpointHTML}
+
+        <div class="helper-row">
+          <button type="button" class="btn-sm" data-action="toggle-why">${whyOpen ? 'Hide Why' : 'Why does this work?'}</button>
+          ${state.mode === 'practice' ? `<button type="button" class="btn-sm" data-action="next-hint" ${hintTier >= totalHints ? 'disabled' : ''}>${hintBtnLabel}</button>` : ''}
+        </div>
+
+        ${whyOpen ? `<div class="info-panel" data-region="why-panel"><strong>Why:</strong> ${MathToolkit.escapeHtml(vm.whyItWorks)}</div>` : ''}
+        ${state.mode === 'practice' ? HintEngine.renderHintTrail(vm.checkpoint.hints, hintTier) : ''}
+
+        <div class="nav-footer" data-region="nav-footer">
+          <button type="button" id="btn-prev" data-action="prev-step" ${isFirst ? 'disabled' : ''}>← Previous Step</button>
+          <button type="button" id="btn-next" data-action="next-step" class="btn-primary" ${needPracticeUnlock ? 'disabled' : ''}>
+            ${isLast ? 'Finish Problem ✓' : 'Next Step →'}
+          </button>
+        </div>
+      </article>
+    `;
+  }
+
+  renderStepErrorBoundary({ stepKey, stepNum, totalSteps, version, problemId, errorMessage }) {
+    this.dom.summaryArea.classList.add('hidden');
+    this.dom.activeStepArea.classList.remove('hidden');
+    this.dom.activeStepArea.innerHTML = `
+      <article class="error-boundary-card" data-region="error-boundary" data-step-key="${MathToolkit.escapeHtml(stepKey)}">
+        <h2 style="margin-top:0;">Step Display Interrupted (Isolated Safely)</h2>
+        <p>Only this single step encountered an issue. All other steps remain safe.</p>
+        <p style="font-family:var(--font-math); font-size:0.86rem;">
+          stepKey: ${MathToolkit.escapeHtml(stepKey)} | Step ${stepNum}/${totalSteps} | v${MathToolkit.escapeHtml(version)}<br>
+          problemId: ${MathToolkit.escapeHtml(problemId)}<br>
+          reason: ${MathToolkit.escapeHtml(errorMessage)}
+        </p>
+        <div class="nav-footer">
+          <button type="button" id="btn-prev" data-action="prev-step" ${stepNum <= 1 ? 'disabled' : ''}>← Previous Step</button>
+          <button type="button" id="btn-next" data-action="next-step" class="btn-primary">Next Step →</button>
+        </div>
+      </article>
+    `;
+  }
+
+  renderSummary(ctx, totalSteps) {
+    this.dom.activeStepArea.classList.add('hidden');
+    this.dom.summaryArea.classList.remove('hidden');
+
+    const tp = ctx.derived.targetPoint;
+    const pairsList = ctx.derived.points.map((p) => p.pairText).join(', ');
+    this.dom.summaryArea.innerHTML = `
+      <div class="summary-card">
+        <h2>Well Done! You Completed All ${totalSteps} Steps</h2>
+        <p style="margin:0 0 12px 0; color:var(--text-muted);">You evaluated ${MathToolkit.escapeHtml(ctx.derived.fnExpr)} AND plotted its complete straight-line graph from scratch.</p>
+
+        ${MathNotationRenderer.coordinateGraphSVG(ctx, { plottedIndices: [0, 1, 2, 3], showLine: true, showTargetReadout: true })}
+
+        <table class="summary-table">
+          <tr><th>Function</th><td>${MathToolkit.escapeHtml(ctx.derived.fnExpr)}</td></tr>
+          <tr><th>Target Input</th><td>x = ${tp.x} (Independent Variable)</td></tr>
+          <tr><th>Calculation</th><td>f(${tp.x}) = ${ctx.derived.mDisp} × ${tp.xDisp} = ${tp.y}</td></tr>
+          <tr><th>4 Plotted Points</th><td>${pairsList}</td></tr>
+          <tr><th>Axis Scales</th><td>x-axis: 1/box | y-axis: ${ctx.derived.yStep}/box</td></tr>
+          <tr><th>Final Answer</th><td>Ans: Value of ${MathToolkit.escapeHtml(ctx.derived.fnExpr)} at x = ${tp.x} is ${tp.y}.</td></tr>
+        </table>
+
+        <div class="btn-group" style="justify-content:center; margin-top:16px;">
+          <button type="button" class="btn-primary" data-action="new-problem">Practice Another (New Numbers)</button>
+          <button type="button" data-action="review-steps">Review Steps Again</button>
+        </div>
+      </div>
+    `;
+  }
+}
+
+/* ================= [MODULE: GAME_CONTROLLER] ================= */
+class GameController {
+  constructor() {
+    this.registry = new StepRegistry([
+      new Step_01_ReadFunctionQuestion(),
+      new Step_02_IdentifyVariables(),
+      new Step_03_UnpackHiddenMultiply(),
+      new Step_04_SubstituteTargetX(),
+      new Step_05_EvaluateTargetY(),
+      new Step_06_WhyFourXValues(),
+      new Step_07_ComputePoint1(),
+      new Step_08_ComputePoint2(),
+      new Step_09_ComputePoint3(),
+      new Step_10_ComputePoint4(),
+      new Step_11_ReviewXYTable(),
+      new Step_12_FormOrderedPairs(),
+      new Step_13_MeetAxesNumberLines(),
+      new Step_14_MeetTheOrigin(),
+      new Step_15_MeetFourQuadrants(),
+      new Step_16_ChooseYAxisScale(),
+      new Step_17_ReadBetweenTicks(),
+      new Step_18_PlotPoint1(),
+      new Step_19_PlotPoint2(),
+      new Step_20_PlotPoint3(),
+      new Step_21_PlotPoint4(),
+      new Step_22_ConnectStraightLine(),
+      new Step_23_ReadAnswerFromGraph(),
+      new Step_24_GraphTruthCrossCheck(),
+      new Step_25_FinalAnswerStatement()
+    ]);
+
+    this.storage = new StorageService(CONFIG.storageKey);
+    this.state = new StateManager(CONFIG.defaultMode, this.storage.loadStats());
+    this.dom = {
+      statCompleted: document.getElementById('stat-completed'),
+      statStreak: document.getElementById('stat-streak'),
+      btnModeGuided: document.getElementById('btn-mode-guided'),
+      btnModePractice: document.getElementById('btn-mode-practice'),
+      btnSettingsToggle: document.getElementById('btn-settings-toggle'),
+      btnNewTop: document.getElementById('btn-new-top'),
+      settingsDrawer: document.getElementById('settings-drawer'),
+      teacherInfoBody: document.getElementById('teacher-info-body'),
+      progressText: document.getElementById('progress-text'),
+      progressPct: document.getElementById('progress-pct'),
+      progressFill: document.getElementById('progress-fill'),
+      problemBanner: document.getElementById('problem-banner'),
+      problemStatement: document.getElementById('problem-statement'),
+      auditTrail: document.getElementById('audit-trail'),
+      auditList: document.getElementById('audit-list'),
+      btnToggleAudit: document.getElementById('btn-toggle-audit'),
+      activeStepArea: document.getElementById('active-step-area'),
+      summaryArea: document.getElementById('summary-area')
+    };
+    this.ui = new UIRenderer(this.dom);
+  }
+
+  init() {
+    this._bindEvents();
+    this.ui.renderStats(this.state.stats);
+    this.ui.renderModeButtons(this.state.mode);
+    this.startNewProblem();
+  }
+
+  startNewProblem() {
+    const params = MathToolkit.generateProblemParams();
+    const ctx = new ProblemContext(params, (key) => this.registry.getDisplayNumber(key));
+    this.state.startNewProblem(ctx);
+    // Run silent non-blocking contract self-tests in background
+    this.registry.runSelfTests(ctx, MathNotationRenderer);
+    this.renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  renderAll() {
+    const ctx = this.state.ctx;
+    const total = this.registry.getTotalSteps();
+
+    this.ui.renderProblemBanner(ctx);
+    this.ui.renderTeacherDrawer(ctx, this.registry);
+    this.ui.renderProgress(this.state.currentIndex, total, this.state.completedProblem);
+
+    const completedCount = this.state.completedProblem ? total : this.state.currentIndex;
+    const completedSummaries = [];
+    for (let i = 0; i < completedCount; i++) {
+      const s = this.registry.getStepAt(i);
+      try {
+        completedSummaries.push({
+          stepKey: s.stepKey,
+          stepNum: i + 1,
+          title: s.title,
+          summaryResult: s.buildSummaryResult(ctx)
+        });
+      } catch (_err) {
+        completedSummaries.push({
+          stepKey: s.stepKey,
+          stepNum: i + 1,
+          title: s.title,
+          summaryResult: 'Completed'
+        });
+      }
+    }
+    this.ui.renderAuditTrail(completedSummaries, this.state.auditVisible);
+
+    if (this.state.completedProblem) {
+      this.ui.renderSummary(ctx, total);
+      return;
+    }
+
+    const activeStep = this.registry.getStepAt(this.state.currentIndex);
+    try {
+      const vm = activeStep.buildViewModel(ctx, MathNotationRenderer);
+      this.ui.renderActiveStep({
+        vm,
+        stepNum: this.state.currentIndex + 1,
+        totalSteps: total,
+        state: this.state
+      });
+    } catch (err) {
+      this.ui.renderStepErrorBoundary({
+        stepKey: activeStep.stepKey,
+        stepNum: this.state.currentIndex + 1,
+        totalSteps: total,
+        version: activeStep.version,
+        problemId: ctx.problemId,
+        errorMessage: err.message
+      });
+    }
+  }
+
+  _handleStepAction(action, targetEl) {
+    const activeStep = this.registry.getStepAt(this.state.currentIndex);
+    const total = this.registry.getTotalSteps();
+
+    if (action === 'prev-step') {
+      this.state.goPrev();
+      this.renderAll();
+      return;
+    }
+
+    if (action === 'next-step') {
+      const finished = this.state.goNext(total);
+      if (finished) {
+        this.storage.saveStats(this.state.stats);
+        this.ui.renderStats(this.state.stats);
+        this.renderAll();
+        this.dom.summaryArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        this.renderAll();
+        this.dom.activeStepArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      return;
+    }
+
+    if (action === 'toggle-why') {
+      this.state.toggleWhy(activeStep.stepKey);
+      this.renderAll();
+      return;
+    }
+
+    if (action === 'next-hint') {
+      try {
+        const hints = activeStep.buildHints(this.state.ctx);
+        this.state.advanceHint(activeStep.stepKey, hints.length);
+      } catch (_err) {
+        this.state.markSolved(activeStep.stepKey);
+      }
+      this.renderAll();
+      return;
+    }
+
+    if (action === 'choose') {
+      const val = targetEl.getAttribute('data-val');
+      try {
+        const result = activeStep.evaluate(val, this.state.ctx);
+        this.state.setFeedback(activeStep.stepKey, result, val);
+      } catch (err) {
+        this.state.setFeedback(activeStep.stepKey, { ok: true, feedbackMessage: err.message }, val);
+      }
+      this.renderAll();
+      return;
+    }
+
+    if (action === 'check-num') {
+      const inp = document.getElementById('practice-input');
+      const raw = inp ? inp.value : '';
+      try {
+        const result = activeStep.evaluate(raw, this.state.ctx);
+        this.state.setFeedback(activeStep.stepKey, result, raw);
+      } catch (err) {
+        this.state.setFeedback(activeStep.stepKey, { ok: true, feedbackMessage: err.message }, raw);
+      }
+      this.renderAll();
+      const refreshedInp = document.getElementById('practice-input');
+      if (refreshedInp && !this.state.isSolved(activeStep.stepKey)) {
+        refreshedInp.focus();
+      }
+    }
+  }
+
+  _bindEvents() {
+    this.dom.btnModeGuided.addEventListener('click', () => {
+      this.state.setMode('guided');
+      this.ui.renderModeButtons('guided');
+      this.renderAll();
+    });
+
+    this.dom.btnModePractice.addEventListener('click', () => {
+      this.state.setMode('practice');
+      this.ui.renderModeButtons('practice');
+      this.renderAll();
+    });
+
+    this.dom.btnNewTop.addEventListener('click', () => this.startNewProblem());
+
+    this.dom.btnSettingsToggle.addEventListener('click', () => {
+      this.dom.settingsDrawer.classList.toggle('hidden');
+    });
+
+    this.dom.btnToggleAudit.addEventListener('click', () => {
+      this.state.auditVisible = !this.state.auditVisible;
+      this.renderAll();
+    });
+
+    this.dom.activeStepArea.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn || btn.disabled) return;
+      this._handleStepAction(btn.getAttribute('data-action'), btn);
+    });
+
+    this.dom.activeStepArea.addEventListener('keydown', (e) => {
+      if (e.target && e.target.id === 'practice-input' && e.key === 'Enter') {
+        e.preventDefault();
+        this._handleStepAction('check-num', e.target);
+      }
+    });
+
+    this.dom.summaryArea.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const act = btn.getAttribute('data-action');
+      if (act === 'new-problem') {
+        this.startNewProblem();
+      } else if (act === 'review-steps') {
+        const keys = this.registry.getAllSteps().map((s) => s.stepKey);
+        this.state.reviewFromStart(keys);
+        this.renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || this.state.completedProblem) return;
+      if (e.key === 'ArrowRight' || (e.key === 'Enter' && e.target.tagName !== 'BUTTON')) {
+        const nextBtn = document.getElementById('btn-next');
+        if (nextBtn && !nextBtn.disabled) nextBtn.click();
+      } else if (e.key === 'ArrowLeft') {
+        const prevBtn = document.getElementById('btn-prev');
+        if (prevBtn && !prevBtn.disabled) prevBtn.click();
+      }
+    });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const app = new GameController();
+  app.init();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,4358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integer Dot Multiplication &amp; Closure Property Trainer</title>
+<style>
+  :root {
+    --bg: #FAF9F6;
+    --surface: #FFFFFF;
+    --text: #1E293B;
+    --text-muted: #475569;
+    --border: #CBD5E1;
+    --primary: #1D4ED8;
+    --primary-hover: #1E40AF;
+    --primary-soft: #EFF6FF;
+    --num1-bg: #DBEAFE;
+    --num1-text: #1E3A8A;
+    --num1-border: #93C5FD;
+    --num2-bg: #FEF3C7;
+    --num2-text: #78350F;
+    --num2-border: #FCD34D;
+    --sign-bg: #ECFDF5;
+    --sign-text: #065F46;
+    --sign-border: #6EE7B7;
+    --ans-bg: #F3E8FF;
+    --ans-text: #581C87;
+    --ans-border: #C4B5FD;
+    --danger-soft: #FFF1F2;
+    --danger-text: #881337;
+    --danger-border: #FECDD3;
+    --radius: 14px;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-math: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app-shell {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px 16px 48px 16px;
+  }
+
+  /* Header */
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+
+  .brand p {
+    margin: 2px 0 0 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .stats-pill-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Controls Strip */
+  .controls-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  button {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    min-height: 48px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  button:hover:not(:disabled) {
+    background: #F1F5F9;
+  }
+
+  button:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  button.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+  }
+
+  button.btn-primary:hover:not(:disabled) {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+  }
+
+  button.btn-sm {
+    min-height: 40px;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+  }
+
+  button.btn-toggle.active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  /* Teacher Settings Drawer */
+  .settings-drawer {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    font-size: 0.92rem;
+  }
+
+  .settings-drawer h3 {
+    margin: 0 0 8px 0;
+    font-size: 1rem;
+    color: var(--text);
+  }
+
+  .manifest-scroll {
+    max-height: 220px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+
+  .manifest-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    font-family: var(--font-math);
+  }
+
+  .manifest-table th,
+  .manifest-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .manifest-table th {
+    background: #F8FAFC;
+    color: var(--text-muted);
+    position: sticky;
+    top: 0;
+  }
+
+  /* Progress Rail */
+  .progress-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  /* Problem Banner */
+  .problem-banner {
+    background: var(--surface);
+    border: 2px solid var(--text);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+
+  .problem-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .problem-statement {
+    font-size: 1.32rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* Color-Coded Tokens */
+  .tok {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 8px;
+    font-family: var(--font-math);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    border: 2px solid transparent;
+    line-height: 1.3;
+  }
+
+  .tok-a {
+    background: var(--num1-bg);
+    color: var(--num1-text);
+    border-color: var(--num1-border);
+  }
+
+  .tok-b {
+    background: var(--num2-bg);
+    color: var(--num2-text);
+    border-color: var(--num2-border);
+  }
+
+  .tok-sign {
+    background: var(--sign-bg);
+    color: var(--sign-text);
+    border-color: var(--sign-border);
+  }
+
+  .tok-ans {
+    background: var(--ans-bg);
+    color: var(--ans-text);
+    border-color: var(--ans-border);
+  }
+
+  .tok-op {
+    background: #F1F5F9;
+    color: #0F172A;
+    border-color: #CBD5E1;
+  }
+
+  /* Reusable Native Offline Fraction Typography */
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    font-family: var(--font-math);
+    font-weight: 800;
+    line-height: 1.05;
+    padding: 0 3px;
+  }
+
+  .frac > span:first-child {
+    border-bottom: 2px solid currentColor;
+    padding: 0 4px 2px 4px;
+  }
+
+  .frac > span:last-child {
+    padding: 2px 4px 0 4px;
+  }
+
+  /* Audit Trail (Solved So Far) */
+  .audit-trail {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .audit-heading {
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin: 4px 0 2px 2px;
+  }
+
+  .completed-step {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-left: 5px solid #94A3B8;
+    border-radius: 10px;
+    padding: 9px 14px;
+    opacity: 0.9;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.92rem;
+  }
+
+  .completed-step-title {
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .completed-step-result {
+    font-family: var(--font-math);
+    font-weight: 800;
+    color: var(--text);
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 0.86rem;
+  }
+
+  /* Active Step Card */
+  .step-card {
+    background: var(--surface);
+    border: 2px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    animation: gentleIn 0.2s ease;
+  }
+
+  @keyframes gentleIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .step-badge {
+    display: inline-block;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid #BFDBFE;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rule-chip {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #334155;
+    background: #F1F5F9;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .step-title {
+    margin: 4px 0 8px 0;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .what-we-do {
+    margin: 0 0 16px 0;
+    font-size: 1.05rem;
+    color: var(--text);
+    font-weight: 600;
+    background: #F8FAFC;
+    border-left: 4px solid var(--primary);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+  }
+
+  /* Visual Math Stage */
+  .math-stage {
+    background: #F8FAFC;
+    border: 2px dashed #CBD5E1;
+    border-radius: 12px;
+    padding: 18px 14px;
+    margin-bottom: 16px;
+    text-align: center;
+    overflow-x: auto;
+  }
+
+  .math-big {
+    font-family: var(--font-math);
+    font-size: 1.35rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  .sub-arrow {
+    font-size: 1.02rem;
+    color: var(--text-muted);
+    margin: 8px 0;
+    font-weight: 800;
+  }
+
+  .note-callout {
+    background: #FFFFFF;
+    border: 2px solid var(--sign-border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 6px auto;
+    max-width: 580px;
+    text-align: left;
+  }
+
+  .note-tag {
+    display: inline-block;
+    background: var(--sign-bg);
+    color: var(--sign-text);
+    border: 1px solid var(--sign-border);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+
+  .note-text {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .part-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 10px;
+  }
+
+  .part-card {
+    flex: 1 1 220px;
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: left;
+  }
+
+  .part-card-title {
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+
+  .part-card-body {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .compare-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .compare-pill {
+    padding: 7px 13px;
+    border-radius: 10px;
+    font-family: var(--font-math);
+    font-weight: 800;
+    font-size: 0.98rem;
+    border: 2px solid transparent;
+  }
+
+  .compare-avoid {
+    background: var(--danger-soft);
+    color: var(--danger-text);
+    border-color: var(--danger-border);
+  }
+
+  .compare-clean {
+    background: var(--sign-bg);
+    color: var(--sign-text);
+    border-color: var(--sign-border);
+  }
+
+  /* Sign Rule Box */
+  .sign-rule-box {
+    display: inline-grid;
+    grid-template-columns: auto auto auto auto auto;
+    align-items: center;
+    gap: 10px;
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 6px auto;
+  }
+
+  .rule-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.25;
+    font-weight: 800;
+    font-size: 0.98rem;
+  }
+
+  .rule-stack small {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 3px;
+  }
+
+  /* Times Table Ladder (from 019 PDF) */
+  .times-ladder {
+    width: 100%;
+    max-width: 340px;
+    margin: 6px auto;
+    border-collapse: collapse;
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    font-family: var(--font-math);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .times-ladder td {
+    padding: 6px 12px;
+    border-bottom: 1px solid #E2E8F0;
+    font-weight: 800;
+    font-size: 1.08rem;
+    text-align: center;
+  }
+
+  .times-ladder tr:last-child td {
+    border-bottom: none;
+  }
+
+  .times-ladder tr.ladder-active td {
+    background: var(--ans-bg);
+    color: var(--ans-text);
+    border-top: 2px solid var(--ans-border);
+    border-bottom: 2px solid var(--ans-border);
+  }
+
+  .times-ladder .ladder-add {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .times-ladder tr.ladder-active .ladder-add {
+    color: var(--ans-text);
+  }
+
+  .pdf-underline {
+    display: inline-block;
+    border-bottom: 3px solid var(--primary);
+    padding-bottom: 2px;
+  }
+
+  /* Closure Flow Diagram */
+  .closure-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 12px;
+    margin: 8px auto;
+  }
+
+  .closure-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 82px;
+  }
+
+  .closure-type-tag {
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .closure-type-same {
+    background: var(--sign-bg);
+    color: var(--sign-text);
+    border: 1px solid var(--sign-border);
+  }
+
+  .closure-type-ans {
+    background: var(--ans-bg);
+    color: var(--ans-text);
+    border: 1px solid var(--ans-border);
+  }
+
+  .set-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin: 10px 0;
+  }
+
+  .set-chip {
+    display: inline-block;
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-family: var(--font-math);
+    font-weight: 800;
+    font-size: 1rem;
+  }
+
+  .set-chip-hi {
+    background: var(--num1-bg);
+    color: var(--num1-text);
+    border-color: var(--num1-border);
+  }
+
+  .set-chip-ans {
+    background: var(--ans-bg);
+    color: var(--ans-text);
+    border-color: var(--ans-border);
+  }
+
+  /* Inline SVG Integer Number Line */
+  .numline-wrap {
+    width: 100%;
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 6px 6px 6px;
+    margin: 8px auto;
+  }
+
+  .numline-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 680px;
+    margin: 0 auto;
+    font-family: var(--font-math);
+  }
+
+  /* Boxed Final Answer */
+  .boxed-answer {
+    display: inline-block;
+    border: 3px solid var(--text);
+    background: var(--ans-bg);
+    color: var(--ans-text);
+    font-family: var(--font-math);
+    font-size: 1.7rem;
+    font-weight: 900;
+    padding: 5px 16px;
+    border-radius: 8px;
+    margin: 0 4px;
+    vertical-align: middle;
+  }
+
+  .final-sentence-box {
+    font-family: var(--font-sans);
+    font-size: 1.15rem;
+    line-height: 1.6;
+    background: #FFFFFF;
+    border: 2px solid var(--ans-border);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: left;
+  }
+
+  /* Active Recall Checkpoint Box */
+  .checkpoint-box {
+    background: #FFFBEB;
+    border: 2px solid #FCD34D;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+
+  .checkpoint-q {
+    font-weight: 800;
+    margin: 0 0 10px 0;
+    color: #78350F;
+    font-size: 1rem;
+  }
+
+  .choice-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .choice-btn {
+    flex: 1 1 150px;
+    background: #FFFFFF;
+    border: 2px solid #CBD5E1;
+    color: var(--text);
+    font-family: var(--font-math);
+    font-weight: 800;
+    font-size: 0.96rem;
+    text-align: center;
+    padding: 10px 12px;
+  }
+
+  .choice-btn.correct {
+    background: var(--sign-bg);
+    border-color: #10B981;
+    color: var(--sign-text);
+  }
+
+  .choice-btn.wrong {
+    background: var(--danger-soft);
+    border-color: var(--danger-border);
+    color: var(--danger-text);
+  }
+
+  .input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .ans-input {
+    width: 150px;
+    min-height: 48px;
+    font-family: var(--font-math);
+    font-size: 1.25rem;
+    font-weight: 800;
+    padding: 8px 12px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    text-align: center;
+    background: #FFFFFF;
+    color: var(--text);
+  }
+
+  .ans-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #BFDBFE;
+  }
+
+  .feedback-msg {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .feedback-ok {
+    background: var(--sign-bg);
+    color: var(--sign-text);
+    border: 1px solid var(--sign-border);
+  }
+
+  .feedback-hint {
+    background: var(--danger-soft);
+    color: var(--danger-text);
+    border: 1px solid var(--danger-border);
+  }
+
+  /* Helper Row, Why Panel, & Cumulative Zero-Gap IBQ Hint Panel */
+  .helper-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .info-panel {
+    background: #F1F5F9;
+    border-left: 4px solid #64748B;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .hint-panel {
+    background: #FFFBEB;
+    border: 1px solid #FCD34D;
+    border-left: 4px solid #D97706;
+    border-radius: 0 10px 10px 0;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .hint-header-note {
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #92400E;
+  }
+
+  .hint-item {
+    background: #FFFFFF;
+    border: 1px solid #FDE68A;
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: #451A03;
+    font-size: 0.94rem;
+  }
+
+  .hint-item--latest {
+    background: #FEF3C7;
+    border: 2px solid #D97706;
+  }
+
+  .hint-meta {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #92400E;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 3px;
+  }
+
+  .hint-q {
+    margin: 0 0 3px 0;
+    font-weight: 800;
+    color: #1E293B;
+  }
+
+  .hint-a {
+    margin: 0;
+    padding-left: 12px;
+    border-left: 3px solid #F59E0B;
+    font-weight: 600;
+    color: #78350F;
+  }
+
+  /* Error Boundary Fallback Card */
+  .error-card {
+    background: var(--danger-soft);
+    border: 2px solid var(--danger-border);
+    border-radius: var(--radius);
+    padding: 18px;
+    color: var(--danger-text);
+  }
+
+  /* Navigation Footer */
+  .nav-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .nav-footer button {
+    min-width: 140px;
+  }
+
+  /* Summary Card */
+  .summary-card {
+    background: var(--surface);
+    border: 2px solid #10B981;
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    text-align: center;
+    margin-top: 12px;
+    animation: gentleIn 0.25s ease;
+  }
+
+  .summary-card h2 {
+    margin: 0 0 6px 0;
+    color: #065F46;
+    font-size: 1.45rem;
+  }
+
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    text-align: left;
+    font-size: 0.94rem;
+  }
+
+  .summary-table th,
+  .summary-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .summary-table th {
+    background: #F8FAFC;
+    color: var(--text-muted);
+    font-weight: 800;
+    width: 34%;
+  }
+
+  .summary-table td {
+    font-family: var(--font-math);
+    font-weight: 700;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* Scoped Step-Specific Rules Prefix Convention: .step--{stepKey} */
+  .step--read_prompt .part-card-title {
+    color: #1D4ED8;
+  }
+
+  /* Accessibility & Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .app-shell { padding: 12px 10px 40px 10px; }
+    .step-card { padding: 14px; }
+    .problem-statement { font-size: 1.15rem; }
+    .math-big { font-size: 1.12rem; }
+    .nav-footer button { flex: 1 1 45%; min-width: 0; }
+    .sign-rule-box { gap: 6px; padding: 10px 8px; }
+    .times-ladder td { padding: 5px 8px; font-size: 0.98rem; }
+    .boxed-answer { font-size: 1.45rem; padding: 4px 12px; }
+    .summary-table th, .summary-table td { padding: 8px 8px; font-size: 0.86rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <header class="top-bar">
+    <div class="brand">
+      <h1>Integer Dot Multiplication &amp; Closure Trainer</h1>
+      <p>One tiny step at a time. Zero-gap hints. No timers.</p>
+    </div>
+    <div class="stats-pill-row">
+      <div class="stat-pill" id="stat-completed">Completed: 0</div>
+      <div class="stat-pill" id="stat-streak">Streak: 0</div>
+    </div>
+  </header>
+
+  <div class="controls-strip">
+    <div class="btn-group">
+      <button type="button" id="btn-mode-guided" class="btn-sm btn-toggle active">Guided Walkthrough</button>
+      <button type="button" id="btn-mode-practice" class="btn-sm btn-toggle">Active Recall</button>
+    </div>
+    <div class="btn-group">
+      <button type="button" id="btn-settings-toggle" class="btn-sm">Teacher Info</button>
+      <button type="button" id="btn-new-top" class="btn-sm btn-primary">New Numbers</button>
+    </div>
+  </div>
+
+  <div id="settings-drawer" class="settings-drawer hidden"></div>
+
+  <div class="progress-card">
+    <div class="progress-meta">
+      <span id="progress-text">Step 1 of 22</span>
+      <span id="progress-pct">5%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <section class="problem-banner" id="problem-banner" data-region="problem-banner" aria-label="Current Problem">
+    <div class="problem-label">Your Question</div>
+    <div class="problem-statement" id="problem-statement">Loading...</div>
+  </section>
+
+  <section id="audit-trail" class="audit-trail hidden" data-region="audit-trail" aria-label="Completed steps so far">
+    <div class="audit-heading">Solved So Far (Keep Checking Your Path)</div>
+    <div id="audit-list"></div>
+  </section>
+
+  <main id="active-step-area"></main>
+
+  <section id="summary-area" class="hidden" data-region="summary-card"></section>
+</div>
+
+<script>
+'use strict';
+
+/* =====================================================================
+ * STEP MANIFEST (1 Class = 1 Atomic Micro-Step | Keyed by stepKey)
+ * ---------------------------------------------------------------------
+ * 01 | read_prompt              | Step_ReadPrompt             | reads: params, derived.dotExpr
+ * 02 | decode_dot_symbol        | Step_DecodeDotSymbol        | reads: params, derived.dotWords
+ * 03 | rewrite_with_times       | Step_RewriteWithTimes       | reads: params, derived.aDisp, bDisp, dotExpr, timesExpr
+ * 04 | check_sign_a             | Step_CheckSignA             | reads: params, derived.signA
+ * 05 | check_sign_b             | Step_CheckSignB             | reads: params, derived.signB
+ * 06 | verify_bracket_rule      | Step_VerifyBracketRule      | reads: params, derived.aDisp, bDisp, hasNeg
+ * 07 | compare_signs            | Step_CompareSigns           | reads: derived.signA, signB, sameSign
+ * 08 | lock_sign_rule           | Step_LockSignRule           | reads: derived.signA, signB, sameSign, finalSignWord, finalSignSym
+ * 09 | strip_plain_a            | Step_StripPlainA            | reads: params, derived.aDisp, absA
+ * 10 | strip_plain_b            | Step_StripPlainB            | reads: params, derived.bDisp, absB
+ * 11 | build_times_ladder       | Step_BuildTimesLadder       | reads: derived.absA, absB, ladderRows
+ * 12 | compute_plain_product    | Step_ComputePlainProduct    | reads: derived.absA, absB, productAbs, ladderRows
+ * 13 | attach_final_sign        | Step_AttachFinalSign        | reads: derived.finalSignWord, finalSignSym, productAbs, finalAns
+ * 14 | box_part_a_answer        | Step_BoxPartAAnswer         | reads: params, derived.aDisp, bDisp, dotExpr, finalAns, hasNeg
+ * 15 | define_closure_rule      | Step_DefineClosureRule      | reads: derived.dotExpr
+ * 16 | warmup_natural_set       | Step_WarmupNaturalSet       | reads: params
+ * 17 | warmup_natural_addition  | Step_WarmupNaturalAddition  | reads: params
+ * 18 | define_integer_set       | Step_DefineIntegerSet       | reads: params
+ * 19 | check_inputs_in_z        | Step_CheckInputsInZ         | reads: params, derived.aDisp, bDisp
+ * 20 | check_answer_in_z        | Step_CheckAnswerInZ         | reads: derived.finalAns
+ * 21 | verify_closure_condition | Step_VerifyClosureCondition | reads: params, derived.aDisp, bDisp, finalAns
+ * 22 | write_final_conclusion   | Step_WriteFinalConclusion   | reads: params, derived.aDisp, bDisp, dotExpr, finalAns
+ * ===================================================================== */
+
+/* ================= [MODULE: CONFIG] ================= */
+function deepFreeze(obj) {
+  if (obj === null || typeof obj !== 'object') return obj;
+  Object.keys(obj).forEach((key) => {
+    const val = obj[key];
+    if (val !== null && typeof val === 'object' && !Object.isFrozen(val)) {
+      deepFreeze(val);
+    }
+  });
+  return Object.freeze(obj);
+}
+
+const CONFIG = deepFreeze({
+  topicTitle: 'Integer Dot Multiplication & Closure Property Verification',
+  readingLevel: 'Grade 4-5 plain English',
+  minVal: -10,
+  maxVal: 10,
+  excludedValues: [0, 1, -1],
+  defaultMode: 'guided', // 'guided' or 'practice'
+  storageKey: 'offline_int_dot_closure_trainer_v1',
+  maxSampleAttempts: 500,
+  fallbackPair: { a: 3, b: -5 },
+  showDebugManifest: true
+});
+
+/* ================= [MODULE: MATH_TOOLKIT] ================= */
+const MathToolkit = Object.freeze({
+  normalizeZero(n) {
+    return Object.is(n, -0) || n === 0 ? 0 : n;
+  },
+
+  roundDisplay(n, dp = 4) {
+    if (!Number.isFinite(n)) return 0;
+    const val = Number(n.toFixed(dp));
+    return this.normalizeZero(val);
+  },
+
+  gcd(a, b) {
+    let x = Math.abs(Math.trunc(a));
+    let y = Math.abs(Math.trunc(b));
+    while (y !== 0) {
+      const t = y;
+      y = x % y;
+      x = t;
+    }
+    return x || 1;
+  },
+
+  lcm(a, b) {
+    if (a === 0 || b === 0) return 0;
+    return Math.abs(a * b) / this.gcd(a, b);
+  },
+
+  escapeHTML(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  },
+
+  getValidPool() {
+    const pool = [];
+    for (let i = CONFIG.minVal; i <= CONFIG.maxVal; i++) {
+      if (!CONFIG.excludedValues.includes(i)) {
+        pool.push(i);
+      }
+    }
+    return pool;
+  },
+
+  generatePair() {
+    const pool = this.getValidPool();
+    for (let attempt = 0; attempt < CONFIG.maxSampleAttempts; attempt++) {
+      const a = pool[Math.floor(Math.random() * pool.length)];
+      const b = pool[Math.floor(Math.random() * pool.length)];
+      if (
+        Number.isInteger(a) && Number.isInteger(b) &&
+        a >= CONFIG.minVal && a <= CONFIG.maxVal &&
+        b >= CONFIG.minVal && b <= CONFIG.maxVal &&
+        !CONFIG.excludedValues.includes(a) &&
+        !CONFIG.excludedValues.includes(b)
+      ) {
+        return { a: this.normalizeZero(a), b: this.normalizeZero(b) };
+      }
+    }
+    return { a: CONFIG.fallbackPair.a, b: CONFIG.fallbackPair.b };
+  },
+
+  signWord(n) {
+    return n < 0 ? 'Negative' : 'Positive';
+  },
+
+  signSymbol(n) {
+    return n < 0 ? '−' : '+';
+  },
+
+  wrapIfNeg(n) {
+    return n < 0 ? `(${n})` : `${n}`;
+  },
+
+  formatSigned(n) {
+    const clean = this.normalizeZero(n);
+    return clean > 0 ? `+${clean}` : `${clean}`;
+  },
+
+  numberToWord(n) {
+    const words = {
+      0: 'zero', 1: 'one', 2: 'two', 3: 'three', 4: 'four',
+      5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten'
+    };
+    const abs = Math.abs(n);
+    const core = words[abs] || String(abs);
+    if (n < 0) return `minus ${core}`;
+    return core;
+  },
+
+  capitalize(text) {
+    if (!text) return '';
+    return text.charAt(0).toUpperCase() + text.slice(1);
+  },
+
+  formatDotExpr(a, b) {
+    return `${this.wrapIfNeg(a)} · ${this.wrapIfNeg(b)}`;
+  },
+
+  formatTimesExpr(a, b) {
+    return `${this.wrapIfNeg(a)} × ${this.wrapIfNeg(b)}`;
+  },
+
+  isIntegerValue(n) {
+    return typeof n === 'number' && Number.isFinite(n) && Number.isInteger(n);
+  }
+});
+
+/* ================= [MODULE: PROBLEM_CONTEXT] ================= */
+function createProblemContext(pair, getDisplayNumberFn) {
+  const a = MathToolkit.normalizeZero(pair.a);
+  const b = MathToolkit.normalizeZero(pair.b);
+  const absA = Math.abs(a);
+  const absB = Math.abs(b);
+  const productAbs = absA * absB;
+  const finalAns = MathToolkit.normalizeZero(a * b);
+  const signA = MathToolkit.signWord(a);
+  const signB = MathToolkit.signWord(b);
+  const sameSign = (a < 0 && b < 0) || (a > 0 && b > 0);
+  const finalSignWord = sameSign ? 'Positive' : 'Negative';
+  const finalSignSym = sameSign ? '+' : '−';
+  const aDisp = MathToolkit.wrapIfNeg(a);
+  const bDisp = MathToolkit.wrapIfNeg(b);
+  const hasNeg = a < 0 || b < 0;
+  const dotExpr = MathToolkit.formatDotExpr(a, b);
+  const timesExpr = MathToolkit.formatTimesExpr(a, b);
+  const dotWords = MathToolkit.capitalize(
+    `${MathToolkit.numberToWord(a)} dot ${MathToolkit.numberToWord(b)}`
+  );
+
+  // Build multiplication-table ladder (|a| x 1 up to |a| x |b|) matching 019 PDF page 1
+  const ladderRows = [];
+  let running = 0;
+  for (let k = 1; k <= absB; k++) {
+    const prev = running;
+    running += absA;
+    ladderRows.push({
+      k,
+      prev,
+      product: running,
+      isTarget: k === absB
+    });
+  }
+
+  const derived = {
+    absA,
+    absB,
+    productAbs,
+    finalAns,
+    signA,
+    signB,
+    sameSign,
+    finalSignWord,
+    finalSignSym,
+    aDisp,
+    bDisp,
+    hasNeg,
+    dotExpr,
+    timesExpr,
+    dotWords,
+    ladderRows,
+    finalInZ: MathToolkit.isIntegerValue(finalAns)
+  };
+
+  const invariants = {
+    inputsInRange: a >= CONFIG.minVal && a <= CONFIG.maxVal && b >= CONFIG.minVal && b <= CONFIG.maxVal,
+    exclusionsRespected: !CONFIG.excludedValues.includes(a) && !CONFIG.excludedValues.includes(b),
+    inputsAreIntegers: MathToolkit.isIntegerValue(a) && MathToolkit.isIntegerValue(b),
+    productMatchesLadder: ladderRows.length === absB && running === productAbs,
+    productMatchesSigned: (sameSign ? productAbs : -productAbs) === finalAns,
+    closureHolds: MathToolkit.isIntegerValue(a) && MathToolkit.isIntegerValue(b) && MathToolkit.isIntegerValue(finalAns)
+  };
+
+  const ctx = {
+    problemId: `a=${a}|b=${b}|v=1`,
+    params: { a, b },
+    derived,
+    invariants,
+    getDisplayNumber: (stepKey) => getDisplayNumberFn(stepKey)
+  };
+
+  return deepFreeze(ctx);
+}
+
+/* ================= [MODULE: MATH_NOTATION_RENDERER] ================= */
+const MathNotationRenderer = Object.freeze({
+  tok(content, kind = 'op') {
+    const cls = ['a', 'b', 'sign', 'ans', 'op'].includes(kind) ? kind : 'op';
+    return `<span class="tok tok-${cls}">${MathToolkit.escapeHTML(content)}</span>`;
+  },
+
+  frac(num, den) {
+    return `<span class="frac"><span>${MathToolkit.escapeHTML(num)}</span><span>${MathToolkit.escapeHTML(den)}</span></span>`;
+  },
+
+  boxedAnswer(val) {
+    return `<span class="boxed-answer">${MathToolkit.escapeHTML(val)}</span>`;
+  },
+
+  renderTimesLadder(absA, ladderRows, highlightLast = true) {
+    const rows = ladderRows.map((row) => {
+      const cls = highlightLast && row.isTarget ? ' class="ladder-active"' : '';
+      const addNote = row.k === 1
+        ? `start at ${absA}`
+        : `${row.prev} + ${absA} = ${row.product}`;
+      return `<tr${cls}><td>${absA} × ${row.k} = <strong>${row.product}</strong></td><td class="ladder-add">${addNote}</td></tr>`;
+    }).join('');
+    return `<table class="times-ladder" aria-label="Multiplication table ladder for ${absA}">${rows}</table>`;
+  },
+
+  /**
+   * Renders an accessible, zero-dependency inline SVG integer number line.
+   * Supports both contiguous ranges (e.g. -16..5) and zoomed windows with break
+   * indicators when |marker| > 18 (so products like -100 or +100 render cleanly).
+   * Deduplicates colliding markers (e.g. a = b = 2) and staggers nearby labels.
+   */
+  renderIntegerNumberLine({ markers = [], forceMin = -5, forceMax = 5, ariaLabel = 'Integer number line Z' }) {
+    const W = 680;
+    const H = 148;
+    const axisY = 76;
+
+    // Group markers sitting on the exact same integer value
+    const groupedMap = new Map();
+    markers.forEach((m) => {
+      const key = m.value;
+      if (!groupedMap.has(key)) {
+        groupedMap.set(key, { value: m.value, labels: [m.label], color: m.color || '#1D4ED8', bg: m.bg || '#DBEAFE', border: m.border || '#93C5FD' });
+      } else {
+        const g = groupedMap.get(key);
+        if (!g.labels.includes(m.label)) g.labels.push(m.label);
+      }
+    });
+    const grouped = Array.from(groupedMap.values()).sort((x, y) => x.value - y.value);
+
+    const rawValues = grouped.map((g) => g.value);
+    const minVal = rawValues.length ? Math.min(forceMin, ...rawValues) : forceMin;
+    const maxVal = rawValues.length ? Math.max(forceMax, ...rawValues) : forceMax;
+    const naturalSpan = maxVal - minVal;
+
+    const useZoom = grouped.length === 1 && Math.abs(grouped[0].value) > 18;
+    let tickPositions = []; // [{ val, x, showLabel, isBreakZero? }]
+    let breakX = null;
+    let xForValue = () => W / 2;
+
+    if (!useZoom) {
+      let lo = minVal;
+      let hi = maxVal;
+      if (hi - lo > 24 && grouped.length >= 2) {
+        lo = Math.min(...rawValues) - 1;
+        hi = Math.max(...rawValues) + 1;
+      }
+      const span = Math.max(1, hi - lo);
+      const xLeft = 64;
+      const xRight = 616;
+      const stepPx = (xRight - xLeft) / span;
+      xForValue = (v) => xLeft + (v - lo) * stepPx;
+
+      const labelEvery = span <= 12 ? 1 : (span <= 24 ? 2 : Math.ceil(span / 10));
+      const markerSet = new Set(rawValues);
+      for (let v = lo; v <= hi; v++) {
+        const isZero = v === 0;
+        const isMarker = markerSet.has(v);
+        const isEdge = v === lo || v === hi;
+        const onGrid = Math.abs(v - 0) % labelEvery === 0;
+        tickPositions.push({
+          val: v,
+          x: xForValue(v),
+          showLabel: isZero || isMarker || (onGrid && !isEdge) || (isEdge && span <= 14)
+        });
+      }
+    } else {
+      const target = grouped[0].value;
+      const isNeg = target < 0;
+      const winLo = target - 3;
+      const winHi = target + 3;
+      const winLeft = isNeg ? 84 : 184;
+      const winRight = isNeg ? 496 : 596;
+      const stepPx = (winRight - winLeft) / 6;
+      xForValue = (v) => winLeft + (v - winLo) * stepPx;
+
+      for (let v = winLo; v <= winHi; v++) {
+        tickPositions.push({ val: v, x: xForValue(v), showLabel: true });
+      }
+      // Show reference zero separated by a dashed ellipsis break
+      const zeroX = isNeg ? 592 : 88;
+      breakX = isNeg ? 544 : 136;
+      tickPositions.push({ val: 0, x: zeroX, showLabel: true, isZeroRef: true });
+    }
+
+    // Build SVG tick marks
+    const ticksSVG = tickPositions.map((t) => {
+      const isZero = t.val === 0;
+      const h = isZero ? 11 : 7;
+      const stroke = isZero ? '#0F172A' : '#64748B';
+      const sw = isZero ? 2.5 : 1.5;
+      const labelY = axisY + 25;
+      const textSVG = t.showLabel
+        ? `<text x="${t.x.toFixed(1)}" y="${labelY}" text-anchor="middle" font-size="13" font-weight="${isZero ? '900' : '700'}" fill="${isZero ? '#0F172A' : '#475569'}">${t.val}</text>`
+        : '';
+      return `<line x1="${t.x.toFixed(1)}" y1="${axisY - h}" x2="${t.x.toFixed(1)}" y2="${axisY + h}" stroke="${stroke}" stroke-width="${sw}" />${textSVG}`;
+    }).join('');
+
+    // Build dashed break marker if zoomed
+    const breakSVG = breakX !== null
+      ? `
+        <rect x="${breakX - 24}" y="${axisY - 12}" width="48" height="24" fill="#FFFFFF" />
+        <text x="${breakX}" y="${axisY + 5}" text-anchor="middle" font-size="18" font-weight="900" fill="#64748B">···</text>
+      `
+      : '';
+
+    // Build marker dots and non-overlapping callout pills
+    let prevPillX = -999;
+    const markersSVG = grouped.map((g, idx) => {
+      const cx = xForValue(g.value);
+      const pillText = `${g.labels.join(' & ')} = ${g.value}`;
+      const pillW = Math.max(66, pillText.length * 8.4 + 18);
+      const pillH = 26;
+      // Put second pill below if close horizontally to previous pill
+      const putBelow = Math.abs(cx - prevPillX) < 102 && idx % 2 === 1;
+      prevPillX = cx;
+      const clampedX = Math.max(pillW / 2 + 12, Math.min(W - pillW / 2 - 12, cx));
+      const pillY = putBelow ? axisY + 38 : 16;
+      const lineY1 = putBelow ? axisY + 8 : pillY + pillH;
+      const lineY2 = putBelow ? pillY : axisY - 8;
+
+      return `
+        <line x1="${cx.toFixed(1)}" y1="${lineY1}" x2="${clampedX.toFixed(1)}" y2="${lineY2}" stroke="${g.color}" stroke-width="2" stroke-dasharray="3,2" />
+        <circle cx="${cx.toFixed(1)}" cy="${axisY}" r="7" fill="${g.color}" stroke="#FFFFFF" stroke-width="2" />
+        <rect x="${(clampedX - pillW / 2).toFixed(1)}" y="${pillY}" width="${pillW.toFixed(1)}" height="${pillH}" rx="8" fill="${g.bg}" stroke="${g.border}" stroke-width="2" />
+        <text x="${clampedX.toFixed(1)}" y="${pillY + 17}" text-anchor="middle" font-size="12.5" font-weight="800" fill="${g.color}">${MathToolkit.escapeHTML(pillText)}</text>
+      `;
+    }).join('');
+
+    return `
+      <div class="numline-wrap">
+        <svg class="numline-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${MathToolkit.escapeHTML(ariaLabel)}">
+          <!-- Main Integer Axis -->
+          <line x1="34" y1="${axisY}" x2="${W - 34}" y2="${axisY}" stroke="#1E293B" stroke-width="2.5" />
+          <!-- Left arrow (-infinity) -->
+          <polygon points="22,${axisY} 38,${axisY - 7} 38,${axisY + 7}" fill="#1E293B" />
+          <text x="16" y="${axisY - 14}" text-anchor="start" font-size="12" font-weight="800" fill="#475569">← −∞ (neg. infinity)</text>
+          <!-- Right arrow (+infinity) -->
+          <polygon points="${W - 22},${axisY} ${W - 38},${axisY - 7} ${W - 38},${axisY + 7}" fill="#1E293B" />
+          <text x="${W - 16}" y="${axisY - 14}" text-anchor="end" font-size="12" font-weight="800" fill="#475569">(pos. infinity) +∞ →</text>
+          ${ticksSVG}
+          ${breakSVG}
+          ${markersSVG}
+        </svg>
+      </div>
+    `;
+  }
+});
+
+/* ================= [MODULE: CHECKPOINT_VALIDATOR] ================= */
+const CheckpointValidator = Object.freeze({
+  evaluate(checkpoint, rawInput) {
+    if (checkpoint.type === 'choice') {
+      const val = String(rawInput ?? '');
+      if (val === String(checkpoint.correctValue)) {
+        return {
+          ok: true,
+          normalizedInput: val,
+          feedbackCode: 'CORRECT',
+          feedbackMessage: 'Spot on! Click Next Step when you are ready.'
+        };
+      }
+      const trap = checkpoint.misconceptions && checkpoint.misconceptions[val];
+      return {
+        ok: false,
+        normalizedInput: val,
+        feedbackCode: trap ? 'MISCONCEPTION' : 'INCORRECT',
+        feedbackMessage: trap || 'Not quite yet. Try another option or click Need a Hint.'
+      };
+    }
+
+    if (checkpoint.type === 'integer') {
+      const cleaned = String(rawInput ?? '').trim().replace(/\s+/g, '');
+      if (cleaned === '') {
+        return {
+          ok: false,
+          normalizedInput: '',
+          feedbackCode: 'EMPTY',
+          feedbackMessage: 'Please type a whole number first.'
+        };
+      }
+      if (/^[+-]?\d*\.\d+$/.test(cleaned)) {
+        return {
+          ok: false,
+          normalizedInput: cleaned,
+          feedbackCode: 'DECIMAL',
+          feedbackMessage: 'Please type a whole number (integer) with no decimal point.'
+        };
+      }
+      if (!/^[+-]?\d+$/.test(cleaned)) {
+        return {
+          ok: false,
+          normalizedInput: cleaned,
+          feedbackCode: 'MALFORMED',
+          feedbackMessage: 'Use digits only (plus an optional minus sign − in front for negatives).'
+        };
+      }
+      const parsed = MathToolkit.normalizeZero(parseInt(cleaned, 10));
+      if (!Number.isFinite(parsed)) {
+        return {
+          ok: false,
+          normalizedInput: cleaned,
+          feedbackCode: 'NON_FINITE',
+          feedbackMessage: 'That number could not be read. Please enter a whole number.'
+        };
+      }
+      const target = MathToolkit.normalizeZero(Number(checkpoint.correctValue));
+      if (parsed === target) {
+        return {
+          ok: true,
+          normalizedInput: String(parsed),
+          feedbackCode: 'CORRECT',
+          feedbackMessage: `Spot on! ${parsed} is right. Click Next Step to continue.`
+        };
+      }
+      const trap = checkpoint.misconceptions && checkpoint.misconceptions[String(parsed)];
+      return {
+        ok: false,
+        normalizedInput: String(parsed),
+        feedbackCode: trap ? 'MISCONCEPTION' : 'INCORRECT',
+        feedbackMessage: trap || 'Good try! Check the visual stage above or click Need a Hint.'
+      };
+    }
+
+    if (checkpoint.type === 'decimalWithTolerance') {
+      const num = Number(String(rawInput ?? '').trim());
+      const tol = checkpoint.tolerance ?? 0.001;
+      if (!Number.isFinite(num)) {
+        return { ok: false, normalizedInput: '', feedbackCode: 'MALFORMED', feedbackMessage: 'Please enter a valid number.' };
+      }
+      if (Math.abs(num - checkpoint.correctValue) <= tol) {
+        return { ok: true, normalizedInput: String(MathToolkit.roundDisplay(num)), feedbackCode: 'CORRECT', feedbackMessage: 'Correct!' };
+      }
+      return { ok: false, normalizedInput: String(num), feedbackCode: 'INCORRECT', feedbackMessage: 'Not quite. Check the calculation above.' };
+    }
+
+    return { ok: false, normalizedInput: '', feedbackCode: 'UNKNOWN_TYPE', feedbackMessage: 'Unsupported checkpoint type.' };
+  }
+});
+
+/* ================= [MODULE: BASE_MATH_STEP] ================= */
+class BaseMathStep {
+  constructor({ stepKey, version = '1.0.0', ruleName, title, readOnlyDependencies = [] }) {
+    if (new.target === BaseMathStep) {
+      throw new Error('BaseMathStep is abstract and must be extended.');
+    }
+    this.stepKey = stepKey;
+    this.version = version;
+    this.ruleName = ruleName;
+    this.title = title;
+    this.readOnlyDependencies = Object.freeze([...readOnlyDependencies]);
+  }
+
+  buildWhatWeDo(_ctx) {
+    throw new Error(`Step ${this.stepKey} must implement buildWhatWeDo(ctx).`);
+  }
+
+  buildVisualHTML(_ctx, _ui) {
+    throw new Error(`Step ${this.stepKey} must implement buildVisualHTML(ctx, ui).`);
+  }
+
+  buildSummaryResult(_ctx) {
+    throw new Error(`Step ${this.stepKey} must implement buildSummaryResult(ctx).`);
+  }
+
+  buildWhyItWorks(_ctx) {
+    throw new Error(`Step ${this.stepKey} must implement buildWhyItWorks(ctx).`);
+  }
+
+  buildHints(_ctx) {
+    throw new Error(`Step ${this.stepKey} must implement buildHints(ctx).`);
+  }
+
+  buildCheckpoint(_ctx) {
+    throw new Error(`Step ${this.stepKey} must implement buildCheckpoint(ctx).`);
+  }
+
+  evaluate(rawInput, ctx) {
+    const cp = this.buildCheckpoint(ctx);
+    return CheckpointValidator.evaluate(cp, rawInput);
+  }
+
+  buildViewModel(ctx, ui) {
+    const vm = {
+      stepKey: this.stepKey,
+      version: this.version,
+      ruleName: this.ruleName,
+      title: this.title,
+      whatWeDo: this.buildWhatWeDo(ctx),
+      visualHTML: this.buildVisualHTML(ctx, ui),
+      summaryResult: this.buildSummaryResult(ctx),
+      whyItWorks: this.buildWhyItWorks(ctx),
+      checkpoint: this.buildCheckpoint(ctx)
+    };
+    this.assertValidContract(vm);
+    return vm;
+  }
+
+  assertValidContract(vm) {
+    if (!vm.stepKey || !vm.title || !vm.whatWeDo || !vm.visualHTML || !vm.summaryResult || !vm.whyItWorks) {
+      throw new Error(`Step ${this.stepKey} returned an incomplete ViewModel.`);
+    }
+    const cp = vm.checkpoint;
+    if (!cp || !cp.question || !Array.isArray(cp.hints) || cp.hints.length < 3) {
+      throw new Error(`Step ${this.stepKey} requires checkpoint with at least 3 Zero-Gap IBQ hints.`);
+    }
+    cp.hints.forEach((h, idx) => {
+      if (!h || !h.tag || !h.q || !h.a) {
+        throw new Error(`Step ${this.stepKey} hint #${idx + 1} is missing tag, q, or a.`);
+      }
+    });
+    if (cp.type === 'choice') {
+      if (!Array.isArray(cp.options) || cp.options.length < 2) {
+        throw new Error(`Step ${this.stepKey} choice checkpoint needs at least 2 options.`);
+      }
+      const vals = cp.options.map((o) => String(o.value));
+      const labels = cp.options.map((o) => String(o.label));
+      if (new Set(vals).size !== vals.length) {
+        throw new Error(`Step ${this.stepKey} has duplicate choice values.`);
+      }
+      if (new Set(labels).size !== labels.length) {
+        throw new Error(`Step ${this.stepKey} has duplicate choice labels.`);
+      }
+      if (!vals.includes(String(cp.correctValue))) {
+        throw new Error(`Step ${this.stepKey} correctValue is not present in options.`);
+      }
+    } else if (cp.type === 'integer') {
+      if (!Number.isInteger(cp.correctValue) || !Number.isFinite(cp.correctValue)) {
+        throw new Error(`Step ${this.stepKey} integer checkpoint must have a finite integer correctValue.`);
+      }
+    }
+    const checkText = `${vm.title} ${vm.whatWeDo} ${vm.summaryResult} ${vm.whyItWorks} ${cp.question}`;
+    if (/\b(NaN|undefined|Infinity)\b/.test(checkText)) {
+      throw new Error(`Step ${this.stepKey} contains invalid token (NaN/undefined/Infinity).`);
+    }
+  }
+
+  selfTest(ctx, ui) {
+    this.buildViewModel(ctx, ui);
+    return true;
+  }
+}
+
+/* ================= [MODULE: STEP_CLASSES] ================= */
+
+/* --- Step 01: Read the Two-Part Prompt --- */
+class Step_ReadPrompt extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'read_prompt',
+      version: '1.0.0',
+      ruleName: 'Two-Part Question Scan',
+      title: 'Read Both Parts of the Question',
+      readOnlyDependencies: ['params', 'derived.dotExpr', 'derived.aDisp', 'derived.bDisp']
+    });
+  }
+
+  buildWhatWeDo() {
+    return 'Spot the two separate jobs hiding inside this single question.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { aDisp, bDisp } = ctx.derived;
+    return `
+      <div class="math-big" style="font-size:1.25rem;">
+        Evaluate ${ui.tok(aDisp, 'a')} ${ui.tok('·', 'op')} ${ui.tok(bDisp, 'b')}
+        and verify <strong>closure property of integers</strong>.
+      </div>
+      <div class="part-grid">
+        <div class="part-card">
+          <div class="part-card-title">Job A — Evaluate</div>
+          <div class="part-card-body">Find the exact number answer to <code>${MathToolkit.escapeHTML(ctx.derived.dotExpr)}</code>.</div>
+        </div>
+        <div class="part-card">
+          <div class="part-card-title">Job B — Verify Closure</div>
+          <div class="part-card-body">Check if the starting numbers and the answer are all <strong>integers (Z)</strong>.</div>
+        </div>
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `2 jobs: find ${ctx.derived.dotExpr}, then verify closure in Z`;
+  }
+
+  buildWhyItWorks() {
+    return 'Many math questions pack two tasks into one sentence. Splitting the work into Job A (calculate) and Job B (verify closure) keeps your brain calm so you never forget the second half.';
+  }
+
+  buildHints(ctx) {
+    return [
+      {
+        tag: 'Spot Job A',
+        q: 'What does the first part "Evaluate ' + ctx.derived.dotExpr + '" ask us to do?',
+        a: 'It asks us to calculate the exact answer to ' + ctx.derived.dotExpr + '.'
+      },
+      {
+        tag: 'Spot Job B',
+        q: 'What extra words come after the word "and"?',
+        a: 'It says "verify closure property of integers in this case."'
+      },
+      {
+        tag: 'Count the Jobs',
+        q: 'So how many separate jobs are inside this one question?',
+        a: 'Two jobs: first calculate the answer, then check the closure property of integers.'
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    return {
+      type: 'choice',
+      question: 'How many separate jobs does this question ask us to finish?',
+      options: [
+        { label: '1 job (only calculate)', value: 'one' },
+        { label: '2 jobs (calculate + verify closure)', value: 'two' },
+        { label: '3 jobs (add, subtract, divide)', value: 'three' }
+      ],
+      correctValue: 'two',
+      misconceptions: {
+        one: 'Look after the word "and" — we must also verify the closure property of integers!',
+        three: 'We do not add, subtract, or divide. There are 2 jobs: evaluate and verify closure.'
+      },
+      hints: this.buildHints(ctx)
+    };
+  }
+}
+
+/* --- Step 02: Decode the Dot Symbol --- */
+class Step_DecodeDotSymbol extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'decode_dot_symbol',
+      version: '1.0.0',
+      ruleName: 'Reading Dot Notation',
+      title: 'Read the Middle Dot Symbol (·) Correctly',
+      readOnlyDependencies: ['params', 'derived.aDisp', 'derived.bDisp', 'derived.dotWords']
+    });
+  }
+
+  buildWhatWeDo() {
+    return 'Read the expression aloud and translate the middle dot (·) into ×.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { aDisp, bDisp, dotWords } = ctx.derived;
+    return `
+      <div class="math-big" style="font-size:1.55rem;">
+        ${ui.tok(aDisp, 'a')}
+        <span class="pdf-underline">${ui.tok('·', 'op')}</span>
+        ${ui.tok(bDisp, 'b')}
+      </div>
+      <div class="sub-arrow">↓ &nbsp; Read aloud as &nbsp; ↓</div>
+      <div class="note-callout">
+        <span class="note-tag">Notebook Note</span>
+        <p class="note-text">
+          “${MathToolkit.escapeHTML(dotWords)}”<br>
+          Between ordinary numbers (like integers), the raised dot <strong>·</strong> means <strong>multiply (×)</strong>.
+        </p>
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `“${ctx.derived.dotWords}” → dot (·) means ×`;
+  }
+
+  buildWhyItWorks() {
+    return 'In math notebooks, writers sometimes call this raised dot a "dot" or "dot product" sign. Between two single numbers (integers), it always means regular multiplication (×)—not a decimal point, because it floats up in the middle! (Later in high school, "dot product" has a special meaning only for vectors.)';
+  }
+
+  buildHints(ctx) {
+    return [
+      {
+        tag: 'Look at Height',
+        q: 'Is the dot in ' + ctx.derived.dotExpr + ' sitting on the bottom line like a decimal, or floating in the middle?',
+        a: 'It is floating right in the middle between the two numbers.'
+      },
+      {
+        tag: 'Read the Meaning',
+        q: 'When a raised dot floats between two integers, what operation does it replace?',
+        a: 'It replaces the multiplication sign (×).'
+      },
+      {
+        tag: 'Final Bridge',
+        q: 'So what math operation does the dot (·) tell us to perform?',
+        a: 'Multiply (×).'
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    return {
+      type: 'choice',
+      question: 'In ' + ctx.derived.dotExpr + ', what math operation does the raised dot (·) mean?',
+      options: [
+        { label: 'Multiply (×)', value: 'mult' },
+        { label: 'Add (+)', value: 'add' },
+        { label: 'Decimal point (.)', value: 'dec' }
+      ],
+      correctValue: 'mult',
+      misconceptions: {
+        add: 'Adding uses (+). A raised middle dot (·) between numbers always means multiply (×).',
+        dec: 'Careful! A decimal point sits low on the baseline (like 3.5). This dot floats in the middle and means multiply (×).'
+      },
+      hints: this.buildHints(ctx)
+    };
+  }
+}
+
+/* --- Step 03: Rewrite Dot Expression with × and Brackets --- */
+class Step_RewriteWithTimes extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'rewrite_with_times',
+      version: '1.0.0',
+      ruleName: 'Dot → Times Conversion',
+      title: 'Rewrite the Question Using × and Brackets',
+      readOnlyDependencies: ['params', 'derived.aDisp', 'derived.bDisp', 'derived.dotExpr', 'derived.timesExpr']
+    });
+  }
+
+  #buildOptions(ctx) {
+    const { a, b } = ctx.params;
+    const { aDisp, bDisp, timesExpr } = ctx.derived;
+    if (a > 0 && b < 0) {
+      return {
+        options: [
+          { label: `${a} × ${b}`, value: 'noBracket' },
+          { label: timesExpr, value: 'right' },
+          { label: `(${a}) × ${b}`, value: 'wrongBracket' }
+        ],
+        misconceptions: {
+          noBracket: `Keep the negative number ${b} inside brackets: ${bDisp}. That stops × and − from bumping together.`,
+          wrongBracket: `${a} is positive (no bracket needed). Wrap the negative number ${b} as ${bDisp}.`
+        }
+      };
+    }
+    if (a < 0 && b > 0) {
+      return {
+        options: [
+          { label: `${a} × ${b}`, value: 'noBracket' },
+          { label: `${a} × (${b})`, value: 'wrongBracket' },
+          { label: timesExpr, value: 'right' }
+        ],
+        misconceptions: {
+          noBracket: `Remember: every negative number goes inside brackets. Write ${a} as ${aDisp}.`,
+          wrongBracket: `${a} is negative (needs brackets), while ${b} is positive (stays plain).`
+        }
+      };
+    }
+    if (a < 0 && b < 0) {
+      return {
+        options: [
+          { label: `${a} × ${b}`, value: 'noBracket' },
+          { label: timesExpr, value: 'right' },
+          { label: `${aDisp} × ${b}`, value: 'oneBracket' }
+        ],
+        misconceptions: {
+          noBracket: `Both ${a} and ${b} are negative, so each one needs its own bracket.`,
+          oneBracket: `Almost! You wrapped ${a}, but ${b} is negative too—write it as ${bDisp}.`
+        }
+      };
+    }
+    return {
+      options: [
+        { label: `${a} + ${b}`, value: 'wrongOp' },
+        { label: timesExpr, value: 'right' },
+        { label: `(${a}) × (${b})`, value: 'extraBracket' }
+      ],
+      misconceptions: {
+        wrongOp: `Careful! The dot (·) means multiply (×), not add (+).`,
+        extraBracket: `Brackets are only needed for negative numbers. Because both ${a} and ${b} are positive, write ${timesExpr}.`
+      }
+    };
+  }
+
+  buildWhatWeDo() {
+    return 'Swap the raised dot (·) for × while keeping negative brackets safely in place.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { a, b } = ctx.params;
+    const { aDisp, bDisp, dotExpr, timesExpr, hasNeg } = ctx.derived;
+    return `
+      <div class="math-big">
+        ${ui.tok(aDisp, 'a')} ${ui.tok('·', 'op')} ${ui.tok(bDisp, 'b')}
+      </div>
+      <div class="sub-arrow">↓ &nbsp; Replace · with × &nbsp; ↓</div>
+      <div class="math-big" style="font-size:1.55rem;">
+        ${ui.tok(aDisp, 'a')}
+        <span class="pdf-underline">${ui.tok('×', 'op')}</span>
+        ${ui.tok(bDisp, 'b')}
+      </div>
+      ${hasNeg
+        ? `<div class="compare-row">
+             <div class="compare-pill compare-avoid">Avoid: <s>${MathToolkit.escapeHTML(a)} × ${MathToolkit.escapeHTML(b)}</s></div>
+             <div class="compare-pill compare-clean">Clean: ${MathToolkit.escapeHTML(timesExpr)}</div>
+           </div>`
+        : `<div class="compare-row">
+             <div class="compare-pill compare-clean">Both positive → Clean: ${MathToolkit.escapeHTML(timesExpr)}</div>
+           </div>`
+      }
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `${ctx.derived.dotExpr} = ${ctx.derived.timesExpr}`;
+  }
+
+  buildWhyItWorks(ctx) {
+    return ctx.derived.hasNeg
+      ? 'Swapping · to × makes the multiplication crystal clear, and wrapping negative numbers in brackets ( ) stops × and − from sitting side by side.'
+      : 'Swapping · to × shows the familiar multiplication symbol. Positive numbers do not have a minus sign, so they stay plain without brackets.';
+  }
+
+  buildHints(ctx) {
+    const { a, b } = ctx.params;
+    const { aDisp, bDisp, timesExpr } = ctx.derived;
+    return [
+      {
+        tag: 'Check First Number',
+        q: 'Is the first number ' + a + ' negative (needs brackets) or positive (stays plain)?',
+        a: a < 0 ? a + ' is negative, so keep it as ' + aDisp + '.' : a + ' is positive, so keep it plain as ' + aDisp + '.'
+      },
+      {
+        tag: 'Check Operator',
+        q: 'What symbol replaces the raised dot (·)?',
+        a: 'The multiplication symbol (×).'
+      },
+      {
+        tag: 'Check Second Number',
+        q: 'How should the second number ' + b + ' be written?',
+        a: b < 0 ? b + ' is negative, so wrap it inside brackets as ' + bDisp + '.' : b + ' is positive, so keep it plain as ' + bDisp + '.'
+      },
+      {
+        tag: 'Final Bridge',
+        q: 'Put those three pieces together from left to right. What do you get?',
+        a: 'The clean expression is ' + timesExpr + '.'
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    const pack = this.#buildOptions(ctx);
+    return {
+      type: 'choice',
+      question: 'Which choice rewrites ' + ctx.derived.dotExpr + ' cleanly with ×?',
+      options: pack.options,
+      correctValue: 'right',
+      misconceptions: pack.misconceptions,
+      hints: this.buildHints(ctx)
+    };
+  }
+}
+
+/* --- Step 04: Check the Sign of the First Number --- */
+class Step_CheckSignA extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'check_sign_a',
+      version: '1.0.0',
+      ruleName: 'Sign Identification (1st)',
+      title: 'Check the Sign of the First Number',
+      readOnlyDependencies: ['params', 'derived.aDisp', 'derived.signA']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return `Look directly in front of ${ctx.params.a} to identify its sign.`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { a } = ctx.params;
+    const { aDisp, signA } = ctx.derived;
+    const shown = a > 0 ? `+${a} (the + is understood)` : `${a} (has a − sign in front)`;
+    return `
+      <div class="math-big">
+        First number: ${ui.tok(aDisp, 'a')}
+      </div>
+      <div class="sub-arrow">↓</div>
+      <div class="math-big">
+        ${MathToolkit.escapeHTML(shown)}
+      </div>
+      <div class="sub-arrow">↓</div>
+      <div class="math-big">
+        ${ui.tok(`${signA} number`, 'sign')}
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `${ctx.derived.aDisp} is ${ctx.derived.signA}`;
+  }
+
+  buildWhyItWorks() {
+    return 'Every nonzero integer carries a sign. A minus sign (−) means negative (less than 0). No sign written in front means a hidden plus sign (+), so the number is positive (greater than 0).';
+  }
+
+  buildHints(ctx) {
+    const { a } = ctx.params;
+    const { signA } = ctx.derived;
+    return [
+      {
+        tag: 'Look Left',
+        q: 'Look directly to the left of the digit in ' + a + '. Do you see a minus dash (−)?',
+        a: a < 0 ? 'Yes, there is a minus sign (−) in front of ' + Math.abs(a) + '.' : 'No, there is no minus sign in front of ' + a + '.'
+      },
+      {
+        tag: 'Match the Meaning',
+        q: a < 0 ? 'What do we call a number with a minus sign (−)?' : 'What do we call a number with no minus sign in front?',
+        a: a < 0 ? 'A Negative number (less than 0).' : 'A Positive number (greater than 0; its + sign is understood).'
+      },
+      {
+        tag: 'Final Bridge',
+        q: 'So is the first number ' + a + ' Positive or Negative?',
+        a: a + ' is ' + signA + '.'
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    const { a } = ctx.params;
+    const { signA } = ctx.derived;
+    return {
+      type: 'choice',
+      question: `What kind of number is ${a}?`,
+      options: [
+        { label: 'Positive (+)', value: 'Positive' },
+        { label: 'Negative (−)', value: 'Negative' }
+      ],
+      correctValue: signA,
+      misconceptions: {
+        [a < 0 ? 'Positive' : 'Negative']: a < 0
+          ? `Look left of ${Math.abs(a)}: the minus sign (−) makes ${a} Negative.`
+          : `There is no minus sign in front of ${a}, so it has an understood (+) and is Positive.`
+      },
+      hints: this.buildHints(ctx)
+    };
+  }
+}
+
+/* --- Step 05: Check the Sign of the Second Number --- */
+class Step_CheckSignB extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'check_sign_b',
+      version: '1.0.0',
+      ruleName: 'Sign Identification (2nd)',
+      title: 'Check the Sign of the Second Number',
+      readOnlyDependencies: ['params', 'derived.bDisp', 'derived.signB']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return `Look inside any brackets in front of ${ctx.params.b} to read its sign.`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { b } = ctx.params;
+    const { bDisp, signB } = ctx.derived;
+    const shown = b > 0 ? `+${b} (the + is understood)` : `${b} (has a − sign inside the bracket)`;
+    return `
+      <div class="math-big">
+        Second number: ${ui.tok(bDisp, 'b')}
+      </div>
+      <div class="sub-arrow">↓</div>
+      <div class="math-big">
+        ${MathToolkit.escapeHTML(shown)}
+      </div>
+      <div class="sub-arrow">↓</div>
+      <div class="math-big">
+        ${ui.tok(`${signB} number`, 'sign')}
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `${ctx.derived.bDisp} is ${ctx.derived.signB}`;
+  }
+
+  buildWhyItWorks() {
+    return 'Checking one number at a time stops sign mistakes. Brackets simply protect a negative sign—they never change whether the number is positive or negative.';
+  }
+
+  buildHints(ctx) {
+    const { b } = ctx.params;
+    const { bDisp, signB } = ctx.derived;
+    return [
+      {
+        tag: 'Look Inside',
+        q: 'Look closely at ' + bDisp + '. Is there a minus sign (−) directly in front of the digits?',
+        a: b < 0 ? 'Yes, inside the bracket we see − right before ' + Math.abs(b) + '.' : 'No, there is no minus sign before ' + b + '.'
+      },
+      {
+        tag: 'Match the Sign',
+        q: 'Does that make ' + b + ' less than zero or greater than zero?',
+        a: b < 0 ? 'Less than zero, which means Negative.' : 'Greater than zero, which means Positive.'
+      },
+      {
+        tag: 'Final Bridge',
+        q: 'So what is the sign of the second number ' + b + '?',
+        a: b + ' is ' + signB + '.'
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    const { b } = ctx.params;
+    const { signB } = ctx.derived;
+    return {
+      type: 'choice',
+      question: `What kind of number is ${ctx.derived.bDisp}?`,
+      options: [
+        { label: 'Positive (+)', value: 'Positive' },
+        { label: 'Negative (−)', value: 'Negative' }
+      ],
+      correctValue: signB,
+      misconceptions: {
+        [b < 0 ? 'Positive' : 'Negative']: b < 0
+          ? `Look inside the bracket of ${ctx.derived.bDisp}: the (−) sign makes it Negative.`
+          : `There is no minus sign before ${b}, so it is Positive.`
+      },
+      hints: this.buildHints(ctx)
+    };
+  }
+}
+
+/* --- Step 06: Verify the Bracket Rule --- */
+class Step_VerifyBracketRule extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'verify_bracket_rule',
+      version: '1.0.0',
+      ruleName: 'Negative Bracket Check',
+      title: 'Confirm Which Numbers Need Brackets ( )',
+      readOnlyDependencies: ['params', 'derived.aDisp', 'derived.bDisp', 'derived.signA', 'derived.signB']
+    });
+  }
+
+  #targetKey(ctx) {
+    const { a, b } = ctx.params;
+    if (a < 0 && b < 0) return 'both';
+    if (a < 0) return 'first';
+    if (b < 0) return 'second';
+    return 'none';
+  }
+
+  buildWhatWeDo() {
+    return 'Remember the rule: wrap every negative number inside brackets ( ).';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { a, b } = ctx.params;
+    const { aDisp, bDisp, signA, signB } = ctx.derived;
+    return `
+      <div class="note-callout">
+        <span class="note-tag">Bracket Rule Reminder</span>
+        <p class="note-text">Only <strong>negative numbers (−)</strong> go inside brackets during multiplication. Positive numbers stay plain.</p>
+      </div>
+      <div class="part-grid" style="max-width:520px; margin:12px auto 0 auto;">
+        <div class="part-card" style="text-align:center;">
+          <div class="part-card-title">First Number (${signA})</div>
+          <div class="math-big">${ui.tok(aDisp, 'a')}</div>
+          <div style="font-size:0.88rem; color:var(--text-muted); font-weight:700;">${a < 0 ? 'Needs bracket ( )' : 'No bracket needed'}</div>
+        </div>
+        <div class="part-card" style="text-align:center;">
+          <div class="part-card-title">Second Number (${signB})</div>
+          <div class="math-big">${ui.tok(bDisp, 'b')}</div>
+          <div style="font-size:0.88rem; color:var(--text-muted); font-weight:700;">${b < 0 ? 'Needs bracket ( )' : 'No bracket needed'}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    const key = this.#targetKey(ctx);
+    const labels = {
+      both: `Both ${ctx.derived.aDisp} and ${ctx.derived.bDisp} need brackets`,
+      first: `Only ${ctx.derived.aDisp} needs brackets`,
+      second: `Only ${ctx.derived.bDisp} needs brackets`,
+      none: 'Neither number needs brackets'
+    };
+    return labels[key];
+  }
+
+  buildWhyItWorks() {
+    return 'Brackets act like safety walls around a minus sign so the reader never confuses multiplication with subtraction.';
+  }
+
+  buildHints(ctx) {
+    const { a, b } = ctx.params;
+    const sA = ctx.getDisplayNumber('check_sign_a');
+    const sB = ctx.getDisplayNumber('check_sign_b');
+    const key = this.#targetKey(ctx);
+    const mapText = {
+      both: 'Both numbers.',
+      first: `Only the first number (${a}).`,
+      second: `Only the second number (${b}).`,
+      none: 'Neither number (both are positive).'
+    };
+    return [
+      {
+        tag: 'Recall First Sign',
+        q: `From Step ${sA}, is the first number (${a}) negative?`,
+        a: a < 0 ? `Yes, ${a} is negative, so it needs brackets.` : `No, ${a} is positive, so it does not need brackets.`
+      },
+      {
+        tag: 'Recall Second Sign',
+        q: `From Step ${sB}, is the second number (${b}) negative?`,
+        a: b < 0 ? `Yes, ${b} is negative, so it needs brackets.` : `No, ${b} is positive, so it does not need brackets.`
+      },
+      {
+        tag: 'Final Bridge',
+        q: 'So which number(s) must sit inside brackets in our question?',
+        a: mapText[key]
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    const { a, b } = ctx.params;
+    const key = this.#targetKey(ctx);
+    const options = [
+      { label: `Only the first number (${a})`, value: 'first' },
+      { label: `Only the second number (${b})`, value: 'second' },
+      { label: 'Both numbers', value: 'both' },
+      { label: 'Neither number (both positive)', value: 'none' }
+    ];
+    return {
+      type: 'choice',
+      question: 'Which number(s) MUST be written inside brackets ( )?',
+      options,
+      correctValue: key,
+      misconceptions: {
+        first: key === 'both' ? `Don't forget! ${b} is negative too.` : `Recheck the signs of ${a} and ${b} above.`,
+        second: key === 'both' ? `Don't forget! ${a} is negative too.` : `Recheck the signs of ${a} and ${b} above.`,
+        both: `Check both boxes above—only negative numbers get brackets.`,
+        none: `At least one number here has a minus sign (−), so it needs brackets.`
+      },
+      hints: this.buildHints(ctx)
+    };
+  }
+}
+
+/* --- Step 07: Compare Signs (Same vs Opposite) --- */
+class Step_CompareSigns extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'compare_signs',
+      version: '1.0.0',
+      ruleName: 'Same vs Opposite Signs',
+      title: 'Check If the Two Signs Match or Differ',
+      readOnlyDependencies: ['derived.signA', 'derived.signB', 'derived.sameSign']
+    });
+  }
+
+  buildWhatWeDo() {
+    return 'Compare the two signs side by side: are they the same or opposite?';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { aDisp, bDisp, signA, signB, sameSign } = ctx.derived;
+    const symA = MathToolkit.signSymbol(ctx.params.a);
+    const symB = MathToolkit.signSymbol(ctx.params.b);
+    return `
+      <div class="sign-rule-box">
+        <div class="rule-stack">${ui.tok(symA, 'a')}<small>${aDisp} (${signA})</small></div>
+        <div style="font-size:1.25rem; font-weight:900; color:var(--text-muted);">vs</div>
+        <div class="rule-stack">${ui.tok(symB, 'b')}<small>${bDisp} (${signB})</small></div>
+        <div style="font-size:1.3rem; font-weight:900;">→</div>
+        <div class="rule-stack">${ui.tok(sameSign ? 'SAME' : 'OPPOSITE', 'sign')}<small>signs</small></div>
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return ctx.derived.sameSign ? 'Same signs' : 'Opposite (different) signs';
+  }
+
+  buildWhyItWorks() {
+    return 'In integer multiplication, checking whether signs match is the fastest shortcut to the final sign. Opposite signs mean one (+) and one (−). Same signs mean both (+) or both (−).';
+  }
+
+  buildHints(ctx) {
+    const { signA, signB, sameSign } = ctx.derived;
+    const sA = ctx.getDisplayNumber('check_sign_a');
+    const sB = ctx.getDisplayNumber('check_sign_b');
+    return [
+      {
+        tag: 'Recall Sign 1',
+        q: `From Step ${sA}, what is the first sign?`,
+        a: `The first sign is ${signA}.`
+      },
+      {
+        tag: 'Recall Sign 2',
+        q: `From Step ${sB}, what is the second sign?`,
+        a: `The second sign is ${signB}.`
+      },
+      {
+        tag: 'Compare Pair',
+        q: `Are "${signA}" and "${signB}" the same word or opposite words?`,
+        a: sameSign ? `They are the exact same word (${signA} and ${signB}), so they are SAME signs.` : `One is ${signA} and the other is ${signB}, so they are OPPOSITE (different) signs.`
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    const { sameSign, signA, signB } = ctx.derived;
+    return {
+      type: 'choice',
+      question: `The signs are ${signA} and ${signB}. Are they same or opposite?`,
+      options: [
+        { label: 'Same signs', value: 'same' },
+        { label: 'Opposite (different) signs', value: 'opposite' }
+      ],
+      correctValue: sameSign ? 'same' : 'opposite',
+      misconceptions: {
+        [sameSign ? 'opposite' : 'same']: sameSign
+          ? `Look closely: both numbers are ${signA}! Matching signs are SAME signs.`
+          : `Look closely: one number is ${signA} and the other is ${signB}. Those are OPPOSITE signs.`
+      },
+      hints: this.buildHints(ctx)
+    };
+  }
+}
+
+/* --- Step 08: Lock the Sign Rule Result --- */
+class Step_LockSignRule extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'lock_sign_rule',
+      version: '1.0.0',
+      ruleName: 'Multiplication Sign Rule',
+      title: 'Lock the Sign of the Final Answer',
+      readOnlyDependencies: ['derived.signA', 'derived.signB', 'derived.sameSign', 'derived.finalSignWord', 'derived.finalSignSym']
+    });
+  }
+
+  buildWhatWeDo() {
+    return 'Use the sign rule to lock in whether our product is Positive or Negative.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { a, b } = ctx.params;
+    const { signA, signB, sameSign, finalSignWord, finalSignSym } = ctx.derived;
+    const symA = MathToolkit.signSymbol(a);
+    const symB = MathToolkit.signSymbol(b);
+    return `
+      <div class="sign-rule-box">
+        <div class="rule-stack">${ui.tok(`(${symA})`, 'a')}<small>${signA}</small></div>
+        <div style="font-size:1.35rem; font-weight:900;">×</div>
+        <div class="rule-stack">${ui.tok(`(${symB})`, 'b')}<small>${signB}</small></div>
+        <div style="font-size:1.35rem; font-weight:900;">=</div>
+        <div class="rule-stack">${ui.tok(`(${finalSignSym})`, 'sign')}<small>${finalSignWord}</small></div>
+      </div>
+      <div class="note-callout" style="margin-top:12px;">
+        <span class="note-tag">Rule Saved Safely</span>
+        <p class="note-text">
+          ${sameSign
+            ? '<strong>SAME signs</strong> multiplying always give a <strong>POSITIVE (+)</strong> product.'
+            : 'If numbers of <strong>OPPOSITE signs</strong> multiply, then the product is <strong>NEGATIVE (−)</strong>.'
+          }
+        </p>
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `Locked sign: ${ctx.derived.finalSignWord} (${ctx.derived.finalSignSym})`;
+  }
+
+  buildWhyItWorks() {
+    return 'Easy memory rule: (+) × (+) = (+), (−) × (−) = (+), (+) × (−) = (−), and (−) × (+) = (−). Locking the sign early lets you multiply plain whole numbers calmly next.';
+  }
+
+  buildHints(ctx) {
+    const { sameSign, finalSignWord, finalSignSym } = ctx.derived;
+    const sCmp = ctx.getDisplayNumber('compare_signs');
+    return [
+      {
+        tag: 'Recall Comparison',
+        q: `From Step ${sCmp}, are the two signs same or opposite?`,
+        a: sameSign ? 'They are SAME signs.' : 'They are OPPOSITE (different) signs.'
+      },
+      {
+        tag: 'Recall Sign Rule',
+        q: sameSign ? 'When SAME signs multiply, what sign do we get?' : 'When OPPOSITE signs multiply, what sign do we get?',
+        a: sameSign ? 'SAME signs always give Positive (+).' : 'OPPOSITE signs always give Negative (−).'
+      },
+      {
+        tag: 'Final Bridge',
+        q: 'So what sign will our final product have?',
+        a: `${finalSignWord} (${finalSignSym}).`
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    const { sameSign, signA, signB, finalSignWord } = ctx.derived;
+    return {
+      type: 'choice',
+      question: `${signA} × ${signB} gives what sign for the final answer?`,
+      options: [
+        { label: 'Positive (+)', value: 'Positive' },
+        { label: 'Negative (−)', value: 'Negative' }
+      ],
+      correctValue: finalSignWord,
+      misconceptions: {
+        [sameSign ? 'Negative' : 'Positive']: sameSign
+          ? 'Both signs are the SAME! Same signs multiplying always produce a Positive (+) answer.'
+          : 'The signs are OPPOSITE (one + and one −)! Opposite signs always produce a Negative (−) answer.'
+      },
+      hints: this.buildHints(ctx)
+    };
+  }
+}
+
+/* --- Step 09: Separate Plain Size of First Number --- */
+class Step_StripPlainA extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'strip_plain_a',
+      version: '1.0.0',
+      ruleName: 'Plain Size (First)',
+      title: 'Find the Plain Number for the First Value',
+      readOnlyDependencies: ['params', 'derived.aDisp', 'derived.absA']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return `Set the sign and brackets aside on ${ctx.derived.aDisp} to read its plain size.`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { a } = ctx.params;
+    const { aDisp, absA } = ctx.derived;
+    return `
+      <div class="math-big">
+        First number: ${ui.tok(aDisp, 'a')}
+      </div>
+      <div class="sub-arrow">↓ &nbsp; ${a < 0 ? 'Remove brackets ( ) and minus sign −' : 'Already plain and positive'} &nbsp; ↓</div>
+      <div class="math-big">
+        Plain whole number: ${ui.tok(absA, 'a')}
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `${ctx.derived.aDisp} → plain ${ctx.derived.absA}`;
+  }
+
+  buildWhyItWorks(ctx) {
+    const sLock = ctx.getDisplayNumber('lock_sign_rule');
+    return `Because we already locked the final sign in Step ${sLock}, we can safely set signs aside for now and just multiply simple positive numbers.`;
+  }
+
+  buildHints(ctx) {
+    const { a } = ctx.params;
+    const { aDisp, absA } = ctx.derived;
+    return [
+      {
+        tag: 'Spot the Digits',
+        q: `Look at ${aDisp}. Which digits remain if you cover any bracket and minus sign?`,
+        a: `Only the positive number ${absA} remains.`
+      },
+      {
+        tag: 'Check Distance',
+        q: `How many steps away from 0 is ${a} on a number line?`,
+        a: `${a} is exactly ${absA} steps away from 0.`
+      },
+      {
+        tag: 'Final Bridge',
+        q: `So what plain positive whole number do we write for ${aDisp}?`,
+        a: `${absA}.`
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    const { a } = ctx.params;
+    const { aDisp, absA } = ctx.derived;
+    return {
+      type: 'integer',
+      question: `Type the plain (positive) value of ${aDisp}:`,
+      placeholder: '?',
+      correctValue: absA,
+      misconceptions: {
+        [String(-absA)]: a < 0
+          ? 'Drop the minus sign (−) and brackets so only the plain positive number remains.'
+          : 'Do not add a minus sign — a plain size is always positive.'
+      },
+      hints: this.buildHints(ctx)
+    };
+  }
+}
+
+/* --- Step 10: Separate Plain Size of Second Number --- */
+class Step_StripPlainB extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'strip_plain_b',
+      version: '1.0.0',
+      ruleName: 'Plain Size (Second)',
+      title: 'Find the Plain Number for the Second Value',
+      readOnlyDependencies: ['params', 'derived.bDisp', 'derived.absB']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return `Set any sign and brackets aside on ${ctx.derived.bDisp} to read its plain size.`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { b } = ctx.params;
+    const { bDisp, absA, absB } = ctx.derived;
+    return `
+      <div class="math-big">
+        Second number: ${ui.tok(bDisp, 'b')}
+      </div>
+      <div class="sub-arrow">↓ &nbsp; ${b < 0 ? 'Remove brackets ( ) and minus sign −' : 'Already plain and positive'} &nbsp; ↓</div>
+      <div class="math-big">
+        Plain multiplication to do: ${ui.tok(absA, 'a')} ${ui.tok('×', 'op')} ${ui.tok(absB, 'b')}
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `${ctx.derived.bDisp} → plain ${ctx.derived.absB} (do ${ctx.derived.absA} × ${ctx.derived.absB})`;
+  }
+
+  buildWhyItWorks() {
+    return 'Splitting a signed multiplication into two calm jobs—(1) sign, (2) plain multiplication—keeps working memory light and prevents careless sign slips.';
+  }
+
+  buildHints(ctx) {
+    const { b } = ctx.params;
+    const { bDisp, absB } = ctx.derived;
+    return [
+      {
+        tag: 'Cover the Sign',
+        q: `Cover any minus sign (−) and brackets around ${bDisp}. What digit(s) stay visible?`,
+        a: `Only ${absB} stays visible.`
+      },
+      {
+        tag: 'Check Distance',
+        q: `How many steps away from 0 is ${b} on a number line?`,
+        a: `${b} is ${absB} steps away from 0.`
+      },
+      {
+        tag: 'Final Bridge',
+        q: `So what plain positive whole number do we use for ${bDisp}?`,
+        a: `${absB}.`
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    const { b } = ctx.params;
+    const { bDisp, absB } = ctx.derived;
+    return {
+      type: 'integer',
+      question: `Type the plain (positive) value of ${bDisp}:`,
+      placeholder: '?',
+      correctValue: absB,
+      misconceptions: {
+        [String(-absB)]: b < 0
+          ? 'Drop the minus sign (−) and brackets so only the plain positive number remains.'
+          : 'Do not add a minus sign — a plain size is always positive.'
+      },
+      hints: this.buildHints(ctx)
+    };
+  }
+}
+
+/* --- Step 11: Build the Multiplication Table Ladder (from 019 PDF Page 1) --- */
+class Step_BuildTimesLadder extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'build_times_ladder',
+      version: '1.0.0',
+      ruleName: 'Times-Table Ladder',
+      title: 'See the Multiplication Table Ladder',
+      readOnlyDependencies: ['derived.absA', 'derived.absB', 'derived.ladderRows']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return `Walk down the ${ctx.derived.absA}-times table until you reach row ${ctx.derived.absB}.`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { absA, absB, ladderRows } = ctx.derived;
+    const previewRows = ladderRows.map((r) => ({ ...r, product: r.isTarget ? '?' : r.product }));
+    return `
+      <div class="math-big" style="font-size:1.1rem; margin-bottom:8px;">
+        Table of ${ui.tok(absA, 'a')} up to row ${ui.tok(absB, 'b')}:
+      </div>
+      ${ui.renderTimesLadder(absA, previewRows, true)}
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `Ladder set: ${ctx.derived.absA} × 1 up to ${ctx.derived.absA} × ${ctx.derived.absB}`;
+  }
+
+  buildWhyItWorks(ctx) {
+    const { absA } = ctx.derived;
+    return `Each new row in the table simply adds one more group of ${absA} to the row right above it. That way you never have to memorize blindly—you can build every answer cleanly!`;
+  }
+
+  buildHints(ctx) {
+    const { absA, absB } = ctx.derived;
+    const sA = ctx.getDisplayNumber('strip_plain_a');
+    const sB = ctx.getDisplayNumber('strip_plain_b');
+    return [
+      {
+        tag: 'Recall First Size',
+        q: `From Step ${sA}, which times table are we building?`,
+        a: `We are building the ${absA}-times table.`
+      },
+      {
+        tag: 'Recall Stop Row',
+        q: `From Step ${sB}, which row tells us where to stop?`,
+        a: `Row ${absB}, so we stop at ${absA} × ${absB}.`
+      },
+      {
+        tag: 'Final Bridge',
+        q: 'Which expression sits in the highlighted bottom row of the table?',
+        a: `${absA} × ${absB}.`
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    const { absA, absB } = ctx.derived;
+    return {
+      type: 'choice',
+      question: 'Which multiplication sits inside the highlighted bottom row?',
+      options: [
+        { label: `${absA} × ${absB}`, value: 'right' },
+        { label: `${absA} + ${absB}`, value: 'plus' },
+        { label: `${absA} × ${absB + 1}`, value: 'tooFar' }
+      ],
+      correctValue: 'right',
+      misconceptions: {
+        plus: `We are multiplying, not adding. Look at the × symbol in the table.`,
+        tooFar: `That goes one row past ${absB}! Stop right at row ${absB}: ${absA} × ${absB}.`
+      },
+      hints: this.buildHints(ctx)
+    };
+  }
+}
+
+/* --- Step 12: Compute the Plain Product (Dynamic Zero-Gap Running-Sum IBQ!) --- */
+class Step_ComputePlainProduct extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'compute_plain_product',
+      version: '1.0.0',
+      ruleName: 'Plain Product Calculation',
+      title: 'Multiply the Plain Numbers',
+      readOnlyDependencies: ['derived.absA', 'derived.absB', 'derived.productAbs', 'derived.ladderRows']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return `Finish the last row to find ${ctx.derived.absA} × ${ctx.derived.absB}.`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { absA, absB, productAbs, ladderRows } = ctx.derived;
+    return `
+      ${ui.renderTimesLadder(absA, ladderRows, true)}
+      <div class="sub-arrow">↓</div>
+      <div class="math-big">
+        ${ui.tok(absA, 'a')} ${ui.tok('×', 'op')} ${ui.tok(absB, 'b')}
+        = ${ui.tok(productAbs, 'ans')}
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `${ctx.derived.absA} × ${ctx.derived.absB} = ${ctx.derived.productAbs}`;
+  }
+
+  buildWhyItWorks(ctx) {
+    const { absA, absB, ladderRows } = ctx.derived;
+    const prev = ladderRows.length >= 2 ? ladderRows[ladderRows.length - 2].product : 0;
+    return `Starting from row ${absB - 1} (${absA} × ${absB - 1} = ${prev}), adding one more ${absA} gives ${prev} + ${absA} = ${ctx.derived.productAbs}.`;
+  }
+
+  buildHints(ctx) {
+    const { absA, absB, productAbs, ladderRows } = ctx.derived;
+    const hints = [
+      {
+        tag: 'Anchor Row 1',
+        q: `Start at the very top row of the table: what is ${absA} × 1?`,
+        a: `${absA} × 1 = ${absA}.`
+      }
+    ];
+    // Programmatically add one atomic running-sum Q&A per ladder step — zero skipped mental arithmetic!
+    for (let i = 1; i < ladderRows.length; i++) {
+      const r = ladderRows[i];
+      hints.push({
+        tag: `Row ${r.k} Add ${absA}`,
+        q: `Add ${absA} more to ${r.prev}: what is ${r.prev} + ${absA}?`,
+        a: `${r.prev} + ${absA} = ${r.product}, so ${absA} × ${r.k} = ${r.product}.`
+      });
+    }
+    hints.push({
+      tag: 'Final Bridge',
+      q: `So what is the exact plain product of ${absA} × ${absB}?`,
+      a: `${absA} × ${absB} = ${productAbs}.`
+    });
+    return hints;
+  }
+
+  buildCheckpoint(ctx) {
+    const { absA, absB, productAbs, ladderRows } = ctx.derived;
+    const misconceptions = {};
+    if (absA + absB !== productAbs) {
+      misconceptions[String(absA + absB)] = `Careful! ${absA} + ${absB} = ${absA + absB}. Here we multiply (${absA} × ${absB}).`;
+    }
+    const diff = Math.abs(absA - absB);
+    if (diff !== productAbs) {
+      misconceptions[String(diff)] = `That is subtracting! Here we multiply ${absA} × ${absB}.`;
+    }
+    const prev = ladderRows.length >= 2 ? ladderRows[ladderRows.length - 2].product : 0;
+    if (prev !== productAbs && prev > 0) {
+      misconceptions[String(prev)] = `That is row ${absB - 1}! Add one more ${absA} to reach row ${absB}.`;
+    }
+    return {
+      type: 'integer',
+      question: `What is ${absA} × ${absB}?`,
+      placeholder: '?',
+      correctValue: productAbs,
+      misconceptions,
+      hints: this.buildHints(ctx)
+    };
+  }
+}
+
+/* --- Step 13: Re-Attach the Locked Sign --- */
+class Step_AttachFinalSign extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'attach_final_sign',
+      version: '1.0.0',
+      ruleName: 'Combine Sign + Size',
+      title: 'Bring Back the Final Sign',
+      readOnlyDependencies: ['derived.finalSignWord', 'derived.finalSignSym', 'derived.productAbs', 'derived.finalAns']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return `Put the locked sign (${ctx.derived.finalSignSym}) in front of ${ctx.derived.productAbs}.`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { finalSignWord, finalSignSym, productAbs, finalAns } = ctx.derived;
+    const sLock = ctx.getDisplayNumber('lock_sign_rule');
+    const sProd = ctx.getDisplayNumber('compute_plain_product');
+    return `
+      <div class="math-big">
+        Sign from Step ${sLock}: ${ui.tok(`${finalSignWord} (${finalSignSym})`, 'sign')}
+      </div>
+      <div class="math-big" style="margin-top:8px;">
+        Plain product from Step ${sProd}: ${ui.tok(productAbs, 'ans')}
+      </div>
+      <div class="sub-arrow">↓ &nbsp; Put them together &nbsp; ↓</div>
+      <div class="math-big">
+        ${ui.tok(finalSignSym, 'sign')} ${ui.tok(productAbs, 'ans')} = ${ui.tok(finalAns, 'ans')}
+      </div>
+      ${finalAns > 0
+        ? `<div style="margin-top:8px; font-size:0.94rem; color:var(--text-muted);">For a positive answer, writing <strong>${finalAns}</strong> means the same as +${finalAns}.</div>`
+        : `<div style="margin-top:8px; font-size:0.94rem; color:var(--text-muted);">For a negative answer, always keep the minus sign right in front: <strong>${finalAns}</strong>.</div>`
+      }
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `${ctx.derived.finalSignSym} with ${ctx.derived.productAbs} → ${ctx.derived.finalAns}`;
+  }
+
+  buildWhyItWorks() {
+    return 'The plain product tells you the size (distance from zero). The sign tells you which side of zero the answer sits on—left for negative, right for positive.';
+  }
+
+  buildHints(ctx) {
+    const { finalSignWord, finalSignSym, productAbs, finalAns } = ctx.derived;
+    const sLock = ctx.getDisplayNumber('lock_sign_rule');
+    const sProd = ctx.getDisplayNumber('compute_plain_product');
+    return [
+      {
+        tag: 'Recall Sign',
+        q: `From Step ${sLock}, what sign did we lock for the answer?`,
+        a: `${finalSignWord} (${finalSignSym}).`
+      },
+      {
+        tag: 'Recall Size',
+        q: `From Step ${sProd}, what plain product did we calculate?`,
+        a: `${productAbs}.`
+      },
+      {
+        tag: 'Final Bridge',
+        q: `Put ${finalSignSym} together with ${productAbs}. What signed integer do we get?`,
+        a: `${finalAns}.`
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    const { finalAns, finalSignWord, productAbs } = ctx.derived;
+    return {
+      type: 'integer',
+      question: `Write the signed answer (${finalAns < 0 ? 'include the minus sign −' : 'positive integer'}):`,
+      placeholder: '?',
+      correctValue: finalAns,
+      misconceptions: {
+        [String(-finalAns)]: finalAns < 0
+          ? `Right size (${productAbs}), missing sign! Because the answer is Negative, type ${finalAns}.`
+          : `Right size (${productAbs}), wrong sign! Because the answer is ${finalSignWord}, type ${finalAns}.`
+      },
+      hints: this.buildHints(ctx)
+    };
+  }
+}
+
+/* --- Step 14: Box the Part A Answer --- */
+class Step_BoxPartAAnswer extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'box_part_a_answer',
+      version: '1.0.0',
+      ruleName: 'Job A Complete',
+      title: 'Box the Evaluated Answer (Part A)',
+      readOnlyDependencies: ['params', 'derived.aDisp', 'derived.bDisp', 'derived.dotExpr', 'derived.finalAns', 'derived.hasNeg']
+    });
+  }
+
+  #buildOptions(ctx) {
+    const { a, b } = ctx.params;
+    const { dotExpr, finalAns, hasNeg, absA } = ctx.derived;
+    if (hasNeg) {
+      return {
+        options: [
+          { label: `${dotExpr} = ${finalAns}`, value: 'right' },
+          { label: `${dotExpr} = ${-finalAns}`, value: 'wrongSign' },
+          { label: `${a} · ${b} = ${finalAns}`, value: 'noBracket' }
+        ],
+        misconceptions: {
+          wrongSign: `Check the sign we attached in Step ${ctx.getDisplayNumber('attach_final_sign')}: the answer is ${finalAns}, not ${-finalAns}.`,
+          noBracket: `The number ${finalAns} is right, but remember to keep every negative number inside brackets: ${dotExpr}.`
+        }
+      };
+    }
+    const trapVal = finalAns + absA;
+    return {
+      options: [
+        { label: `${dotExpr} = ${finalAns}`, value: 'right' },
+        { label: `${dotExpr} = ${-finalAns}`, value: 'wrongSign' },
+        { label: `${dotExpr} = ${trapVal}`, value: 'wrongVal' }
+      ],
+      misconceptions: {
+        wrongSign: `Both numbers are positive, so the product must be positive (${finalAns}).`,
+        wrongVal: `Check Step ${ctx.getDisplayNumber('compute_plain_product')}: ${absA} × ${ctx.derived.absB} = ${finalAns}, not ${trapVal}.`
+      }
+    };
+  }
+
+  buildWhatWeDo() {
+    return 'Write the clean bracketed dot equation and box your final answer for Part A.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { aDisp, bDisp, finalAns } = ctx.derived;
+    return `
+      <div class="note-callout" style="margin-bottom:12px;">
+        <span class="note-tag">Part A Evaluated ✓</span>
+        <p class="note-text">Now we have the number answer! Next, we will do Part B: verify the <strong>closure property of integers</strong>.</p>
+      </div>
+      <div class="math-big" style="font-size:1.55rem;">
+        ${ui.tok(aDisp, 'a')} ${ui.tok('·', 'op')} ${ui.tok(bDisp, 'b')}
+        = ${ui.boxedAnswer(finalAns)}
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `Part A: ${ctx.derived.dotExpr} = [${ctx.derived.finalAns}]`;
+  }
+
+  buildWhyItWorks() {
+    return 'Boxing Part A’s exact equation lets you carry the verified answer cleanly into Part B without losing track of signs or brackets.';
+  }
+
+  buildHints(ctx) {
+    const { dotExpr, finalAns } = ctx.derived;
+    const sRw = ctx.getDisplayNumber('rewrite_with_times');
+    const sAtt = ctx.getDisplayNumber('attach_final_sign');
+    return [
+      {
+        tag: 'Check Brackets',
+        q: `From Step ${sRw}, how should the left side of the dot equation be written?`,
+        a: `Keep brackets on any negative numbers: ${dotExpr}.`
+      },
+      {
+        tag: 'Check Signed Answer',
+        q: `From Step ${sAtt}, what exact signed answer goes after the equals sign?`,
+        a: `${finalAns}.`
+      },
+      {
+        tag: 'Final Bridge',
+        q: 'Combine left side and right side. Which complete equation matches both rules?',
+        a: `${dotExpr} = ${finalAns}.`
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    const pack = this.#buildOptions(ctx);
+    return {
+      type: 'choice',
+      question: 'Which equation has BOTH the right brackets and the right answer?',
+      options: pack.options,
+      correctValue: 'right',
+      misconceptions: pack.misconceptions,
+      hints: this.buildHints(ctx)
+    };
+  }
+}
+
+/* --- Step 15: Define the Closure Property (Part B Begins!) --- */
+class Step_DefineClosureRule extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'define_closure_rule',
+      version: '1.0.0',
+      ruleName: 'Part B: Closure Definition',
+      title: 'Learn What the Closure Property Says',
+      readOnlyDependencies: ['derived.dotExpr']
+    });
+  }
+
+  buildWhatWeDo() {
+    return 'Read the one simple test for the Closure Property.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    return `
+      <div class="note-callout">
+        <span class="note-tag">Part B — Notebook Rule</span>
+        <p class="note-text">
+          The <strong>closure property</strong> says that when you do an arithmetic operation on <strong>2 numbers of the same type</strong>, the <strong>answer</strong> must also be of that <strong>same type</strong>.
+        </p>
+      </div>
+      <div class="closure-flow">
+        <div class="closure-slot">${ui.tok('Type A', 'a')}<span class="closure-type-tag closure-type-same">Question #1</span></div>
+        <div style="font-size:1.3rem; font-weight:900;">(op)</div>
+        <div class="closure-slot">${ui.tok('Type A', 'b')}<span class="closure-type-tag closure-type-same">Question #2</span></div>
+        <div style="font-size:1.3rem; font-weight:900;">=</div>
+        <div class="closure-slot">${ui.tok('Type A ?', 'ans')}<span class="closure-type-tag closure-type-ans">Answer Same?</span></div>
+      </div>
+      <div style="font-size:0.95rem; font-weight:700; color:var(--sign-text); margin-top:8px;">
+        If answer is the <strong>same type</strong> → Closure property is <strong>TRUE / Verified</strong>!
+      </div>
+    `;
+  }
+
+  buildSummaryResult() {
+    return 'Closure: same type (op) same type = same type';
+  }
+
+  buildWhyItWorks() {
+    return 'Think of a locked fence ("closed") around a family of numbers. If you pick two numbers inside the fence, combine them, and the answer lands STILL inside the same fence, the set is "closed" under that operation.';
+  }
+
+  buildHints() {
+    return [
+      {
+        tag: 'Read the Rule',
+        q: 'Look inside the green Notebook Rule box: what do we compare the answer against?',
+        a: 'We compare the type of the answer against the type of the 2 starting numbers.'
+      },
+      {
+        tag: 'Same or Different',
+        q: 'For the closure property to be TRUE, must the answer be the SAME type or a different type?',
+        a: 'The answer must be of the SAME type as the 2 starting numbers.'
+      },
+      {
+        tag: 'Final Bridge',
+        q: 'So when is the closure property verified as True?',
+        a: 'When the answer has the same number type as the 2 starting numbers.'
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    return {
+      type: 'choice',
+      question: 'When is the closure property TRUE (verified)?',
+      options: [
+        { label: 'Answer is the SAME type as the 2 numbers', value: 'same' },
+        { label: 'Answer is a DIFFERENT type from the 2 numbers', value: 'diff' },
+        { label: 'Answer is always bigger than 10', value: 'big' }
+      ],
+      correctValue: 'same',
+      misconceptions: {
+        diff: 'Opposite! If the answer jumps out into a different number type, closure fails (False).',
+        big: 'Size does not matter for closure — only whether the answer belongs to the SAME number type.'
+      },
+      hints: this.buildHints(ctx)
+    };
+  }
+}
+
+/* --- Step 16: Meet the Natural Numbers Warm-Up Set N --- */
+class Step_WarmupNaturalSet extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'warmup_natural_set',
+      version: '1.0.0',
+      ruleName: 'Warm-Up: Natural Numbers (N)',
+      title: 'Meet Natural Numbers (N) First',
+      readOnlyDependencies: ['params']
+    });
+  }
+
+  buildWhatWeDo() {
+    return 'Look at the counting numbers set N before we test our integers.';
+  }
+
+  buildVisualHTML() {
+    return `
+      <div style="font-size:0.9rem; font-weight:800; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em;">
+        Notebook Warm-Up Set (Not our main question yet)
+      </div>
+      <div class="math-big" style="margin-top:6px;">
+        <strong>N</strong> = { 1, 2, 3, 4, 5, … }
+      </div>
+      <div class="set-pill-row">
+        <span class="set-chip">1</span>
+        <span class="set-chip set-chip-hi">2</span>
+        <span class="set-chip">3</span>
+        <span class="set-chip set-chip-ans">4</span>
+        <span class="set-chip">5</span>
+        <span class="set-chip">…</span>
+      </div>
+      <div style="font-size:0.95rem; font-weight:700; color:var(--text-muted);">
+        Counting numbers start at <strong>1</strong> and go upward forever. (No 0 and no negatives.)
+      </div>
+    `;
+  }
+
+  buildSummaryResult() {
+    return 'N = {1, 2, 3, 4, 5, …} (starts at 1)';
+  }
+
+  buildWhyItWorks() {
+    return 'Natural numbers (N) are the first numbers people learn to count real objects: 1, 2, 3, 4, 5… Zero and negative numbers are not in N (whole numbers W include 0, and integers Z include negatives, 0, and positives).';
+  }
+
+  buildHints() {
+    return [
+      {
+        tag: 'Look Inside Braces',
+        q: 'Look at the very first number printed inside N = { 1, 2, 3, 4, 5, … }. What is it?',
+        a: 'The very first number is 1.'
+      },
+      {
+        tag: 'Check for Zero',
+        q: 'Is 0 listed inside N = { 1, 2, 3, 4, 5, … }?',
+        a: 'No, 0 is not listed inside N (N contains only positive counting numbers).'
+      },
+      {
+        tag: 'Final Bridge',
+        q: 'So where does the set of natural numbers N begin?',
+        a: 'N starts at 1 (no 0, no negative numbers).'
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    return {
+      type: 'choice',
+      question: 'Which statement matches N = {1, 2, 3, 4, 5, …}?',
+      options: [
+        { label: 'N starts at 1 (no 0, no negatives)', value: 'starts1' },
+        { label: 'N includes negative numbers like -5', value: 'hasNeg' },
+        { label: 'N stops at 5', value: 'stops5' }
+      ],
+      correctValue: 'starts1',
+      misconceptions: {
+        hasNeg: 'Negative numbers belong to integers (Z), not natural numbers (N).',
+        stops5: 'The three dots (…) mean it continues upward forever past 5!'
+      },
+      hints: this.buildHints(ctx)
+    };
+  }
+}
+
+/* --- Step 17: Verify Warm-Up Example 2 + 2 = 4 in N --- */
+class Step_WarmupNaturalAddition extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'warmup_natural_addition',
+      version: '1.0.0',
+      ruleName: 'Warm-Up Closure Test',
+      title: 'Test the Warm-Up Example: 2 + 2 = 4',
+      readOnlyDependencies: ['params']
+    });
+  }
+
+  buildWhatWeDo() {
+    return 'Practice the closure check on the notebook’s warm-up example before doing ours.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    return `
+      <div style="font-size:0.88rem; font-weight:800; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px;">
+        Notebook Warm-Up (Addition of Natural Numbers)
+      </div>
+      <div class="closure-flow">
+        <div class="closure-slot">${ui.tok('2', 'a')}<span class="closure-type-tag closure-type-same">Natural (N)</span></div>
+        <div style="font-size:1.35rem; font-weight:900;">+</div>
+        <div class="closure-slot">${ui.tok('2', 'b')}<span class="closure-type-tag closure-type-same">Natural (N)</span></div>
+        <div style="font-size:1.35rem; font-weight:900;">=</div>
+        <div class="closure-slot">${ui.tok('4', 'ans')}<span class="closure-type-tag closure-type-ans">Also Natural (N)</span></div>
+      </div>
+      <div class="math-big" style="font-size:1.05rem; color:var(--sign-text); margin-top:8px;">
+        Natural + Natural = Natural → <strong>Closure of addition in N is verified!</strong>
+      </div>
+    `;
+  }
+
+  buildSummaryResult() {
+    return 'Warm-up: 2 + 2 = 4 (N + N = N → Verified)';
+  }
+
+  buildWhyItWorks() {
+    return 'Checking a simple example first builds the habit. Notice an interesting edge case: for subtraction, 2 − 5 = −3, which is NOT in N — so natural numbers are NOT closed under subtraction!';
+  }
+
+  buildHints() {
+    return [
+      {
+        tag: 'Check Inputs',
+        q: 'In 2 + 2 = 4, is 2 a natural number in N = {1, 2, 3, 4, 5, …}?',
+        a: 'Yes, 2 is inside N (natural number).'
+      },
+      {
+        tag: 'Check Answer',
+        q: 'Is the answer 4 also inside N = {1, 2, 3, 4, 5, …}?',
+        a: 'Yes, 4 is also a natural number in N.'
+      },
+      {
+        tag: 'Final Bridge',
+        q: 'Because both inputs and the answer are natural numbers, is closure verified for 2 + 2 = 4?',
+        a: 'Yes, 4 is a natural number, so closure is verified!'
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    return {
+      type: 'choice',
+      question: 'In 2 + 2 = 4, why is closure verified for natural numbers (N)?',
+      options: [
+        { label: 'Yes — 4 is also a natural number', value: 'yes' },
+        { label: 'No — 4 is negative', value: 'neg' },
+        { label: 'No — 4 is a fraction', value: 'frac' }
+      ],
+      correctValue: 'yes',
+      misconceptions: {
+        neg: '4 has no minus sign! It is positive and belongs to N = {1, 2, 3, 4, 5, …}.',
+        frac: '4 is a clean counting number, not a fraction.'
+      },
+      hints: this.buildHints(ctx)
+    };
+  }
+}
+
+/* --- Step 18: Define Set of Integers Z with Number Line --- */
+class Step_DefineIntegerSet extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'define_integer_set',
+      version: '1.0.0',
+      ruleName: 'Set of Integers (Z)',
+      title: 'Meet the Set of Integers (Z)',
+      readOnlyDependencies: ['params']
+    });
+  }
+
+  buildWhatWeDo() {
+    return 'See which numbers live inside the integer family Z.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    return `
+      <div class="note-callout" style="margin-bottom:10px;">
+        <span class="note-tag">Now Back to Our Question (Set Z)</span>
+        <p class="note-text">
+          <strong>Z</strong> = set of integers = { …, −3, −2, −1, 0, 1, 2, 3, … }<br>
+          It includes <strong>negative whole numbers</strong>, <strong>zero (0)</strong>, and <strong>positive whole numbers</strong>, stretching forever to <strong>−∞</strong> and <strong>+∞</strong>.
+        </p>
+      </div>
+      ${ui.renderIntegerNumberLine({
+        markers: [],
+        forceMin: -6,
+        forceMax: 6,
+        ariaLabel: 'Integer set Z number line from negative infinity through 0 to positive infinity'
+      })}
+    `;
+  }
+
+  buildSummaryResult() {
+    return 'Z = {…, −2, −1, 0, 1, 2, …} (−∞ to +∞)';
+  }
+
+  buildWhyItWorks() {
+    return 'The letter Z stands for the German word "Zahlen" meaning numbers. Notice that 0, 1, and −1 are all integers in Z too—even though our randomizer skips them as starting inputs to keep practice interesting.';
+  }
+
+  buildHints() {
+    return [
+      {
+        tag: 'Scan Left of 0',
+        q: 'Look to the left of 0 on the number line above. What kind of whole numbers live there?',
+        a: 'Negative whole numbers (−1, −2, −3, … all the way to −∞).'
+      },
+      {
+        tag: 'Scan Middle and Right',
+        q: 'What sits at the middle and to the right of it?',
+        a: 'Zero (0) sits in the middle, and positive whole numbers (1, 2, 3, … to +∞) go right.'
+      },
+      {
+        tag: 'Final Bridge',
+        q: 'So which numbers together make up the set of integers Z?',
+        a: 'Negative whole numbers, zero (0), and positive whole numbers.'
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    return {
+      type: 'choice',
+      question: 'Which numbers belong to the set of integers (Z)?',
+      options: [
+        { label: 'Negatives, 0, and positives (whole)', value: 'all' },
+        { label: 'Only positive counting numbers', value: 'posOnly' },
+        { label: 'Only negative numbers', value: 'negOnly' }
+      ],
+      correctValue: 'all',
+      misconceptions: {
+        posOnly: 'Positive counting numbers alone form natural numbers (N). Integers (Z) include 0 and negatives too!',
+        negOnly: 'Integers (Z) include negatives, zero, AND positive whole numbers.'
+      },
+      hints: this.buildHints(ctx)
+    };
+  }
+}
+
+/* --- Step 19: Verify Both Question Numbers Are in Z --- */
+class Step_CheckInputsInZ extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'check_inputs_in_z',
+      version: '1.0.0',
+      ruleName: 'Check Inputs ∈ Z',
+      title: 'Check That Both Starting Numbers Are Integers',
+      readOnlyDependencies: ['params', 'derived.aDisp', 'derived.bDisp']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    const { a, b } = ctx.params;
+    return a === b
+      ? `Confirm that ${a} sits on the integer number line Z.`
+      : `Confirm that both ${a} and ${b} sit on the integer number line Z.`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { a, b } = ctx.params;
+    const { aDisp, bDisp } = ctx.derived;
+    const lineMin = Math.min(-5, a - 1, b - 1);
+    const lineMax = Math.max(5, a + 1, b + 1);
+    return `
+      ${ui.renderIntegerNumberLine({
+        markers: [
+          { value: a, label: '1st', color: '#1E3A8A', bg: '#DBEAFE', border: '#93C5FD' },
+          { value: b, label: '2nd', color: '#78350F', bg: '#FEF3C7', border: '#FCD34D' }
+        ],
+        forceMin: lineMin,
+        forceMax: lineMax,
+        ariaLabel: `Number line plotting starting integers ${a} and ${b}`
+      })}
+      <div class="math-big" style="font-size:1.15rem; margin-top:8px;">
+        ${ui.tok(aDisp, 'a')} is an <strong>integer</strong> &nbsp;|&nbsp;
+        ${ui.tok(bDisp, 'b')} is an <strong>integer</strong> (same type!)
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `${ctx.derived.aDisp} ∈ Z and ${ctx.derived.bDisp} ∈ Z (both integers)`;
+  }
+
+  buildWhyItWorks() {
+    return 'The symbol "∈ Z" simply means "belongs inside the set of integers Z." Because both starting values are whole numbers (with + or − signs), both are guaranteed integers.';
+  }
+
+  buildHints(ctx) {
+    const { a, b } = ctx.params;
+    return [
+      {
+        tag: 'Check First Input',
+        q: `Look at the blue dot at ${a}. Is ${a} a whole number (no fraction or decimal)?`,
+        a: `Yes, ${a} is a whole number on the line, so ${a} is an integer (∈ Z).`
+      },
+      {
+        tag: 'Check Second Input',
+        q: `Look at the amber dot at ${b}. Is ${b} also a whole number on the line?`,
+        a: `Yes, ${b} is also a whole number on the line, so ${b} is an integer (∈ Z).`
+      },
+      {
+        tag: 'Final Bridge',
+        q: 'So are our two starting numbers integers?',
+        a: a === b ? `Yes, ${a} (used twice) is an integer.` : `Yes, both ${a} and ${b} are integers.`
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    const { a, b } = ctx.params;
+    const rightLabel = a === b
+      ? `Yes, ${a} (used twice) is an integer`
+      : `Yes, both ${a} and ${b} are integers`;
+    return {
+      type: 'choice',
+      question: 'Looking at the number line above, are both starting numbers integers?',
+      options: [
+        { label: rightLabel, value: 'both' },
+        { label: 'Only the first number is an integer', value: 'firstOnly' },
+        { label: 'Neither number is an integer', value: 'none' }
+      ],
+      correctValue: 'both',
+      misconceptions: {
+        firstOnly: `Look at the amber marker for ${b} — it sits right on an integer tick too!`,
+        none: 'Whole numbers with + or − signs (no decimals/fractions) are all integers in Z.'
+      },
+      hints: this.buildHints(ctx)
+    };
+  }
+}
+
+/* --- Step 20: Verify Answer Is Also in Z (Dynamic SVG Line!) --- */
+class Step_CheckAnswerInZ extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'check_answer_in_z',
+      version: '1.0.0',
+      ruleName: 'Check Answer ∈ Z',
+      title: 'Check That Our Product Answer Is Also an Integer',
+      readOnlyDependencies: ['derived.finalAns', 'derived.finalInZ']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return `Plot our answer ${ctx.derived.finalAns} on the integer line Z.`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { finalAns } = ctx.derived;
+    const absAns = Math.abs(finalAns);
+    const usePdfSpan = absAns <= 18;
+    const forceMin = usePdfSpan ? Math.min(-5, finalAns - 1) : finalAns - 3;
+    const forceMax = usePdfSpan ? Math.max(5, finalAns + 1) : finalAns + 3;
+    return `
+      ${ui.renderIntegerNumberLine({
+        markers: [
+          { value: finalAns, label: 'Ans', color: '#581C87', bg: '#F3E8FF', border: '#C4B5FD' }
+        ],
+        forceMin,
+        forceMax,
+        ariaLabel: `Integer number line Z highlighting answer ${finalAns}`
+      })}
+      <div class="math-big" style="font-size:1.15rem; margin-top:8px;">
+        Our answer ${ui.tok(finalAns, 'ans')} is a whole number on the line →
+        ${ui.tok('Also an integer (∈ Z)', 'sign')}
+      </div>
+      ${absAns > 18
+        ? `<div style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;">The <strong>···</strong> break skips middle numbers so we can zoom right onto <strong>${finalAns}</strong>.</div>`
+        : ''
+      }
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `Answer ${ctx.derived.finalAns} ∈ Z (same integer type)`;
+  }
+
+  buildWhyItWorks(ctx) {
+    return `Because the integer line extends forever to −∞ and +∞, even large answers like ${ctx.derived.finalAns} still sit cleanly on an exact integer tick—never a fraction or decimal!`;
+  }
+
+  buildHints(ctx) {
+    const { finalAns } = ctx.derived;
+    const sBox = ctx.getDisplayNumber('box_part_a_answer');
+    return [
+      {
+        tag: 'Recall Answer',
+        q: `From Step ${sBox}, what answer did we box for Part A?`,
+        a: `${finalAns}.`
+      },
+      {
+        tag: 'Check Type',
+        q: `Does ${finalAns} have a decimal point or fraction bar?`,
+        a: `No, ${finalAns} is a whole number ${finalAns < 0 ? 'on the negative side' : 'on the positive side'} of 0.`
+      },
+      {
+        tag: 'Final Bridge',
+        q: `Since Z holds all negative and positive whole numbers forever, is ${finalAns} an integer?`,
+        a: `Yes, ${finalAns} is an integer (∈ Z).`
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    const { finalAns } = ctx.derived;
+    return {
+      type: 'choice',
+      question: `Is our product ${finalAns} an integer (∈ Z)?`,
+      options: [
+        { label: `Yes, ${finalAns} is an integer (∈ Z)`, value: 'yes' },
+        { label: `No, ${finalAns} is NOT an integer`, value: 'no' },
+        { label: 'Only if the answer is positive', value: 'posOnly' }
+      ],
+      correctValue: 'yes',
+      misconceptions: {
+        no: `${finalAns} is a whole number with no fraction or decimal, so it definitely lives inside Z!`,
+        posOnly: 'Remember: negative whole numbers are integers too! Z runs from −∞ all the way to +∞.'
+      },
+      hints: this.buildHints(ctx)
+    };
+  }
+}
+
+/* --- Step 21: Match Closure Condition Table → True / Verified --- */
+class Step_VerifyClosureCondition extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'verify_closure_condition',
+      version: '1.0.0',
+      ruleName: 'Closure Verdict',
+      title: 'Match the Closure Condition for Multiplication',
+      readOnlyDependencies: ['params', 'derived.aDisp', 'derived.bDisp', 'derived.finalAns']
+    });
+  }
+
+  buildWhatWeDo() {
+    return 'Compare the number types across the full equation to decide True or False.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { aDisp, bDisp, finalAns } = ctx.derived;
+    return `
+      <div class="closure-flow">
+        <div class="closure-slot">${ui.tok(aDisp, 'a')}<span class="closure-type-tag closure-type-same">Integer</span></div>
+        <div style="font-size:1.35rem; font-weight:900;">·</div>
+        <div class="closure-slot">${ui.tok(bDisp, 'b')}<span class="closure-type-tag closure-type-same">Integer</span></div>
+        <div style="font-size:1.35rem; font-weight:900;">=</div>
+        <div class="closure-slot">${ui.tok(finalAns, 'ans')}<span class="closure-type-tag closure-type-ans">Integer (Same!)</span></div>
+      </div>
+      <div class="sub-arrow">↓ &nbsp; Same type in → Same type out &nbsp; ↓</div>
+      <div class="math-big" style="font-size:1.25rem; color:var(--sign-text);">
+        ∴ Closure property over multiplication of integers is <strong>TRUE</strong>.
+      </div>
+    `;
+  }
+
+  buildSummaryResult() {
+    return 'Integer · Integer = Integer → TRUE (Verified)';
+  }
+
+  buildWhyItWorks() {
+    return 'In fact, multiplying ANY two integers always produces another integer—never a fraction or decimal—so integers are always closed under multiplication.';
+  }
+
+  buildHints(ctx) {
+    const sIn = ctx.getDisplayNumber('check_inputs_in_z');
+    const sAns = ctx.getDisplayNumber('check_answer_in_z');
+    const sRule = ctx.getDisplayNumber('define_closure_rule');
+    return [
+      {
+        tag: 'Check Inputs Type',
+        q: `From Step ${sIn}, what type are the two starting numbers?`,
+        a: 'Both starting numbers are integers (Z).'
+      },
+      {
+        tag: 'Check Answer Type',
+        q: `From Step ${sAns}, what type is the product ${ctx.derived.finalAns}?`,
+        a: 'The product is also an integer (Z).'
+      },
+      {
+        tag: 'Apply Closure Test',
+        q: `Remember Step ${sRule}: when Answer type matches Input type, is closure True or False?`,
+        a: 'True (Verified)!'
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    return {
+      type: 'choice',
+      question: 'What is our closure property verdict for multiplication of integers here?',
+      options: [
+        { label: 'True (Hence verified)', value: 'true' },
+        { label: 'False (Not closed)', value: 'false' }
+      ],
+      correctValue: 'true',
+      misconceptions: {
+        false: 'Check the three green/purple tags above: Integer · Integer = Integer. All three match, so closure is TRUE!'
+      },
+      hints: this.buildHints(ctx)
+    };
+  }
+}
+
+/* --- Step 22: Assemble Final Complete Workbook Statement --- */
+class Step_WriteFinalConclusion extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'write_final_conclusion',
+      version: '1.0.0',
+      ruleName: 'Final Answer & Proof Check',
+      title: 'Write the Complete Final Statement',
+      readOnlyDependencies: ['params', 'derived.aDisp', 'derived.bDisp', 'derived.dotExpr', 'derived.finalAns']
+    });
+  }
+
+  buildWhatWeDo() {
+    return 'Combine Part A and Part B into one clear final sentence just like your workbook.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { aDisp, bDisp, finalAns } = ctx.derived;
+    return `
+      <div class="final-sentence-box">
+        <strong>Ans:</strong><br>
+        1) ${ui.tok(aDisp, 'a')} ${ui.tok('·', 'op')} ${ui.tok(bDisp, 'b')} = ${ui.boxedAnswer(finalAns)}<br>
+        <div style="margin-top:10px;">
+          2) Both ${ui.tok(aDisp, 'a')} and ${ui.tok(bDisp, 'b')} are integers (∈ Z), and their product ${ui.tok(finalAns, 'ans')} is also an integer (∈ Z).<br>
+          <strong>∴ Closure property over multiplication of integers is found to be True. Hence verified.</strong>
+        </div>
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `${ctx.derived.dotExpr} = ${ctx.derived.finalAns} | Closure: True`;
+  }
+
+  buildWhyItWorks() {
+    return 'A complete final statement proves you finished BOTH jobs from the question: the exact evaluated value AND the verified closure property.';
+  }
+
+  buildHints(ctx) {
+    const { dotExpr, finalAns } = ctx.derived;
+    const sBox = ctx.getDisplayNumber('box_part_a_answer');
+    const sVer = ctx.getDisplayNumber('verify_closure_condition');
+    return [
+      {
+        tag: 'Verify Part A',
+        q: `From Step ${sBox}, what is the exact signed result of ${dotExpr}?`,
+        a: `${dotExpr} = ${finalAns}.`
+      },
+      {
+        tag: 'Verify Brackets',
+        q: 'Does the left side keep brackets around every negative number?',
+        a: `Yes: ${dotExpr}.`
+      },
+      {
+        tag: 'Verify Part B',
+        q: `From Step ${sVer}, is closure over multiplication of integers True or False?`,
+        a: 'True (Hence verified).'
+      },
+      {
+        tag: 'Final Bridge',
+        q: 'Which final statement gets BOTH Part A and Part B right?',
+        a: `${dotExpr} = ${finalAns} → Closure is True.`
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    const { dotExpr, finalAns } = ctx.derived;
+    return {
+      type: 'choice',
+      question: 'Verify the final workbook answer — which choice gets BOTH parts right?',
+      options: [
+        { label: `${dotExpr} = ${finalAns} → Closure is True`, value: 'right' },
+        { label: `${dotExpr} = ${-finalAns} → Closure is True`, value: 'wrongSign' },
+        { label: `${dotExpr} = ${finalAns} → Closure is False`, value: 'wrongVerdict' }
+      ],
+      correctValue: 'right',
+      misconceptions: {
+        wrongSign: `Check the sign rule! The evaluated value of ${dotExpr} is ${finalAns}, not ${-finalAns}.`,
+        wrongVerdict: `Because both inputs and ${finalAns} are all integers (∈ Z), the closure property is TRUE, not False.`
+      },
+      hints: this.buildHints(ctx)
+    };
+  }
+}
+
+/* ================= [MODULE: STEP_REGISTRY] ================= */
+class StepRegistry {
+  constructor(stepInstances) {
+    this._steps = [];
+    this._indexByKey = new Map();
+    stepInstances.forEach((inst) => {
+      if (this._indexByKey.has(inst.stepKey)) {
+        throw new Error(`Duplicate stepKey detected: ${inst.stepKey}`);
+      }
+      this._indexByKey.set(inst.stepKey, this._steps.length);
+      this._steps.push(inst);
+    });
+  }
+
+  getAll() {
+    return this._steps;
+  }
+
+  getTotalSteps() {
+    return this._steps.length;
+  }
+
+  getAt(index) {
+    return this._steps[index] || null;
+  }
+
+  getDisplayNumber(stepKey) {
+    const idx = this._indexByKey.get(stepKey);
+    if (idx === undefined) return '?';
+    return idx + 1;
+  }
+
+  validateAll(ctx, ui) {
+    const errors = [];
+    this._steps.forEach((step) => {
+      try {
+        step.selfTest(ctx, ui);
+      } catch (err) {
+        errors.push({ stepKey: step.stepKey, message: err.message });
+      }
+    });
+    return errors;
+  }
+}
+
+/* ================= [MODULE: HINT_ENGINE] ================= */
+const HintEngine = Object.freeze({
+  renderHintPanel(hints, hintTier) {
+    if (!hintTier || hintTier <= 0 || !Array.isArray(hints) || hints.length === 0) {
+      return '';
+    }
+    const total = hints.length;
+    const count = Math.min(hintTier, total);
+    const items = [];
+    for (let i = 0; i < count; i++) {
+      const h = hints[i];
+      const isLatest = i === count - 1;
+      items.push(`
+        <div class="hint-item${isLatest ? ' hint-item--latest' : ''}">
+          <div class="hint-meta">Hint ${i + 1} of ${total} · ${MathToolkit.escapeHTML(h.tag)}</div>
+          <p class="hint-q">Q: ${MathToolkit.escapeHTML(h.q)}</p>
+          <p class="hint-a">A: ${MathToolkit.escapeHTML(h.a)}</p>
+        </div>
+      `);
+    }
+    const footerNote = count >= total
+      ? `<div class="hint-header-note">All ${total} hints revealed — Next Step is unlocked with zero penalty.</div>`
+      : `<div class="hint-header-note">Step-by-step clue trail (click Show Next Hint to continue)</div>`;
+    return `<div class="hint-panel" data-region="hint-panel">${footerNote}${items.join('')}</div>`;
+  },
+
+  getButtonLabel(hintTier, totalHints) {
+    if (hintTier <= 0) return `Need a Hint? (0/${totalHints})`;
+    if (hintTier < totalHints) return `Show Next Hint (${hintTier}/${totalHints})`;
+    return `All Hints Shown (${totalHints}/${totalHints})`;
+  }
+});
+
+/* ================= [MODULE: STORAGE_SERVICE] ================= */
+const StorageService = Object.freeze({
+  loadStats(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          completed: Number(parsed.completed) || 0,
+          streak: Number(parsed.streak) || 0
+        };
+      }
+    } catch (_err) {
+      // Offline / restricted storage safe fallback
+    }
+    return { completed: 0, streak: 0 };
+  },
+
+  saveStats(key, stats) {
+    try {
+      localStorage.setItem(key, JSON.stringify({
+        completed: stats.completed,
+        streak: stats.streak
+      }));
+    } catch (_err) {
+      // Ignore storage quota or sandbox errors
+    }
+  }
+});
+
+/* ================= [MODULE: STATE_MANAGER] ================= */
+class StateManager {
+  constructor(initialMode, initialStats) {
+    this.ctx = null;
+    this.currentIndex = 0;
+    this.mode = initialMode;
+    this.completedProblem = false;
+    this.stats = { ...initialStats };
+    this.solvedKeys = new Set();
+    this.hintTierByKey = {};
+    this.whyOpenByKey = {};
+    this.lastInputByKey = {};
+    this.lastChoiceByKey = {};
+    this.feedbackByKey = {};
+    this.drawerOpen = false;
+  }
+
+  startNewProblem(ctx) {
+    this.ctx = ctx;
+    this.currentIndex = 0;
+    this.completedProblem = false;
+    this.solvedKeys = new Set();
+    this.hintTierByKey = {};
+    this.whyOpenByKey = {};
+    this.lastInputByKey = {};
+    this.lastChoiceByKey = {};
+    this.feedbackByKey = {};
+  }
+
+  isSolved(stepKey) {
+    return this.solvedKeys.has(stepKey);
+  }
+
+  markSolved(stepKey) {
+    this.solvedKeys.add(stepKey);
+  }
+
+  getHintTier(stepKey) {
+    return this.hintTierByKey[stepKey] || 0;
+  }
+
+  advanceHint(stepKey, totalHints) {
+    const cur = this.getHintTier(stepKey);
+    const next = Math.min(cur + 1, totalHints);
+    this.hintTierByKey[stepKey] = next;
+    if (next >= totalHints) {
+      this.markSolved(stepKey);
+      this.feedbackByKey[stepKey] = {
+        ok: true,
+        message: 'You unlocked every clue! Click Next Step when ready.'
+      };
+    }
+    return next;
+  }
+
+  toggleWhy(stepKey) {
+    this.whyOpenByKey[stepKey] = !this.whyOpenByKey[stepKey];
+  }
+
+  isWhyOpen(stepKey) {
+    return Boolean(this.whyOpenByKey[stepKey]);
+  }
+
+  setMode(newMode) {
+    this.mode = newMode === 'practice' ? 'practice' : 'guided';
+  }
+
+  goNext(totalSteps) {
+    if (this.currentIndex < totalSteps - 1) {
+      this.currentIndex += 1;
+      return true;
+    }
+    return false;
+  }
+
+  goPrev() {
+    if (this.currentIndex > 0) {
+      this.currentIndex -= 1;
+      return true;
+    }
+    return false;
+  }
+
+  completeProblem() {
+    if (!this.completedProblem) {
+      this.completedProblem = true;
+      this.stats.completed += 1;
+      this.stats.streak += 1;
+      return true;
+    }
+    return false;
+  }
+}
+
+/* ================= [MODULE: UI_RENDERER] ================= */
+const UIRenderer = Object.freeze({
+  renderStats(stats) {
+    document.getElementById('stat-completed').textContent = `Completed: ${stats.completed}`;
+    document.getElementById('stat-streak').textContent = `Streak: ${stats.streak}`;
+  },
+
+  renderModeButtons(mode) {
+    document.getElementById('btn-mode-guided').classList.toggle('active', mode === 'guided');
+    document.getElementById('btn-mode-practice').classList.toggle('active', mode === 'practice');
+  },
+
+  renderSettingsDrawer(registry, isOpen) {
+    const drawer = document.getElementById('settings-drawer');
+    drawer.classList.toggle('hidden', !isOpen);
+    if (!isOpen) return;
+
+    const pool = MathToolkit.getValidPool();
+    const manifestRows = CONFIG.showDebugManifest
+      ? registry.getAll().map((s, idx) => `
+          <tr>
+            <td>${String(idx + 1).padStart(2, '0')}</td>
+            <td>${MathToolkit.escapeHTML(s.stepKey)}</td>
+            <td>v${MathToolkit.escapeHTML(s.version)}</td>
+            <td>${MathToolkit.escapeHTML(s.readOnlyDependencies.join(', '))}</td>
+          </tr>
+        `).join('')
+      : '';
+
+    drawer.innerHTML = `
+      <h3>Active Rules (Editable in CONFIG)</h3>
+      <p style="margin:0 0 8px 0;">
+        <strong>Topic:</strong> ${MathToolkit.escapeHTML(CONFIG.topicTitle)}<br>
+        <strong>Range:</strong> Integers from <code>${CONFIG.minVal}</code> to <code>+${CONFIG.maxVal}</code> (inclusive).<br>
+        <strong>Excluded:</strong> <code>${CONFIG.excludedValues.join(', ')}</code> are excluded from both numbers.<br>
+        <strong>Valid Pool (${pool.length} values, ${pool.length * pool.length} pairs):</strong> <code>[${pool.join(', ')}]</code><br>
+        <strong>Total Micro-Steps:</strong> ${registry.getTotalSteps()} isolated OOP step classes.
+      </p>
+      ${CONFIG.showDebugManifest ? `
+        <div style="font-weight:800; font-size:0.85rem; color:var(--text-muted); margin-top:8px;">Step Registry Manifest (Forensic Index)</div>
+        <div class="manifest-scroll">
+          <table class="manifest-table">
+            <thead><tr><th>#</th><th>stepKey</th><th>Ver</th><th>Reads</th></tr></thead>
+            <tbody>${manifestRows}</tbody>
+          </table>
+        </div>
+      ` : ''}
+    `;
+  },
+
+  renderProblemBanner(ctx) {
+    const banner = document.getElementById('problem-banner');
+    banner.setAttribute('data-problem-id', ctx.problemId);
+    const { aDisp, bDisp } = ctx.derived;
+    document.getElementById('problem-statement').innerHTML =
+      `Evaluate ${MathNotationRenderer.tok(aDisp, 'a')} ${MathNotationRenderer.tok('·', 'op')} ${MathNotationRenderer.tok(bDisp, 'b')} and verify <strong>closure property of integers</strong> in this case.`;
+  },
+
+  renderProgress(state, totalSteps) {
+    const shownNum = state.completedProblem ? totalSteps : state.currentIndex + 1;
+    const pct = Math.round((shownNum / totalSteps) * 100);
+    document.getElementById('progress-text').textContent = state.completedProblem
+      ? `All ${totalSteps} Steps Completed!`
+      : `Step ${shownNum} of ${totalSteps}`;
+    document.getElementById('progress-pct').textContent = `${pct}%`;
+    document.getElementById('progress-fill').style.width = `${pct}%`;
+  },
+
+  renderAuditTrail(registry, state) {
+    const trail = document.getElementById('audit-trail');
+    const list = document.getElementById('audit-list');
+    const count = state.completedProblem ? registry.getTotalSteps() : state.currentIndex;
+    if (count <= 0) {
+      trail.classList.add('hidden');
+      list.innerHTML = '';
+      return;
+    }
+    trail.classList.remove('hidden');
+    const items = [];
+    for (let i = 0; i < count; i++) {
+      const step = registry.getAt(i);
+      let summary = '';
+      try {
+        summary = step.buildSummaryResult(state.ctx);
+      } catch (_err) {
+        summary = '(step preview unavailable)';
+      }
+      items.push(`
+        <div class="completed-step" data-step-key="${MathToolkit.escapeHTML(step.stepKey)}">
+          <span class="completed-step-title">✓ Step ${i + 1}: ${MathToolkit.escapeHTML(step.title)}</span>
+          <span class="completed-step-result">${MathToolkit.escapeHTML(summary)}</span>
+        </div>
+      `);
+    }
+    list.innerHTML = items.join('');
+  },
+
+  renderActiveStep(vm, stepNum, totalSteps, state) {
+    const area = document.getElementById('active-step-area');
+    const isFirst = stepNum === 1;
+    const isLast = stepNum === totalSteps;
+    const solved = state.isSolved(vm.stepKey);
+    const needUnlock = state.mode === 'practice' && !solved;
+    const hintTier = state.getHintTier(vm.stepKey);
+    const whyOpen = state.isWhyOpen(vm.stepKey);
+    const fb = state.feedbackByKey[vm.stepKey];
+    const totalHints = vm.checkpoint.hints.length;
+
+    let checkpointHTML = '';
+    if (state.mode === 'practice') {
+      const cp = vm.checkpoint;
+      let controls = '';
+      if (cp.type === 'choice') {
+        const lastChoice = state.lastChoiceByKey[vm.stepKey];
+        controls = `<div class="choice-row">` + cp.options.map((opt) => {
+          let extraCls = '';
+          if (lastChoice !== undefined && String(lastChoice) === String(opt.value)) {
+            extraCls = String(opt.value) === String(cp.correctValue) ? ' correct' : ' wrong';
+          }
+          return `<button type="button" class="choice-btn${extraCls}" data-action="choose" data-val="${MathToolkit.escapeHTML(opt.value)}">${MathToolkit.escapeHTML(opt.label)}</button>`;
+        }).join('') + `</div>`;
+      } else {
+        const prevInput = state.lastInputByKey[vm.stepKey] ?? '';
+        controls = `
+          <div class="input-row">
+            <input type="text" autocomplete="off" spellcheck="false" class="ans-input" id="practice-input" value="${MathToolkit.escapeHTML(prevInput)}" placeholder="${MathToolkit.escapeHTML(cp.placeholder || '?')}" aria-label="Your whole number answer">
+            <button type="button" class="btn-primary" data-action="check-num">Check</button>
+          </div>
+        `;
+      }
+      const fbHTML = fb
+        ? `<div class="feedback-msg ${fb.ok ? 'feedback-ok' : 'feedback-hint'}">${MathToolkit.escapeHTML(fb.message)}</div>`
+        : '';
+
+      checkpointHTML = `
+        <div class="checkpoint-box" data-region="checkpoint">
+          <p class="checkpoint-q">Your turn: ${MathToolkit.escapeHTML(cp.question)}</p>
+          ${controls}
+          <div id="feedback-slot" data-region="feedback">${fbHTML}</div>
+        </div>
+      `;
+    }
+
+    const hintBtnLabel = HintEngine.getButtonLabel(hintTier, totalHints);
+    const hintPanelHTML = state.mode === 'practice' ? HintEngine.renderHintPanel(vm.checkpoint.hints, hintTier) : '';
+    const whyPanelHTML = whyOpen
+      ? `<div class="info-panel" data-region="why-panel"><strong>Why:</strong> ${MathToolkit.escapeHTML(vm.whyItWorks)}</div>`
+      : '';
+
+    area.innerHTML = `
+      <article class="step-card step--${MathToolkit.escapeHTML(vm.stepKey)}"
+        data-region="step-card"
+        data-step-key="${MathToolkit.escapeHTML(vm.stepKey)}"
+        data-step-num="${stepNum}"
+        data-step-total="${totalSteps}"
+        data-step-version="${MathToolkit.escapeHTML(vm.version)}">
+        <div class="step-badge-row" data-region="badge-row">
+          <span class="step-badge">Step ${stepNum} of ${totalSteps}</span>
+          <span class="rule-chip">${MathToolkit.escapeHTML(vm.ruleName)}</span>
+        </div>
+        <h2 class="step-title" data-region="title">${MathToolkit.escapeHTML(vm.title)}</h2>
+        <p class="what-we-do" data-region="what-we-do">${MathToolkit.escapeHTML(vm.whatWeDo)}</p>
+
+        <div class="math-stage" data-region="math-stage">
+          ${vm.visualHTML}
+        </div>
+
+        ${checkpointHTML}
+
+        <div class="helper-row">
+          <button type="button" class="btn-sm" data-action="toggle-why">${whyOpen ? 'Hide Why' : 'Why does this work?'}</button>
+          ${state.mode === 'practice'
+            ? `<button type="button" class="btn-sm" data-action="next-hint" ${hintTier >= totalHints ? 'disabled' : ''}>${MathToolkit.escapeHTML(hintBtnLabel)}</button>`
+            : ''
+          }
+        </div>
+
+        ${whyPanelHTML}
+        ${hintPanelHTML}
+
+        <div class="nav-footer" data-region="nav-footer">
+          <button type="button" id="btn-prev" data-action="prev" ${isFirst ? 'disabled' : ''}>← Previous Step</button>
+          <button type="button" id="btn-next" class="btn-primary" data-action="next" ${needUnlock ? 'disabled' : ''}>
+            ${isLast ? 'Finish Problem ✓' : 'Next Step →'}
+          </button>
+        </div>
+      </article>
+    `;
+  },
+
+  renderStepErrorBoundary(step, stepNum, totalSteps, problemId, err) {
+    const area = document.getElementById('active-step-area');
+    area.innerHTML = `
+      <div class="error-card" data-region="step-error-boundary" data-step-key="${MathToolkit.escapeHTML(step.stepKey)}">
+        <h2 style="margin:0 0 8px 0; font-size:1.2rem;">Oops — One Step Hit a Display Issue</h2>
+        <p style="margin:0 0 10px 0;">All other steps are safe. Share this exact clue if you report it:</p>
+        <p style="font-family:var(--font-math); font-size:0.88rem; background:#FFFFFF; border:1px solid var(--danger-border); border-radius:8px; padding:8px 10px; margin:0 0 12px 0;">
+          Step ${stepNum} of ${totalSteps} | stepKey: ${MathToolkit.escapeHTML(step.stepKey)} | v${MathToolkit.escapeHTML(step.version)}<br>
+          problemId: ${MathToolkit.escapeHTML(problemId)}<br>
+          error: ${MathToolkit.escapeHTML(err && err.message ? err.message : String(err))}
+        </p>
+        <div class="nav-footer">
+          <button type="button" id="btn-prev" data-action="prev" ${stepNum === 1 ? 'disabled' : ''}>← Previous Step</button>
+          <button type="button" id="btn-next" class="btn-primary" data-action="next">${stepNum === totalSteps ? 'Finish Problem ✓' : 'Skip Ahead →'}</button>
+        </div>
+      </div>
+    `;
+  },
+
+  renderSummary(ctx, totalSteps) {
+    const { a, b } = ctx.params;
+    const { aDisp, bDisp, dotExpr, timesExpr, signA, signB, finalSignWord, absA, absB, productAbs, finalAns } = ctx.derived;
+    const summary = document.getElementById('summary-area');
+    summary.innerHTML = `
+      <div class="summary-card">
+        <h2>Well Done! You Completed All ${totalSteps} Steps</h2>
+        <p style="margin:0; color:var(--text-muted);">Both jobs—evaluating the dot multiplication and verifying closure in Z—are complete from start to finish.</p>
+
+        <table class="summary-table">
+          <tr><th>Question</th><td>Evaluate ${MathToolkit.escapeHTML(dotExpr)} and verify closure property of integers.</td></tr>
+          <tr><th>Dot → Times</th><td>${MathToolkit.escapeHTML(dotExpr)} = ${MathToolkit.escapeHTML(timesExpr)}</td></tr>
+          <tr><th>Sign Rule</th><td>${signA} × ${signB} = ${finalSignWord}</td></tr>
+          <tr><th>Plain Product</th><td>${absA} × ${absB} = ${productAbs}</td></tr>
+          <tr><th>Part A Answer</th><td>${MathToolkit.escapeHTML(dotExpr)} = [${finalAns}]</td></tr>
+          <tr><th>Closure Check (Z)</th><td>${MathToolkit.escapeHTML(aDisp)} ∈ Z, ${MathToolkit.escapeHTML(bDisp)} ∈ Z, ${finalAns} ∈ Z → Integer · Integer = Integer</td></tr>
+          <tr><th>Final Verdict</th><td>Closure property over multiplication of integers is True. Hence verified.</td></tr>
+        </table>
+
+        <div class="btn-group" style="justify-content:center; margin-top:16px;">
+          <button type="button" class="btn-primary" data-action="summary-new">Practice Another (New Numbers)</button>
+          <button type="button" data-action="summary-review">Review Steps Again</button>
+        </div>
+      </div>
+    `;
+  }
+});
+
+/* ================= [MODULE: GAME_CONTROLLER] ================= */
+class GameController {
+  constructor() {
+    this.registry = new StepRegistry([
+      new Step_ReadPrompt(),
+      new Step_DecodeDotSymbol(),
+      new Step_RewriteWithTimes(),
+      new Step_CheckSignA(),
+      new Step_CheckSignB(),
+      new Step_VerifyBracketRule(),
+      new Step_CompareSigns(),
+      new Step_LockSignRule(),
+      new Step_StripPlainA(),
+      new Step_StripPlainB(),
+      new Step_BuildTimesLadder(),
+      new Step_ComputePlainProduct(),
+      new Step_AttachFinalSign(),
+      new Step_BoxPartAAnswer(),
+      new Step_DefineClosureRule(),
+      new Step_WarmupNaturalSet(),
+      new Step_WarmupNaturalAddition(),
+      new Step_DefineIntegerSet(),
+      new Step_CheckInputsInZ(),
+      new Step_CheckAnswerInZ(),
+      new Step_VerifyClosureCondition(),
+      new Step_WriteFinalConclusion()
+    ]);
+
+    const savedStats = StorageService.loadStats(CONFIG.storageKey);
+    this.state = new StateManager(CONFIG.defaultMode, savedStats);
+  }
+
+  boot() {
+    this.bindGlobalEvents();
+    UIRenderer.renderStats(this.state.stats);
+    UIRenderer.renderModeButtons(this.state.mode);
+    this.startNewProblem();
+  }
+
+  startNewProblem() {
+    const pair = MathToolkit.generatePair();
+    const ctx = createProblemContext(pair, (key) => this.registry.getDisplayNumber(key));
+    this.state.startNewProblem(ctx);
+
+    const validationErrors = this.registry.validateAll(ctx, MathNotationRenderer);
+    if (validationErrors.length > 0 && typeof console !== 'undefined') {
+      console.warn('Step contract warnings:', validationErrors);
+    }
+
+    this.renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  renderAll() {
+    const total = this.registry.getTotalSteps();
+    UIRenderer.renderProblemBanner(this.state.ctx);
+    UIRenderer.renderProgress(this.state, total);
+    UIRenderer.renderAuditTrail(this.registry, this.state);
+    UIRenderer.renderSettingsDrawer(this.registry, this.state.drawerOpen);
+
+    const activeArea = document.getElementById('active-step-area');
+    const summaryArea = document.getElementById('summary-area');
+
+    if (this.state.completedProblem) {
+      activeArea.classList.add('hidden');
+      summaryArea.classList.remove('hidden');
+      UIRenderer.renderSummary(this.state.ctx, total);
+      return;
+    }
+
+    summaryArea.classList.add('hidden');
+    activeArea.classList.remove('hidden');
+    this.renderCurrentStep();
+  }
+
+  renderCurrentStep() {
+    const total = this.registry.getTotalSteps();
+    const stepNum = this.state.currentIndex + 1;
+    const step = this.registry.getAt(this.state.currentIndex);
+    try {
+      const vm = step.buildViewModel(this.state.ctx, MathNotationRenderer);
+      UIRenderer.renderActiveStep(vm, stepNum, total, this.state);
+    } catch (err) {
+      UIRenderer.renderStepErrorBoundary(step, stepNum, total, this.state.ctx.problemId, err);
+    }
+  }
+
+  handleNumericCheck() {
+    const step = this.registry.getAt(this.state.currentIndex);
+    const inp = document.getElementById('practice-input');
+    if (!step || !inp) return;
+    const raw = inp.value;
+    this.state.lastInputByKey[step.stepKey] = raw;
+
+    try {
+      const res = step.evaluate(raw, this.state.ctx);
+      this.state.feedbackByKey[step.stepKey] = { ok: res.ok, message: res.feedbackMessage };
+      if (res.ok) {
+        this.state.lastInputByKey[step.stepKey] = res.normalizedInput;
+        this.state.markSolved(step.stepKey);
+      }
+      this.renderCurrentStep();
+    } catch (err) {
+      UIRenderer.renderStepErrorBoundary(step, this.state.currentIndex + 1, this.registry.getTotalSteps(), this.state.ctx.problemId, err);
+    }
+  }
+
+  handleChoice(val) {
+    const step = this.registry.getAt(this.state.currentIndex);
+    if (!step) return;
+    this.state.lastChoiceByKey[step.stepKey] = val;
+
+    try {
+      const res = step.evaluate(val, this.state.ctx);
+      this.state.feedbackByKey[step.stepKey] = { ok: res.ok, message: res.feedbackMessage };
+      if (res.ok) {
+        this.state.markSolved(step.stepKey);
+      }
+      this.renderCurrentStep();
+    } catch (err) {
+      UIRenderer.renderStepErrorBoundary(step, this.state.currentIndex + 1, this.registry.getTotalSteps(), this.state.ctx.problemId, err);
+    }
+  }
+
+  handleNext() {
+    const total = this.registry.getTotalSteps();
+    const isLast = this.state.currentIndex === total - 1;
+    if (isLast) {
+      this.state.completeProblem();
+      StorageService.saveStats(CONFIG.storageKey, this.state.stats);
+      UIRenderer.renderStats(this.state.stats);
+      this.renderAll();
+      document.getElementById('summary-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      this.state.goNext(total);
+      this.renderAll();
+      document.getElementById('active-step-area').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  handlePrev() {
+    if (this.state.goPrev()) {
+      this.renderAll();
+    }
+  }
+
+  handleHint() {
+    const step = this.registry.getAt(this.state.currentIndex);
+    if (!step) return;
+    const hints = step.buildHints(this.state.ctx);
+    this.state.advanceHint(step.stepKey, hints.length);
+    this.renderCurrentStep();
+  }
+
+  handleToggleWhy() {
+    const step = this.registry.getAt(this.state.currentIndex);
+    if (!step) return;
+    this.state.toggleWhy(step.stepKey);
+    this.renderCurrentStep();
+  }
+
+  bindGlobalEvents() {
+    document.getElementById('btn-mode-guided').addEventListener('click', () => {
+      this.state.setMode('guided');
+      UIRenderer.renderModeButtons('guided');
+      this.renderAll();
+    });
+
+    document.getElementById('btn-mode-practice').addEventListener('click', () => {
+      this.state.setMode('practice');
+      UIRenderer.renderModeButtons('practice');
+      this.renderAll();
+    });
+
+    document.getElementById('btn-new-top').addEventListener('click', () => this.startNewProblem());
+
+    document.getElementById('btn-settings-toggle').addEventListener('click', () => {
+      this.state.drawerOpen = !this.state.drawerOpen;
+      UIRenderer.renderSettingsDrawer(this.registry, this.state.drawerOpen);
+    });
+
+    // Event delegation for active step card
+    document.getElementById('active-step-area').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn || btn.disabled) return;
+      const action = btn.getAttribute('data-action');
+      if (action === 'next') this.handleNext();
+      else if (action === 'prev') this.handlePrev();
+      else if (action === 'toggle-why') this.handleToggleWhy();
+      else if (action === 'next-hint') this.handleHint();
+      else if (action === 'check-num') this.handleNumericCheck();
+      else if (action === 'choose') this.handleChoice(btn.getAttribute('data-val'));
+    });
+
+    document.getElementById('active-step-area').addEventListener('input', (e) => {
+      if (e.target && e.target.id === 'practice-input') {
+        const step = this.registry.getAt(this.state.currentIndex);
+        if (step) this.state.lastInputByKey[step.stepKey] = e.target.value;
+      }
+    });
+
+    document.getElementById('active-step-area').addEventListener('keydown', (e) => {
+      if (e.target && e.target.id === 'practice-input' && e.key === 'Enter') {
+        e.preventDefault();
+        this.handleNumericCheck();
+      }
+    });
+
+    // Event delegation for summary card
+    document.getElementById('summary-area').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const action = btn.getAttribute('data-action');
+      if (action === 'summary-new') {
+        this.startNewProblem();
+      } else if (action === 'summary-review') {
+        this.state.completedProblem = false;
+        this.state.currentIndex = 0;
+        this.renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    // Keyboard shortcuts (ArrowLeft, ArrowRight, Enter outside inputs/buttons)
+    document.addEventListener('keydown', (e) => {
+      const tag = e.target && e.target.tagName ? e.target.tagName : '';
+      if (tag === 'INPUT' || this.state.completedProblem) return;
+      if (e.key === 'ArrowRight' || (e.key === 'Enter' && tag !== 'BUTTON')) {
+        const nextBtn = document.getElementById('btn-next');
+        if (nextBtn && !nextBtn.disabled) nextBtn.click();
+      } else if (e.key === 'ArrowLeft') {
+        const prevBtn = document.getElementById('btn-prev');
+        if (prevBtn && !prevBtn.disabled) prevBtn.click();
+      }
+    });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const app = new GameController();
+  app.boot();
+});
+</script>
+</body>
+</html>
