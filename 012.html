@@ -1,0 +1,4106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SI to km-kg-h Derived Unit Conversion Trainer</title>
+<style>
+  :root {
+    --bg: #FAF9F6;
+    --surface: #FFFFFF;
+    --text: #1E293B;
+    --text-muted: #475569;
+    --border: #CBD5E1;
+    --primary: #1D4ED8;
+    --primary-hover: #1E40AF;
+    --primary-soft: #EFF6FF;
+    --num1-bg: #DBEAFE;
+    --num1-text: #1E3A8A;
+    --num1-border: #93C5FD;
+    --num2-bg: #FEF3C7;
+    --num2-text: #78350F;
+    --num2-border: #FCD34D;
+    --sign-bg: #ECFDF5;
+    --sign-text: #065F46;
+    --sign-border: #6EE7B7;
+    --ans-bg: #F3E8FF;
+    --ans-text: #581C87;
+    --ans-border: #C4B5FD;
+    --danger-soft: #FFF1F2;
+    --danger-text: #881337;
+    --danger-border: #FECDD3;
+    --radius: 14px;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-math: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app-shell {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px 16px 48px 16px;
+  }
+
+  /* Header */
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .brand p {
+    margin: 2px 0 0 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .stats-pill-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Controls Strip */
+  .controls-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  button {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    min-height: 48px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  button:hover:not(:disabled) {
+    background: #F1F5F9;
+  }
+
+  button:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  button.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+  }
+
+  button.btn-primary:hover:not(:disabled) {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+  }
+
+  button.btn-sm {
+    min-height: 40px;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+  }
+
+  button.btn-toggle.active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  /* Teacher Settings Drawer */
+  .settings-drawer {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    font-size: 0.92rem;
+  }
+
+  .settings-drawer h3 {
+    margin: 0 0 8px 0;
+    font-size: 1rem;
+  }
+
+  .drawer-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 10px 0;
+    font-size: 0.86rem;
+  }
+
+  .drawer-table th,
+  .drawer-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+
+  .drawer-table th {
+    background: #F8FAFC;
+    color: var(--text-muted);
+    font-weight: 800;
+  }
+
+  .drawer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 8px;
+  }
+
+  .drawer-select {
+    min-height: 40px;
+    padding: 6px 10px;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 700;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: var(--text);
+  }
+
+  /* Progress Rail */
+  .progress-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  /* Problem Banner */
+  .problem-banner {
+    background: var(--surface);
+    border: 2px solid var(--text);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+
+  .problem-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .problem-statement {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* Color-Coded Tokens */
+  .tok {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 8px;
+    font-family: var(--font-math);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    border: 2px solid transparent;
+    line-height: 1.3;
+    vertical-align: middle;
+  }
+
+  .tok-a {
+    background: var(--num1-bg);
+    color: var(--num1-text);
+    border-color: var(--num1-border);
+  }
+
+  .tok-b {
+    background: var(--num2-bg);
+    color: var(--num2-text);
+    border-color: var(--num2-border);
+  }
+
+  .tok-sign {
+    background: var(--sign-bg);
+    color: var(--sign-text);
+    border-color: var(--sign-border);
+  }
+
+  .tok-ans {
+    background: var(--ans-bg);
+    color: var(--ans-text);
+    border-color: var(--ans-border);
+  }
+
+  .tok-op {
+    background: #F1F5F9;
+    color: #0F172A;
+    border-color: #CBD5E1;
+  }
+
+  /* Audit Trail (Solved So Far) */
+  .audit-trail {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .audit-heading {
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin: 4px 0 2px 2px;
+  }
+
+  .completed-step {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-left: 5px solid #94A3B8;
+    border-radius: 10px;
+    padding: 10px 14px;
+    opacity: 0.9;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+  }
+
+  .completed-step-title {
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .completed-step-result {
+    font-family: var(--font-math);
+    font-weight: 800;
+    color: var(--text);
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 0.9rem;
+  }
+
+  /* Active Step Card */
+  .step-card {
+    background: var(--surface);
+    border: 2px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    animation: gentleIn 0.2s ease;
+  }
+
+  @keyframes gentleIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .step-badge {
+    display: inline-block;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid #BFDBFE;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rule-chip {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #334155;
+    background: #F1F5F9;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .step-title {
+    margin: 4px 0 8px 0;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .what-we-do {
+    margin: 0 0 16px 0;
+    font-size: 1.05rem;
+    color: var(--text);
+    font-weight: 600;
+    background: #F8FAFC;
+    border-left: 4px solid var(--primary);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+  }
+
+  /* Visual Math Stage */
+  .math-stage {
+    background: #F8FAFC;
+    border: 2px dashed #CBD5E1;
+    border-radius: 12px;
+    padding: 18px 14px;
+    margin-bottom: 16px;
+    text-align: center;
+    overflow-x: auto;
+  }
+
+  .math-big {
+    font-family: var(--font-math);
+    font-size: 1.25rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  .sub-arrow {
+    font-size: 1.02rem;
+    color: var(--text-muted);
+    margin: 8px 0;
+    font-weight: 800;
+  }
+
+  /* Offline Stacked Fractions & Expression Chains */
+  .expr-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 8px 0;
+  }
+
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    font-family: var(--font-math);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 10px;
+    line-height: 1.35;
+  }
+
+  .frac-highlight-a {
+    background: var(--num1-bg);
+    border-color: var(--num1-border);
+  }
+
+  .frac-highlight-b {
+    background: var(--num2-bg);
+    border-color: var(--num2-border);
+  }
+
+  .frac-highlight-sign {
+    background: var(--sign-bg);
+    border-color: var(--sign-border);
+  }
+
+  .frac-num {
+    padding: 0 6px 3px 6px;
+    border-bottom: 2.5px solid var(--text);
+    width: 100%;
+    text-align: center;
+  }
+
+  .frac-den {
+    padding: 3px 6px 0 6px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .op-sym {
+    font-family: var(--font-math);
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: var(--text);
+  }
+
+  /* Cancellation Pills */
+  .cancel-tag {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 6px;
+    text-decoration: line-through;
+    text-decoration-thickness: 2.5px;
+    font-weight: 800;
+    margin: 0 2px;
+  }
+
+  .cancel-m {
+    background: var(--num1-bg);
+    color: var(--num1-text);
+    text-decoration-color: #1D4ED8;
+  }
+
+  .cancel-s {
+    background: var(--num2-bg);
+    color: var(--num2-text);
+    text-decoration-color: #B45309;
+  }
+
+  .cancel-min {
+    background: var(--danger-soft);
+    color: var(--danger-text);
+    text-decoration-color: #BE123C;
+  }
+
+  .keep-unit {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--sign-bg);
+    color: var(--sign-text);
+    border: 2px solid var(--sign-border);
+    font-weight: 900;
+    margin: 0 2px;
+  }
+
+  /* Note Callout & Comparison Tables */
+  .note-callout {
+    background: #FFFFFF;
+    border: 2px solid var(--sign-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 6px auto;
+    max-width: 600px;
+    text-align: left;
+  }
+
+  .note-tag {
+    display: inline-block;
+    background: var(--sign-bg);
+    color: var(--sign-text);
+    border: 1px solid var(--sign-border);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+
+  .note-text {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .info-table {
+    width: 100%;
+    max-width: 580px;
+    margin: 8px auto 0 auto;
+    border-collapse: collapse;
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 0.96rem;
+  }
+
+  .info-table th,
+  .info-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    font-weight: 700;
+  }
+
+  .info-table th {
+    background: #F1F5F9;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .info-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* Vertical Multiplication Column */
+  .vert-mult {
+    display: inline-grid;
+    grid-template-columns: 32px auto;
+    justify-content: center;
+    font-family: var(--font-math);
+    font-size: 1.55rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 22px;
+    margin: 6px auto;
+    text-align: right;
+  }
+
+  .vert-mult .vm-row-op {
+    border-bottom: 3px solid var(--text);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+
+  .vert-mult .vm-partial {
+    font-size: 1.3rem;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+
+  .vert-mult .vm-ans {
+    color: var(--primary);
+    padding-top: 2px;
+  }
+
+  /* Decimal Hop Strip */
+  .hop-box {
+    display: inline-block;
+    background: #FFFFFF;
+    border: 2px solid var(--ans-border);
+    border-radius: 12px;
+    padding: 12px 18px;
+    margin: 8px auto;
+    font-family: var(--font-math);
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+
+  /* Boxed Final Answer */
+  .boxed-answer {
+    display: inline-block;
+    border: 3px solid var(--text);
+    background: var(--ans-bg);
+    color: var(--ans-text);
+    font-family: var(--font-math);
+    font-size: 1.55rem;
+    font-weight: 900;
+    padding: 6px 16px;
+    border-radius: 8px;
+    margin: 4px;
+  }
+
+  /* Active Recall Input Zone */
+  .checkpoint-box {
+    background: #FFFBEB;
+    border: 2px solid #FCD34D;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+
+  .checkpoint-q {
+    font-weight: 800;
+    margin: 0 0 10px 0;
+    color: #78350F;
+    font-size: 1rem;
+  }
+
+  .choice-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .choice-btn {
+    flex: 1 1 150px;
+    background: #FFFFFF;
+    border: 2px solid #CBD5E1;
+    color: var(--text);
+    font-family: var(--font-math);
+    font-weight: 800;
+    font-size: 0.96rem;
+    line-height: 1.35;
+    padding: 10px 12px;
+  }
+
+  .choice-btn.correct {
+    background: var(--sign-bg);
+    border-color: #10B981;
+    color: var(--sign-text);
+  }
+
+  .choice-btn.wrong {
+    background: var(--danger-soft);
+    border-color: var(--danger-border);
+    color: var(--danger-text);
+  }
+
+  .input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .ans-input {
+    width: 190px;
+    min-height: 48px;
+    font-family: var(--font-math);
+    font-size: 1.2rem;
+    font-weight: 800;
+    padding: 8px 12px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    text-align: center;
+    background: #FFFFFF;
+    color: var(--text);
+  }
+
+  .ans-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #BFDBFE;
+  }
+
+  .feedback-msg {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .feedback-ok {
+    background: var(--sign-bg);
+    color: var(--sign-text);
+    border: 1px solid var(--sign-border);
+  }
+
+  .feedback-hint {
+    background: var(--danger-soft);
+    color: var(--danger-text);
+    border: 1px solid var(--danger-border);
+  }
+
+  /* Collapsible Why & Cumulative IBQ Hint Trail */
+  .helper-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .info-panel {
+    background: #F1F5F9;
+    border-left: 4px solid #64748B;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .hint-panel {
+    background: #FEF3C7;
+    border-left: 4px solid #D97706;
+    border-radius: 0 8px 8px 0;
+    padding: 12px 14px;
+    font-size: 0.95rem;
+    color: #78350F;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hint-item {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid #FDE68A;
+    border-radius: 8px;
+    padding: 9px 12px;
+  }
+
+  .hint-item-latest {
+    background: #FFFFFF;
+    border: 2px solid #D97706;
+    box-shadow: 0 2px 6px rgba(180, 83, 9, 0.08);
+  }
+
+  .hint-meta {
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #92400E;
+    margin-bottom: 4px;
+  }
+
+  .hint-q {
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .hint-a {
+    color: #334155;
+    padding-left: 12px;
+    border-left: 3px solid #F59E0B;
+    font-weight: 600;
+  }
+
+  /* Navigation Footer */
+  .nav-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .nav-footer button {
+    min-width: 140px;
+  }
+
+  /* Summary Card */
+  .summary-card {
+    background: var(--surface);
+    border: 2px solid #10B981;
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    text-align: center;
+    margin-top: 12px;
+    animation: gentleIn 0.25s ease;
+  }
+
+  .summary-card h2 {
+    margin: 0 0 6px 0;
+    color: #065F46;
+    font-size: 1.45rem;
+  }
+
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    text-align: left;
+    font-size: 0.94rem;
+  }
+
+  .summary-table th,
+  .summary-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .summary-table th {
+    background: #F8FAFC;
+    color: var(--text-muted);
+    font-weight: 800;
+    width: 35%;
+  }
+
+  .summary-table td {
+    font-family: var(--font-math);
+    font-weight: 700;
+  }
+
+  /* Error Boundary Fallback */
+  .error-boundary-card {
+    background: var(--danger-soft);
+    border: 2px solid var(--danger-border);
+    border-radius: var(--radius);
+    padding: 18px;
+    color: var(--danger-text);
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .app-shell { padding: 12px 10px 40px 10px; }
+    .step-card { padding: 14px; }
+    .problem-statement { font-size: 1.15rem; }
+    .math-big { font-size: 1.08rem; }
+    .nav-footer button { flex: 1 1 45%; min-width: 0; }
+    .frac { padding: 5px 7px; font-size: 0.92rem; }
+    .boxed-answer { font-size: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <header class="top-bar">
+    <div class="brand">
+      <h1>SI → km-kg-h Unit Conversion Trainer</h1>
+      <p>Unit factor method, one tiny micro-step at a time. No timers.</p>
+    </div>
+    <div class="stats-pill-row">
+      <div class="stat-pill" id="stat-completed">Completed: 0</div>
+      <div class="stat-pill" id="stat-streak">Streak: 0</div>
+    </div>
+  </header>
+
+  <div class="controls-strip">
+    <div class="btn-group">
+      <button type="button" id="btn-mode-guided" class="btn-sm btn-toggle active">Guided Walkthrough</button>
+      <button type="button" id="btn-mode-practice" class="btn-sm btn-toggle">Active Recall</button>
+    </div>
+    <div class="btn-group">
+      <button type="button" id="btn-settings-toggle" class="btn-sm">Teacher Info</button>
+      <button type="button" id="btn-new-top" class="btn-sm btn-primary">New Numbers</button>
+    </div>
+  </div>
+
+  <div id="settings-drawer" class="settings-drawer hidden" data-region="settings-drawer"></div>
+
+  <div class="progress-card">
+    <div class="progress-meta">
+      <span id="progress-text">Step 1 of 18</span>
+      <span id="progress-pct">6%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <section class="problem-banner" id="problem-banner" aria-label="Current Problem">
+    <div class="problem-label">Your Question</div>
+    <div class="problem-statement" id="problem-statement">Loading...</div>
+  </section>
+
+  <section id="audit-trail" class="audit-trail hidden" data-region="audit-trail" aria-label="Completed steps so far">
+    <div class="audit-heading">Solved So Far (Keep Checking Your Path)</div>
+    <div id="audit-list"></div>
+  </section>
+
+  <main id="active-step-area"></main>
+
+  <section id="summary-area" class="hidden" data-region="summary-card"></section>
+</div>
+
+<script>
+/* =====================================================================
+ * [MODULE: STEP MANIFEST]
+ * (1 Class = 1 Atomic Micro-Step | Permanently keyed by stepKey)
+ * ---------------------------------------------------------------------
+ * 01 | read_question         | Step_01_ReadQuestion         | reads: params, derived.unit
+ * 02 | unpack_base_units     | Step_02_UnpackBaseUnits      | reads: params, derived.siParts
+ * 03 | expand_powers         | Step_03_ExpandPowers         | reads: params, derived.expanded
+ * 04 | audit_base_units      | Step_04_AuditBaseUnits       | reads: derived.unitAudit
+ * 05 | recall_facts          | Step_05_RecallFacts          | reads: derived.unitAudit
+ * 06 | understand_uf         | Step_06_UnderstandUnitFactor | reads: derived.ufRuleExample
+ * 07 | build_length_factors  | Step_07_BuildLengthFactors   | reads: derived.lengthFactors
+ * 08 | build_time_factors    | Step_08_BuildTimeFactors     | reads: derived.timeFactors
+ * 09 | assemble_expression   | Step_09_AssembleExpression   | reads: derived.allFactors
+ * 10 | cancel_units          | Step_10_CancelUnits          | reads: derived.cancellations
+ * 11 | separate_numbers      | Step_11_SeparateNumbers      | reads: derived.numFactors
+ * 12 | split_powers_top      | Step_12_SplitPowersTop       | reads: derived.topPowerSplit
+ * 13 | denom_power_ten       | Step_13_DenomPowerTen        | reads: derived.botPow10
+ * 14 | negative_exponent_law | Step_14_NegativeExponentLaw  | reads: derived.topPow10, botPow10
+ * 15 | multiply_core_digits  | Step_15_MultiplyCoreDigits   | reads: derived.coreProduct
+ * 16 | combine_powers_ten    | Step_16_CombinePowersTen     | reads: derived.netPow10
+ * 17 | apply_net_power       | Step_17_ApplyNetPower        | reads: derived.finalStr
+ * 18 | final_answer_check    | Step_18_FinalAnswerCheck     | reads: params, derived.finalStr
+ * ===================================================================== */
+
+/* ================= [MODULE: CONFIG] ================= */
+const CONFIG = (() => {
+  const deepFreeze = (obj) => {
+    if (obj && typeof obj === 'object' && !Object.isFrozen(obj)) {
+      Object.freeze(obj);
+      Object.keys(obj).forEach((k) => deepFreeze(obj[k]));
+    }
+    return obj;
+  };
+
+  return deepFreeze({
+    topicTitle: 'SI to Kilometre-Kilogram-Hour Derived Unit Conversion',
+    defaultMode: 'guided', // 'guided' or 'practice'
+    storageKey: 'offline_si_to_kmkgh_trainer_v1',
+    maxSamplingAttempts: 500,
+    // Each derived unit lists its base SI exponents {kg, m, s} and realistic possible value range
+    derivedUnits: [
+      {
+        id: 'acceleration',
+        name: 'acceleration',
+        displayName: 'Acceleration',
+        siSymbolPlain: 'm/s²',
+        siSymbolHTML: 'm/s<sup>2</sup>',
+        namedAlias: null,
+        targetSymbolPlain: 'km/h²',
+        targetSymbolHTML: 'km/h<sup>2</sup>',
+        exponents: { kg: 0, m: 1, s: -2 },
+        valueSpec: { type: 'range', min: 2, max: 20, step: 1 },
+        pdfDefaultValue: 10,
+        intuition: 'An hour has 3,600 seconds and time is squared, so acceleration in km/h² is a much larger number than in m/s².'
+      },
+      {
+        id: 'speed',
+        name: 'speed',
+        displayName: 'Speed',
+        siSymbolPlain: 'm/s',
+        siSymbolHTML: 'm/s',
+        namedAlias: null,
+        targetSymbolPlain: 'km/h',
+        targetSymbolHTML: 'km/h',
+        exponents: { kg: 0, m: 1, s: -1 },
+        valueSpec: { type: 'range', min: 2, max: 30, step: 1 },
+        pdfDefaultValue: 10,
+        intuition: 'Moving in 1 whole hour covers 3.6 times the numeric value of metres covered in 1 second, so the km/h number is larger.'
+      },
+      {
+        id: 'force',
+        name: 'force',
+        displayName: 'Force (Newton)',
+        siSymbolPlain: 'N (kg·m/s²)',
+        siSymbolHTML: 'N <span style="font-size:0.85em;">(kg·m/s<sup>2</sup>)</span>',
+        namedAlias: { symbol: 'N', fullName: 'Newton', baseHTML: 'kg·m/s<sup>2</sup>', basePlain: 'kg·m/s²' },
+        targetSymbolPlain: 'kg·km/h²',
+        targetSymbolHTML: 'kg·km/h<sup>2</sup>',
+        exponents: { kg: 1, m: 1, s: -2 },
+        valueSpec: { type: 'range', min: 2, max: 20, step: 1 },
+        pdfDefaultValue: 10,
+        intuition: 'Kilogram stays unchanged, while m/s² grows by 12,960, so force in kg·km/h² becomes a much larger number.'
+      },
+      {
+        id: 'momentum',
+        name: 'momentum',
+        displayName: 'Momentum',
+        siSymbolPlain: 'kg·m/s',
+        siSymbolHTML: 'kg·m/s',
+        namedAlias: null,
+        targetSymbolPlain: 'kg·km/h',
+        targetSymbolHTML: 'kg·km/h',
+        exponents: { kg: 1, m: 1, s: -1 },
+        valueSpec: { type: 'range', min: 2, max: 35, step: 1 },
+        pdfDefaultValue: 15,
+        intuition: 'Kilogram stays unchanged, and m/s scales by 3.6, so momentum in kg·km/h is 3.6 times the SI number.'
+      },
+      {
+        id: 'area',
+        name: 'area',
+        displayName: 'Area',
+        siSymbolPlain: 'm²',
+        siSymbolHTML: 'm<sup>2</sup>',
+        namedAlias: null,
+        targetSymbolPlain: 'km²',
+        targetSymbolHTML: 'km<sup>2</sup>',
+        exponents: { kg: 0, m: 2, s: 0 },
+        valueSpec: {
+          type: 'list',
+          values: [50000, 100000, 150000, 200000, 250000, 400000, 500000, 750000, 1000000, 1500000, 2000000, 2500000, 3000000, 4000000, 5000000]
+        },
+        pdfDefaultValue: 250000,
+        intuition: 'One square kilometre holds 1,000,000 square metres, so converting m² to km² makes the number much smaller.'
+      },
+      {
+        id: 'energy',
+        name: 'work / energy',
+        displayName: 'Work / Energy (Joule)',
+        siSymbolPlain: 'J (kg·m²/s²)',
+        siSymbolHTML: 'J <span style="font-size:0.85em;">(kg·m<sup>2</sup>/s<sup>2</sup>)</span>',
+        namedAlias: { symbol: 'J', fullName: 'Joule', baseHTML: 'kg·m<sup>2</sup>/s<sup>2</sup>', basePlain: 'kg·m²/s²' },
+        targetSymbolPlain: 'kg·km²/h²',
+        targetSymbolHTML: 'kg·km<sup>2</sup>/h<sup>2</sup>',
+        exponents: { kg: 1, m: 2, s: -2 },
+        valueSpec: {
+          type: 'list',
+          values: [5, 10, 15, 20, 25, 30, 40, 50, 75, 100]
+        },
+        pdfDefaultValue: 10,
+        intuition: 'Here 3,600² is 12.96 times larger than 1,000², so the energy number increases by a factor of 12.96.'
+      },
+      {
+        id: 'linear_density',
+        name: 'linear mass density',
+        displayName: 'Linear Mass Density',
+        siSymbolPlain: 'kg/m',
+        siSymbolHTML: 'kg/m',
+        namedAlias: null,
+        targetSymbolPlain: 'kg/km',
+        targetSymbolHTML: 'kg/km',
+        exponents: { kg: 1, m: -1, s: 0 },
+        valueSpec: { type: 'range', min: 2, max: 45, step: 1 },
+        pdfDefaultValue: 8,
+        intuition: 'One whole kilometre of cable is 1,000 times longer than 1 metre, so its mass per kilometre is 1,000 times larger.'
+      }
+    ]
+  });
+})();
+
+/* ================= [MODULE: MATH TOOLKIT] ================= */
+const MathToolkit = (() => {
+  function splitPowerOf10(n) {
+    let core = Math.abs(Math.trunc(n));
+    let power = 0;
+    while (core > 0 && core % 10 === 0) {
+      core = core / 10;
+      power += 1;
+    }
+    return { core, power };
+  }
+
+  function exactDecimalShift(intVal, exp10) {
+    const baseStr = String(Math.abs(Math.trunc(intVal)));
+    if (exp10 === 0) return baseStr;
+    if (exp10 > 0) return baseStr + '0'.repeat(exp10);
+
+    const shift = -exp10;
+    let padded = baseStr;
+    if (padded.length <= shift) {
+      padded = '0'.repeat(shift - padded.length + 1) + padded;
+    }
+    const splitPos = padded.length - shift;
+    const intPart = padded.slice(0, splitPos);
+    const fracPart = padded.slice(splitPos).replace(/0+$/, '');
+    return fracPart.length > 0 ? `${intPart}.${fracPart}` : intPart;
+  }
+
+  function formatWithCommas(numStr) {
+    const parts = String(numStr).split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+  }
+
+  function formatSignedExp(n) {
+    return n < 0 ? `−${Math.abs(n)}` : `${n}`;
+  }
+
+  function parseCleanNumber(raw) {
+    if (typeof raw === 'number') return Number.isFinite(raw) ? raw : NaN;
+    const cleaned = String(raw).trim().replace(/,/g, '').replace(/\s+/g, '').replace(/−/g, '-');
+    if (cleaned === '' || !/^[+-]?(\d+\.?\d*|\.\d+)$/.test(cleaned)) return NaN;
+    const val = Number(cleaned);
+    if (!Number.isFinite(val)) return NaN;
+    return Object.is(val, -0) ? 0 : val;
+  }
+
+  function getValuePool(unitDef) {
+    const spec = unitDef.valueSpec;
+    if (spec.type === 'list') return [...spec.values];
+    const list = [];
+    for (let v = spec.min; v <= spec.max; v += spec.step) {
+      if (v > 0) list.push(v);
+    }
+    return list;
+  }
+
+  function sampleProblem(forcedUnitId = null, forcedValue = null) {
+    const units = CONFIG.derivedUnits;
+    for (let attempt = 0; attempt < CONFIG.maxSamplingAttempts; attempt++) {
+      const unitDef = forcedUnitId
+        ? units.find((u) => u.id === forcedUnitId) || units[0]
+        : units[Math.floor(Math.random() * units.length)];
+      const pool = getValuePool(unitDef);
+      const val = forcedValue !== null
+        ? forcedValue
+        : pool[Math.floor(Math.random() * pool.length)];
+
+      if (Number.isFinite(val) && val > 0) {
+        return { unitDef, value: val };
+      }
+    }
+    return { unitDef: units[0], value: 10 };
+  }
+
+  function buildTwoDigitColumnData(a, b) {
+    // Clean breakdown for column multiplication (e.g., 36 * 36 or vCore * 36)
+    const ones = b % 10;
+    const tens = Math.floor(b / 10);
+    return {
+      top: a,
+      bottom: b,
+      partialOnes: a * ones,
+      partialTensShifted: a * tens * 10,
+      product: a * b
+    };
+  }
+
+  return Object.freeze({
+    splitPowerOf10,
+    exactDecimalShift,
+    formatWithCommas,
+    formatSignedExp,
+    parseCleanNumber,
+    getValuePool,
+    sampleProblem,
+    buildTwoDigitColumnData
+  });
+})();
+
+/* ================= [MODULE: PROBLEM CONTEXT] ================= */
+const ProblemContextFactory = (() => {
+  function deepFreeze(obj) {
+    if (obj && typeof obj === 'object' && !Object.isFrozen(obj)) {
+      Object.freeze(obj);
+      Object.keys(obj).forEach((k) => {
+        if (typeof obj[k] !== 'function') deepFreeze(obj[k]);
+      });
+    }
+    return obj;
+  }
+
+  function create(unitDef, value, getDisplayNumberFn) {
+    const { kg, m, s } = unitDef.exponents;
+    const mAbs = Math.abs(m);
+    const sAbs = Math.abs(s);
+    const mInTop = m > 0;
+    const mInBot = m < 0;
+    const hasKg = kg > 0;
+    const hasM = m !== 0;
+    const hasS = s !== 0;
+
+    // Build compact & expanded numerator/denominator unit arrays
+    const compactTopUnits = [];
+    const compactBotUnits = [];
+    if (kg === 1) compactTopUnits.push({ sym: 'kg', pow: 1 });
+    if (m > 0) compactTopUnits.push({ sym: 'm', pow: m });
+    if (m < 0) compactBotUnits.push({ sym: 'm', pow: mAbs });
+    if (s < 0) compactBotUnits.push({ sym: 's', pow: sAbs });
+
+    const expandedTopUnits = [];
+    const expandedBotUnits = [];
+    if (kg === 1) expandedTopUnits.push('kg');
+    if (m > 0) { for (let i = 0; i < mAbs; i++) expandedTopUnits.push('m'); }
+    if (m < 0) { for (let i = 0; i < mAbs; i++) expandedBotUnits.push('m'); }
+    if (s < 0) { for (let i = 0; i < sAbs; i++) expandedBotUnits.push('s'); }
+
+    const targetExpandedTop = [];
+    const targetExpandedBot = [];
+    if (kg === 1) targetExpandedTop.push('kg');
+    if (m > 0) { for (let i = 0; i < mAbs; i++) targetExpandedTop.push('km'); }
+    if (m < 0) { for (let i = 0; i < mAbs; i++) targetExpandedBot.push('km'); }
+    if (s < 0) { for (let i = 0; i < sAbs; i++) targetExpandedBot.push('h'); }
+
+    // Unit Factors
+    const lengthFactors = [];
+    if (mInTop) {
+      for (let i = 0; i < mAbs; i++) {
+        lengthFactors.push({ numVal: 1, numUnit: 'km', denVal: 1000, denUnit: 'm', kind: 'length' });
+      }
+    } else if (mInBot) {
+      for (let i = 0; i < mAbs; i++) {
+        lengthFactors.push({ numVal: 1000, numUnit: 'm', denVal: 1, denUnit: 'km', kind: 'length' });
+      }
+    }
+
+    const timeFactors = [];
+    for (let i = 0; i < sAbs; i++) {
+      timeFactors.push({ numVal: 60, numUnit: 's', denVal: 1, denUnit: 'min', kind: 'time', pairIndex: i + 1 });
+      timeFactors.push({ numVal: 60, numUnit: 'min', denVal: 1, denUnit: 'h', kind: 'time', pairIndex: i + 1 });
+    }
+
+    const allUnitFactors = [...lengthFactors, ...timeFactors];
+
+    // Numeric parts
+    const topNumericRaw = [value, ...allUnitFactors.map((f) => f.numVal)];
+    const botNumericRaw = [1, ...allUnitFactors.map((f) => f.denVal)];
+
+    const topNonOne = topNumericRaw.filter((n) => n !== 1);
+    const botNonOne = botNumericRaw.filter((n) => n !== 1);
+
+    // Powers of 10 decomposition
+    const valSplit = MathToolkit.splitPowerOf10(value);
+    const numSixCount = 2 * sAbs; // 0, 2, or 4
+    const timeSixProduct = Math.pow(6, numSixCount); // 1, 36, or 1296
+    const numLengthPow10 = mInBot ? 3 * mAbs : 0;
+    const numTimePow10 = numSixCount; // each 60 contributes 10^1
+    const topPow10 = valSplit.power + numLengthPow10 + numTimePow10;
+    const botPow10 = mInTop ? 3 * mAbs : 0;
+    const netPow10 = topPow10 - botPow10;
+
+    const coreProduct = valSplit.core * timeSixProduct;
+    const finalStr = MathToolkit.exactDecimalShift(coreProduct, netPow10);
+    const finalDisplay = MathToolkit.formatWithCommas(finalStr);
+    const finalNumeric = Number(finalStr);
+
+    // Build top factor breakdown for Step 12
+    const topSplitItems = [
+      { raw: value, core: valSplit.core, pow: valSplit.power, role: 'starting number' }
+    ];
+    if (mInBot) {
+      for (let i = 0; i < mAbs; i++) {
+        topSplitItems.push({ raw: 1000, core: 1, pow: 3, role: 'from 1000 m / 1 km' });
+      }
+    }
+    for (let i = 0; i < numSixCount; i++) {
+      topSplitItems.push({ raw: 60, core: 6, pow: 1, role: 'from time unit factor' });
+    }
+
+    // Core non-10 factors list (ignoring 1 unless all are 1)
+    const coreFactors = [];
+    if (valSplit.core !== 1) coreFactors.push(valSplit.core);
+    for (let i = 0; i < numSixCount; i++) coreFactors.push(6);
+    if (coreFactors.length === 0) coreFactors.push(1);
+
+    const problemId = `unit=${unitDef.id}|val=${value}|v=1`;
+    const invariants = {
+      positiveValue: value > 0,
+      finiteFinal: Number.isFinite(finalNumeric) && finalNumeric > 0,
+      exactMatch: Math.abs(finalNumeric - (value * Math.pow(1000, -m) * Math.pow(3600, -s))) / finalNumeric < 1e-12
+    };
+
+    const ctx = {
+      problemId,
+      params: { unitDef, value },
+      derived: {
+        kg, m, s, mAbs, sAbs, mInTop, mInBot, hasKg, hasM, hasS,
+        compactTopUnits, compactBotUnits,
+        expandedTopUnits, expandedBotUnits,
+        targetExpandedTop, targetExpandedBot,
+        lengthFactors, timeFactors, allUnitFactors,
+        topNumericRaw, botNumericRaw, topNonOne, botNonOne,
+        valSplit, numSixCount, timeSixProduct,
+        numLengthPow10, numTimePow10,
+        topPow10, botPow10, netPow10,
+        topSplitItems, coreFactors, coreProduct,
+        finalStr, finalDisplay, finalNumeric
+      },
+      invariants,
+      getDisplayNumber: getDisplayNumberFn
+    };
+
+    return deepFreeze(ctx);
+  }
+
+  return Object.freeze({ create });
+})();
+
+/* ================= [MODULE: MATH NOTATION RENDERER] ================= */
+const MathNotationRenderer = (() => {
+  function tok(text, kind = 'op') {
+    return `<span class="tok tok-${kind}">${text}</span>`;
+  }
+
+  function frac(numHTML, denHTML, highlight = '') {
+    const cls = highlight ? ` frac-highlight-${highlight}` : '';
+    return `<span class="frac${cls}"><span class="frac-num">${numHTML}</span><span class="frac-den">${denHTML}</span></span>`;
+  }
+
+  function pow10(exp) {
+    return `10<sup>${exp < 0 ? `−${Math.abs(exp)}` : exp}</sup>`;
+  }
+
+  function formatCompactUnitListHTML(list) {
+    if (list.length === 0) return '1';
+    return list.map((u) => (u.pow > 1 ? `${u.sym}<sup>${u.pow}</sup>` : u.sym)).join(' · ');
+  }
+
+  function formatExpandedListHTML(list, prefixVal = null) {
+    const parts = [];
+    if (prefixVal !== null) parts.push(`<strong>${prefixVal}</strong>`);
+    if (list.length === 0) {
+      if (prefixVal === null) parts.push('1');
+    } else {
+      parts.push(list.join(' × '));
+    }
+    return parts.join(' ');
+  }
+
+  function formatExpandedPlain(list) {
+    return list.length === 0 ? '1' : list.join(' × ');
+  }
+
+  function renderUnitFactorHTML(f) {
+    const hl = f.kind === 'length' ? 'a' : 'b';
+    return frac(`${f.numVal} ${f.numUnit}`, `${f.denVal} ${f.denUnit}`, hl);
+  }
+
+  function renderUnitFactorPlain(f) {
+    return `(${f.numVal} ${f.numUnit}) / (${f.denVal} ${f.denUnit})`;
+  }
+
+  function renderVerticalMult(a, b) {
+    const data = MathToolkit.buildTwoDigitColumnData(a, b);
+    if (b >= 10 && b <= 99) {
+      return `
+        <div class="vert-mult" aria-label="${a} times ${b} equals ${data.product}">
+          <div class="vm-row-op" style="text-align:left;">×</div>
+          <div class="vm-row-op"><span style="color:var(--num1-text)">${a}</span><br><span style="color:var(--num2-text)">${b}</span></div>
+          <div class="vm-partial">+</div>
+          <div class="vm-partial">${data.partialOnes}<br>${data.partialTensShifted}</div>
+          <div></div>
+          <div class="vm-ans">${data.product}</div>
+        </div>
+      `;
+    }
+    return `
+      <div class="vert-mult" aria-label="${a} times ${b} equals ${a * b}">
+        <div class="vm-row-op" style="text-align:left;">×</div>
+        <div class="vm-row-op"><span style="color:var(--num1-text)">${a}</span><br><span style="color:var(--num2-text)">${b}</span></div>
+        <div></div>
+        <div class="vm-ans">${a * b}</div>
+      </div>
+    `;
+  }
+
+  return Object.freeze({
+    tok,
+    frac,
+    pow10,
+    formatCompactUnitListHTML,
+    formatExpandedListHTML,
+    formatExpandedPlain,
+    renderUnitFactorHTML,
+    renderUnitFactorPlain,
+    renderVerticalMult
+  });
+})();
+
+/* ================= [MODULE: CHECKPOINT VALIDATOR] ================= */
+const CheckpointValidator = (() => {
+  function evaluate(cp, rawInput) {
+    if (cp.type === 'choice') {
+      const val = String(rawInput);
+      if (val === String(cp.correctValue)) {
+        return { ok: true, normalizedInput: val, feedbackCode: 'OK', feedbackMessage: 'Correct! Click Next Step when you are ready.' };
+      }
+      const msg = (cp.misconceptions && cp.misconceptions[val]) || 'Not quite yet. Look closely at the visual box above or open a Hint.';
+      return { ok: false, normalizedInput: val, feedbackCode: 'WRONG_CHOICE', feedbackMessage: msg };
+    }
+
+    // Numeric (integer or terminating decimal)
+    const parsed = MathToolkit.parseCleanNumber(rawInput);
+    if (Number.isNaN(parsed)) {
+      return { ok: false, normalizedInput: '', feedbackCode: 'INVALID_NUM', feedbackMessage: 'Please type a valid number (digits, optional minus sign or decimal point).' };
+    }
+
+    const expected = Number(cp.correctValue);
+    const tol = cp.tolerance !== undefined ? cp.tolerance : 1e-9;
+    if (Math.abs(parsed - expected) <= tol) {
+      return { ok: true, normalizedInput: String(parsed), feedbackCode: 'OK', feedbackMessage: `Spot on! ${MathToolkit.formatWithCommas(String(parsed))} is right. Click Next Step to continue.` };
+    }
+
+    // Check exact misconception keys first
+    if (cp.misconceptions) {
+      const keyExact = String(parsed);
+      if (cp.misconceptions[keyExact]) {
+        return { ok: false, normalizedInput: keyExact, feedbackCode: 'MISCONCEPTION', feedbackMessage: cp.misconceptions[keyExact] };
+      }
+      for (const [k, msg] of Object.entries(cp.misconceptions)) {
+        const kn = Number(k);
+        if (Number.isFinite(kn) && Math.abs(parsed - kn) <= 1e-9) {
+          return { ok: false, normalizedInput: keyExact, feedbackCode: 'MISCONCEPTION', feedbackMessage: msg };
+        }
+      }
+    }
+
+    return { ok: false, normalizedInput: String(parsed), feedbackCode: 'WRONG_NUM', feedbackMessage: 'Good try! Check the math stage above or open a step-by-step Hint.' };
+  }
+
+  return Object.freeze({ evaluate });
+})();
+
+/* ================= [MODULE: HINT ENGINE] ================= */
+const HintEngine = (() => {
+  function renderTrailHTML(hints, revealedCount) {
+    if (revealedCount <= 0 || !hints || hints.length === 0) return '';
+    const total = hints.length;
+    const count = Math.min(revealedCount, total);
+    const items = [];
+    for (let i = 0; i < count; i++) {
+      const h = hints[i];
+      const isLatest = i === count - 1;
+      items.push(`
+        <div class="hint-item ${isLatest ? 'hint-item-latest' : ''}">
+          <div class="hint-meta">Hint ${i + 1} of ${total} · ${h.tag}</div>
+          <div class="hint-q">Q: ${h.q}</div>
+          <div class="hint-a">A: ${h.a}</div>
+        </div>
+      `);
+    }
+    return `<div class="hint-panel" data-region="hint-panel">${items.join('')}</div>`;
+  }
+
+  return Object.freeze({ renderTrailHTML });
+})();
+
+/* ================= [MODULE: BASE MATH STEP] ================= */
+class BaseMathStep {
+  constructor({ stepKey, version = '1.0.0', ruleName, title, readOnlyDependencies = [] }) {
+    this.stepKey = stepKey;
+    this.version = version;
+    this.ruleName = ruleName;
+    this.title = title;
+    this.readOnlyDependencies = Object.freeze([...readOnlyDependencies]);
+  }
+
+  buildWhatWeDo(ctx) { throw new Error(`buildWhatWeDo missing in ${this.stepKey}`); }
+  buildVisualHTML(ctx, ui) { throw new Error(`buildVisualHTML missing in ${this.stepKey}`); }
+  buildSummaryResult(ctx) { throw new Error(`buildSummaryResult missing in ${this.stepKey}`); }
+  buildWhyItWorks(ctx) { throw new Error(`buildWhyItWorks missing in ${this.stepKey}`); }
+  buildCheckpoint(ctx) { throw new Error(`buildCheckpoint missing in ${this.stepKey}`); }
+  buildHints(ctx) { throw new Error(`buildHints missing in ${this.stepKey}`); }
+
+  evaluate(rawInput, ctx) {
+    const cp = this.buildCheckpoint(ctx);
+    return CheckpointValidator.evaluate(cp, rawInput);
+  }
+
+  buildViewModel(ctx, ui) {
+    const checkpoint = this.buildCheckpoint(ctx);
+    const hints = this.buildHints(ctx);
+    const vm = {
+      stepKey: this.stepKey,
+      version: this.version,
+      ruleName: this.ruleName,
+      title: this.title,
+      whatWeDo: this.buildWhatWeDo(ctx),
+      visualHTML: this.buildVisualHTML(ctx, ui),
+      summaryResult: this.buildSummaryResult(ctx),
+      whyItWorks: this.buildWhyItWorks(ctx),
+      checkpoint: { ...checkpoint, hints }
+    };
+    this.assertValidContract(vm);
+    return vm;
+  }
+
+  assertValidContract(vm) {
+    if (!vm.stepKey || !vm.title || !vm.whatWeDo || !vm.visualHTML) {
+      throw new Error(`Contract error in ${this.stepKey}: missing core fields.`);
+    }
+    if (!Array.isArray(vm.checkpoint.hints) || vm.checkpoint.hints.length < 3) {
+      throw new Error(`Contract error in ${this.stepKey}: needs >= 3 IBQ hints.`);
+    }
+    for (const h of vm.checkpoint.hints) {
+      if (!h.tag || !h.q || !h.a) {
+        throw new Error(`Contract error in ${this.stepKey}: malformed IBQ hint object.`);
+      }
+    }
+    if (vm.checkpoint.type === 'choice') {
+      const vals = new Set(vm.checkpoint.options.map((o) => String(o.value)));
+      const labs = new Set(vm.checkpoint.options.map((o) => String(o.label)));
+      if (vals.size !== vm.checkpoint.options.length || labs.size !== vm.checkpoint.options.length) {
+        throw new Error(`Contract error in ${this.stepKey}: duplicate choice option detected.`);
+      }
+    }
+  }
+}
+
+/* ================= [MODULE: ISOLATED STEP CLASSES (18 CLASSES)] ================= */
+
+class Step_01_ReadQuestion extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'read_question',
+      ruleName: 'SI vs. km-kg-h Systems',
+      title: 'Read the Quantity and Both Unit Systems',
+      readOnlyDependencies: ['params.unitDef', 'params.value']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return 'Spot the starting number, its SI unit, and the target km-kg-h unit.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { unitDef, value } = ctx.params;
+    const valDisp = MathToolkit.formatWithCommas(value);
+    return `
+      <div class="math-big">
+        Quantity: <strong>${unitDef.displayName}</strong>
+      </div>
+      <div class="expr-row" style="margin-top:10px;">
+        ${ui.tok(`${valDisp} ${unitDef.siSymbolHTML}`, 'a')}
+        <span class="op-sym">→</span>
+        ${ui.tok(`? ${unitDef.targetSymbolHTML}`, 'ans')}
+      </div>
+      <div class="note-callout" style="margin-top:12px;">
+        <span class="note-tag">Two Measurement Systems</span>
+        <p class="note-text">
+          <strong>SI system</strong> uses: metre (<code>m</code>), kilogram (<code>kg</code>), second (<code>s</code>).<br>
+          <strong>Target system</strong> uses: kilometre (<code>km</code>), kilogram (<code>kg</code>), hour (<code>h</code>).
+        </p>
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    const { unitDef, value } = ctx.params;
+    return `${MathToolkit.formatWithCommas(value)} ${unitDef.siSymbolPlain} → ? ${unitDef.targetSymbolPlain}`;
+  }
+
+  buildWhyItWorks() {
+    return 'Both systems measure the exact same physical amount—only the measuring rulers change (for example, switching from metres and seconds to kilometres and hours).';
+  }
+
+  buildCheckpoint(ctx) {
+    const { unitDef } = ctx.params;
+    return {
+      type: 'choice',
+      question: `Which three base units belong to our target km-kg-h system?`,
+      options: [
+        { label: 'km, kg, h', value: 'right' },
+        { label: 'm, kg, s', value: 'si' },
+        { label: 'cm, g, s', value: 'cgs' }
+      ],
+      correctValue: 'right',
+      misconceptions: {
+        si: `Careful! m, kg, s are the starting SI units (${unitDef.siSymbolPlain}). Our target system uses km, kg, and h.`,
+        cgs: 'cm, g, s is the CGS system. Look at the green box above: our target system is kilometre, kilogram, hour (km, kg, h).'
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    const { unitDef, value } = ctx.params;
+    return [
+      {
+        tag: 'Spot the Starting Unit',
+        q: `What unit is attached to our starting number ${MathToolkit.formatWithCommas(value)}?`,
+        a: `${unitDef.siSymbolPlain}, which belongs to the SI system (m, kg, s).`
+      },
+      {
+        tag: 'Spot the Target Unit',
+        q: `What unit are we asked to convert into?`,
+        a: `${unitDef.targetSymbolPlain}, which belongs to the Kilometre-Kilogram-Hour system.`
+      },
+      {
+        tag: 'Read the System Symbols',
+        q: `What are the short symbols for kilometre, kilogram, and hour?`,
+        a: `km, kg, and h — so the target system base units are km, kg, h.`
+      }
+    ];
+  }
+}
+
+class Step_02_UnpackBaseUnits extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'unpack_base_units',
+      ruleName: 'Fraction Form & Base SI Units',
+      title: 'Write as a Fraction in Base SI Units',
+      readOnlyDependencies: ['params.unitDef', 'params.value', 'derived.compactTopUnits', 'derived.compactBotUnits']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return 'Write the starting value as Top (Numerator) over Bottom (Denominator) using only kg, m, and s.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { unitDef, value } = ctx.params;
+    const { compactTopUnits, compactBotUnits } = ctx.derived;
+    const valDisp = MathToolkit.formatWithCommas(value);
+    const topHTML = `${valDisp} ${ui.formatCompactUnitListHTML(compactTopUnits)}`;
+    const botHTML = compactBotUnits.length > 0 ? `1 ${ui.formatCompactUnitListHTML(compactBotUnits)}` : '1';
+    const aliasHTML = unitDef.namedAlias
+      ? `<div class="note-callout" style="margin-bottom:10px;"><span class="note-tag">Unpack Named Derived Unit</span><p class="note-text">1 ${unitDef.namedAlias.fullName} (<strong>${unitDef.namedAlias.symbol}</strong>) = <strong>1 ${unitDef.namedAlias.baseHTML}</strong>.</p></div>`
+      : '';
+
+    return `
+      ${aliasHTML}
+      <div class="expr-row">
+        ${ui.tok(`${valDisp} ${unitDef.siSymbolHTML}`, 'a')}
+        <span class="op-sym">=</span>
+        ${ui.frac(topHTML, botHTML, 'a')}
+      </div>
+      <div class="sub-arrow" style="font-size:0.95rem;">
+        Notice: the starting number <strong>${valDisp}</strong> sits ONLY in the <strong>top (numerator)</strong>, with a hidden <strong>1</strong> in the bottom!
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    const { value } = ctx.params;
+    const { compactTopUnits, compactBotUnits } = ctx.derived;
+    const topStr = compactTopUnits.map((u) => (u.pow > 1 ? `${u.sym}^${u.pow}` : u.sym)).join('·');
+    const botStr = compactBotUnits.length ? compactBotUnits.map((u) => (u.pow > 1 ? `${u.sym}^${u.pow}` : u.sym)).join('·') : '1';
+    return `(${MathToolkit.formatWithCommas(value)} ${topStr}) / (${compactBotUnits.length ? '1 ' + botStr : '1'})`;
+  }
+
+  buildWhyItWorks() {
+    return 'A slash (/) means division: everything before the slash goes in the top (numerator) and everything after the slash goes in the bottom (denominator). If there is no slash, the denominator is simply 1.';
+  }
+
+  buildCheckpoint(ctx) {
+    const { value } = ctx.params;
+    const valDisp = MathToolkit.formatWithCommas(value);
+    return {
+      type: 'choice',
+      question: `When we write ${valDisp} as a fraction, where does the number ${valDisp} belong?`,
+      options: [
+        { label: `Only in the top (numerator)`, value: 'top' },
+        { label: `Only in the bottom (denominator)`, value: 'bot' },
+        { label: `In both top and bottom`, value: 'both' }
+      ],
+      correctValue: 'top',
+      misconceptions: {
+        bot: `Careful! Putting ${valDisp} in the bottom would mean dividing by ${valDisp}. The given value always stays in the top (numerator).`,
+        both: `If ${valDisp} were in both top and bottom, ${valDisp}/${valDisp} would cancel to 1! Keep ${valDisp} only in the top, with 1 in the bottom.`
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    const { unitDef, value } = ctx.params;
+    const valDisp = MathToolkit.formatWithCommas(value);
+    return [
+      {
+        tag: 'Read the Meaning of "Per"',
+        q: `Does ${valDisp} ${unitDef.siSymbolPlain} mean ${valDisp} divided by 1, or 1 divided by ${valDisp}?`,
+        a: `It means ${valDisp} divided by 1 (per 1 unit of whatever sits after the slash).`
+      },
+      {
+        tag: 'Check Hidden Denominator',
+        q: `What number sits invisibly in the bottom (denominator) of any whole number like ${valDisp}?`,
+        a: `The number 1, because ${valDisp} ÷ 1 = ${valDisp}.`
+      },
+      {
+        tag: 'Lock the Position',
+        q: `So in our fraction, does ${valDisp} sit in the top (numerator) or bottom (denominator)?`,
+        a: `Only in the top (numerator), while 1 sits in the bottom (denominator).`
+      }
+    ];
+  }
+}
+
+class Step_03_ExpandPowers extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'expand_powers',
+      ruleName: 'Exponent Meaning: a × a × ... = aⁿ',
+      title: 'Expand Any Squared Units Into Multiplication',
+      readOnlyDependencies: ['params.value', 'derived.expandedTopUnits', 'derived.expandedBotUnits', 'derived.mAbs', 'derived.sAbs']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    const hasSquare = ctx.derived.mAbs > 1 || ctx.derived.sAbs > 1;
+    return hasSquare
+      ? 'Write every squared unit (like s² or m²) as repeated multiplication so no copy gets missed.'
+      : 'Check the exponents on each unit—every unit appears just once (power 1).';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { value } = ctx.params;
+    const { compactTopUnits, compactBotUnits, expandedTopUnits, expandedBotUnits, mAbs, sAbs } = ctx.derived;
+    const valDisp = MathToolkit.formatWithCommas(value);
+    const beforeTop = `${valDisp} ${ui.formatCompactUnitListHTML(compactTopUnits)}`;
+    const beforeBot = compactBotUnits.length ? `1 ${ui.formatCompactUnitListHTML(compactBotUnits)}` : '1';
+    const afterTop = `${valDisp} × ${expandedTopUnits.join(' × ')}`;
+    const afterBot = expandedBotUnits.length ? `1 × ${expandedBotUnits.join(' × ')}` : '1';
+    const hasSquare = mAbs > 1 || sAbs > 1;
+
+    return `
+      <div class="note-callout" style="margin-bottom:10px;">
+        <span class="note-tag">Exponent Rule (From Workbook)</span>
+        <p class="note-text">
+          <code>a × a × … (n times) = a<sup>n</sup></code>. So <code>s<sup>2</sup> = s × s</code> and <code>m<sup>2</sup> = m × m</code>.
+        </p>
+      </div>
+      <div class="expr-row">
+        ${ui.frac(beforeTop, beforeBot, 'a')}
+        <span class="op-sym">=</span>
+        ${ui.frac(afterTop, afterBot, 'sign')}
+      </div>
+      ${!hasSquare ? `<div class="sub-arrow" style="font-size:0.95rem;">No unit has exponent 2 here, so every unit already appears exactly once!</div>` : ''}
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    const { value } = ctx.params;
+    const { expandedTopUnits, expandedBotUnits } = ctx.derived;
+    const top = `${MathToolkit.formatWithCommas(value)} × ${expandedTopUnits.join(' × ')}`;
+    const bot = expandedBotUnits.length ? expandedBotUnits.join(' × ') : '1';
+    return `(${top}) / (${bot})`;
+  }
+
+  buildWhyItWorks() {
+    return 'Writing s² out as s × s (or m² as m × m) lets your eyes literally count how many separate copies need to be converted—stopping the #1 error of converting only once!';
+  }
+
+  buildCheckpoint(ctx) {
+    const { expandedTopUnits, expandedBotUnits } = ctx.derived;
+    const totalCopies = expandedTopUnits.length + expandedBotUnits.length;
+    return {
+      type: 'number',
+      question: `Counting every single base unit symbol in the expanded green fraction above (top + bottom), how many total unit copies are written?`,
+      correctValue: totalCopies,
+      misconceptions: {
+        [String(totalCopies - 1)]: 'Recount carefully! Remember that a squared unit (like s² or m²) counts as TWO separate copies (s × s or m × m).',
+        [String(expandedTopUnits.length)]: 'You counted only the top (numerator). Add the unit copies in the bottom (denominator) too!'
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    const { expandedTopUnits, expandedBotUnits } = ctx.derived;
+    const topC = expandedTopUnits.length;
+    const botC = expandedBotUnits.length;
+    return [
+      {
+        tag: 'Count the Top',
+        q: `Look at the top (numerator) of the green fraction: which unit symbols are listed (${expandedTopUnits.join(', ')}) and how many are there?`,
+        a: `There ${topC === 1 ? 'is 1 unit copy' : `are ${topC} unit copies`} in the top: ${expandedTopUnits.join(' × ')}.`
+      },
+      {
+        tag: 'Count the Bottom',
+        q: `Now look at the bottom (denominator): how many unit copies are listed there?`,
+        a: botC === 0
+          ? `There are 0 unit copies in the bottom (just the plain number 1).`
+          : `There ${botC === 1 ? 'is 1 unit copy' : `are ${botC} unit copies`} in the bottom: ${expandedBotUnits.join(' × ')}.`
+      },
+      {
+        tag: 'Add Top and Bottom',
+        q: `What is ${topC} + ${botC}?`,
+        a: `${topC} + ${botC} = ${topC + botC} total unit copies.`
+      }
+    ];
+  }
+}
+
+class Step_04_AuditBaseUnits extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'audit_base_units',
+      ruleName: 'Keep vs. Convert Checklist',
+      title: 'Check Which Base Units Stay and Which Convert',
+      readOnlyDependencies: ['derived.hasKg', 'derived.hasM', 'derived.hasS', 'derived.mAbs', 'derived.sAbs', 'derived.mInTop']
+    });
+  }
+
+  buildWhatWeDo() {
+    return 'Compare each base unit against km, kg, and h so we convert ONLY what needs changing.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { hasKg, hasM, hasS, mAbs, sAbs, mInTop } = ctx.derived;
+    const rows = [];
+    if (hasKg) {
+      rows.push(`<tr><td>${ui.tok('kg', 'sign')} (Top)</td><td>Target uses <strong>kg</strong></td><td><span class="tok tok-sign">KEEP — No change!</span></td></tr>`);
+    }
+    if (hasM) {
+      rows.push(`<tr><td>${ui.tok('m', 'a')} (${mInTop ? 'Top' : 'Bottom'} × ${mAbs})</td><td>Target uses <strong>km</strong></td><td><span class="tok tok-a">CONVERT m → km (${mAbs}×)</span></td></tr>`);
+    }
+    if (hasS) {
+      rows.push(`<tr><td>${ui.tok('s', 'b')} (Bottom × ${sAbs})</td><td>Target uses <strong>h</strong></td><td><span class="tok tok-b">CONVERT s → h (${sAbs}×)</span></td></tr>`);
+    }
+
+    return `
+      <table class="info-table" aria-label="Base unit checklist">
+        <thead><tr><th>SI Unit Found</th><th>Target System</th><th>Action</th></tr></thead>
+        <tbody>${rows.join('')}</tbody>
+      </table>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    const { hasKg, hasM, hasS, mAbs, sAbs } = ctx.derived;
+    const parts = [];
+    if (hasKg) parts.push('kg stays');
+    if (hasM) parts.push(`m→km (${mAbs}×)`);
+    if (hasS) parts.push(`s→h (${sAbs}×)`);
+    return parts.join(' | ');
+  }
+
+  buildWhyItWorks() {
+    return 'Both SI and km-kg-h share the kilogram (kg)! Checking this first stops students from accidentally converting kg into grams.';
+  }
+
+  buildCheckpoint(ctx) {
+    const { hasKg, mAbs, sAbs } = ctx.derived;
+    if (hasKg) {
+      return {
+        type: 'choice',
+        question: 'In this problem, what should we do with the kilogram (kg) unit?',
+        options: [
+          { label: 'Keep kg unchanged', value: 'keep' },
+          { label: 'Convert kg to grams (g)', value: 'grams' },
+          { label: 'Cancel kg completely', value: 'cancel' }
+        ],
+        correctValue: 'keep',
+        misconceptions: {
+          grams: 'Watch out! Our target system is km-kg-h (kilometre-KILOGRAM-hour). So kg is already in the right unit!',
+          cancel: 'Never drop a base unit! Because our target system also uses kg, we simply keep kg as it is.'
+        }
+      };
+    }
+    const totalToConvert = mAbs + sAbs;
+    return {
+      type: 'number',
+      question: `How many total unit copies need to be converted (m copies + s copies)?`,
+      correctValue: totalToConvert,
+      misconceptions: {
+        [String(mAbs)]: sAbs > 0 ? `Don't forget the ${sAbs} copy/copies of seconds (s) in the bottom!` : 'Recheck the table count for m.',
+        [String(sAbs)]: `Don't forget the ${mAbs} copy/copies of metres (m)!`
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    const { hasKg, mAbs, sAbs } = ctx.derived;
+    if (hasKg) {
+      return [
+        {
+          tag: 'Check Target Name',
+          q: 'Look at the name of our target system: Kilometre-Kilogram-Hour. What mass unit does it use?',
+          a: 'Kilogram (kg).'
+        },
+        {
+          tag: 'Compare With SI',
+          q: 'What mass unit does our starting SI quantity already have?',
+          a: 'Kilogram (kg) — the exact same mass unit!'
+        },
+        {
+          tag: 'Decide the Action',
+          q: 'If a unit is already the exact target unit, should we convert it or keep it unchanged?',
+          a: 'Keep kg unchanged.'
+        }
+      ];
+    }
+    return [
+      {
+        tag: 'Count Metre Copies',
+        q: 'In the checklist table above, how many copies of m need to become km?',
+        a: `${mAbs} ${mAbs === 1 ? 'copy' : 'copies'} of m.`
+      },
+      {
+        tag: 'Count Second Copies',
+        q: 'How many copies of s need to become h?',
+        a: `${sAbs} ${sAbs === 1 ? 'copy' : 'copies'} of s.`
+      },
+      {
+        tag: 'Add Both Counts',
+        q: `What is ${mAbs} + ${sAbs}?`,
+        a: `${mAbs} + ${sAbs} = ${mAbs + sAbs} total unit copies to convert.`
+      }
+    ];
+  }
+}
+
+class Step_05_RecallFacts extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'recall_facts',
+      ruleName: 'Revise Base Conversions',
+      title: 'Write Down the Exact Conversion Facts',
+      readOnlyDependencies: ['derived.hasM', 'derived.hasS']
+    });
+  }
+
+  buildWhatWeDo() {
+    return 'List the exact equalities linking metres to kilometres and seconds to hours.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { hasM, hasS } = ctx.derived;
+    const rows = [];
+    if (hasM) {
+      rows.push(`<tr><td>Length</td><td>${ui.tok('1 km = 1000 m', 'a')}</td><td>"kilo" always means 1,000</td></tr>`);
+    }
+    if (hasS) {
+      rows.push(`<tr><td>Time (Step 1)</td><td>${ui.tok('1 min = 60 s', 'b')}</td><td>60 seconds make 1 minute</td></tr>`);
+      rows.push(`<tr><td>Time (Step 2)</td><td>${ui.tok('1 h = 60 min', 'b')}</td><td>60 minutes make 1 hour</td></tr>`);
+    }
+
+    return `
+      <div style="font-weight:800; color:var(--text-muted); margin-bottom:6px;">We know (Workbook Revision):</div>
+      <table class="info-table" aria-label="Base conversion facts">
+        <thead><tr><th>Type</th><th>Equality Fact</th><th>Memory Anchor</th></tr></thead>
+        <tbody>${rows.join('')}</tbody>
+      </table>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    const { hasM, hasS } = ctx.derived;
+    const parts = [];
+    if (hasM) parts.push('1 km = 1000 m');
+    if (hasS) parts.push('1 h = 60 min, 1 min = 60 s');
+    return parts.join('; ');
+  }
+
+  buildWhyItWorks() {
+    return 'Going s → min → h in two familiar 60-steps uses everyday clock facts you already trust—no need to guess or misremember 3600!';
+  }
+
+  buildCheckpoint(ctx) {
+    const { hasS } = ctx.derived;
+    if (hasS) {
+      return {
+        type: 'choice',
+        question: 'Which two clock facts connect seconds (s) up to hours (h)?',
+        options: [
+          { label: '1 min = 60 s and 1 h = 60 min', value: 'right' },
+          { label: '1 min = 100 s and 1 h = 100 min', value: 'hundred' },
+          { label: '1 min = 60 s and 1 h = 24 min', value: 'twentyfour' }
+        ],
+        correctValue: 'right',
+        misconceptions: {
+          hundred: 'Careful! Length uses powers of 10 (1000 m = 1 km), but clocks use 60: 60 seconds in a minute and 60 minutes in an hour.',
+          twentyfour: '24 hours make 1 day, not 1 hour! There are 60 minutes in 1 hour.'
+        }
+      };
+    }
+    return {
+      type: 'number',
+      question: 'How many metres (m) make exactly 1 kilometre (km)?',
+      correctValue: 1000,
+      misconceptions: {
+        '100': '100 centimetres make 1 metre. "Kilo" means thousand, so 1 km = 1000 m.',
+        '10': 'Check the prefix "kilo" in the table above: 1 km = 1000 m.'
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    const { hasS } = ctx.derived;
+    if (hasS) {
+      return [
+        {
+          tag: 'Seconds in a Minute',
+          q: 'Look at the Time (Step 1) row: how many seconds are inside 1 minute?',
+          a: '60 seconds (1 min = 60 s).'
+        },
+        {
+          tag: 'Minutes in an Hour',
+          q: 'Look at the Time (Step 2) row: how many minutes are inside 1 hour?',
+          a: '60 minutes (1 h = 60 min).'
+        },
+        {
+          tag: 'Combine Both Facts',
+          q: 'Putting both rows together, which choice matches our two clock facts?',
+          a: '1 min = 60 s and 1 h = 60 min.'
+        }
+      ];
+    }
+    return [
+      {
+        tag: 'Read the Prefix',
+        q: 'In the word "kilometre", what number does the prefix "kilo" always mean?',
+        a: '"Kilo" always means 1,000.'
+      },
+      {
+        tag: 'Check the Table',
+        q: 'Look at the blue pill in the table above: 1 km equals how many metres?',
+        a: '1 km = 1000 m.'
+      },
+      {
+        tag: 'Confirm Number',
+        q: 'So what exact whole number should you enter?',
+        a: '1000.'
+      }
+    ];
+  }
+}
+
+class Step_06_UnderstandUnitFactor extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'understand_uf',
+      ruleName: 'Why Unit Factors Work (Opposite-Side Rule)',
+      title: 'Learn How to Aim a Unit Factor',
+      readOnlyDependencies: ['derived.mInTop']
+    });
+  }
+
+  buildWhatWeDo() {
+    return 'Remember two rules: every unit factor equals 1, and the old unit goes on the OPPOSITE side to cancel.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    return `
+      <div class="note-callout" style="margin-bottom:10px;">
+        <span class="note-tag">Why Multiplying Does Not Change the Real Value</span>
+        <p class="note-text">
+          Since <strong>1 km = 1000 m</strong>, dividing one by the other equals <strong>1</strong>!
+          Multiplying any quantity by <strong>1</strong> keeps its real physical size identical.
+        </p>
+      </div>
+      <div class="expr-row">
+        ${ui.frac('1 km', '1000 m', 'a')}
+        <span class="op-sym">= 1</span>
+        <span style="margin:0 8px; color:var(--text-muted); font-weight:800;">and</span>
+        ${ui.frac('1000 m', '1 km', 'a')}
+        <span class="op-sym">= 1</span>
+      </div>
+      <div class="note-callout" style="margin-top:10px; border-color:var(--primary);">
+        <span class="note-tag" style="background:var(--primary-soft); color:var(--primary); border-color:#BFDBFE;">Opposite-Side Cancellation Rule</span>
+        <p class="note-text">
+          • If the old unit sits in the <strong>TOP</strong> → put the old unit in the <strong>BOTTOM</strong> of your unit factor.<br>
+          • If the old unit sits in the <strong>BOTTOM</strong> → put the old unit in the <strong>TOP</strong> of your unit factor.
+        </p>
+      </div>
+    `;
+  }
+
+  buildSummaryResult() {
+    return 'Unit factor = 1; put old unit on opposite side';
+  }
+
+  buildWhyItWorks() {
+    return 'Just like 5 ÷ 5 = 1, any unit divided by the exact same unit cancels to 1. Placing the old unit on the opposite side makes top and bottom match so it disappears cleanly.';
+  }
+
+  buildCheckpoint(ctx) {
+    const { mInTop } = ctx.derived;
+    const askSide = mInTop ? 'TOP (numerator)' : 'BOTTOM (denominator)';
+    const rightAns = mInTop ? 'bot' : 'top';
+    return {
+      type: 'choice',
+      question: `If an old unit sits in the ${askSide}, where must you place that old unit in the unit factor so it cancels?`,
+      options: [
+        { label: 'In the BOTTOM (denominator)', value: 'bot' },
+        { label: 'In the TOP (numerator)', value: 'top' },
+        { label: 'In both top and bottom', value: 'both' }
+      ],
+      correctValue: rightAns,
+      misconceptions: {
+        [mInTop ? 'top' : 'bot']: `Careful! Putting the old unit on the SAME side would multiply it by itself (like m × m = m²) instead of cancelling it! Place it on the OPPOSITE side.`,
+        both: 'A unit factor converts one unit to a different unit (like m and km), so the old unit only goes on the one opposite side.'
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    const { mInTop } = ctx.derived;
+    const startSide = mInTop ? 'TOP (numerator)' : 'BOTTOM (denominator)';
+    const oppSide = mInTop ? 'BOTTOM (denominator)' : 'TOP (numerator)';
+    return [
+      {
+        tag: 'Check Where Old Unit Starts',
+        q: `In the question, which side is the old unit sitting on right now?`,
+        a: `It is sitting in the ${startSide}.`
+      },
+      {
+        tag: 'Apply Opposite-Side Rule',
+        q: `To cancel a unit between numerator and denominator, must the matching copy go on the same side or the opposite side?`,
+        a: `On the opposite side.`
+      },
+      {
+        tag: 'Name the Opposite Side',
+        q: `What is the opposite side of the ${startSide}?`,
+        a: `The ${oppSide}.`
+      }
+    ];
+  }
+}
+
+class Step_07_BuildLengthFactors extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'build_length_factors',
+      ruleName: 'Length Unit Factor (m ↔ km)',
+      title: 'Build the Length Unit Factor(s) for Metres',
+      readOnlyDependencies: ['derived.mAbs', 'derived.mInTop', 'derived.lengthFactors']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    const { mAbs, mInTop } = ctx.derived;
+    return mInTop
+      ? `Put 1000 m in the bottom to cancel each of the ${mAbs} metre(s) in the top.`
+      : `Flip it! Put 1000 m in the top to cancel the metre in the bottom.`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { mAbs, mInTop, lengthFactors } = ctx.derived;
+    const factorChips = lengthFactors.map((f) => ui.renderUnitFactorHTML(f)).join('<span class="op-sym">×</span>');
+    return `
+      <div class="math-big" style="font-size:1.08rem;">
+        In Step ${ctx.getDisplayNumber('expand_powers')}, <strong>m</strong> sits in the
+        ${ui.tok(mInTop ? 'TOP' : 'BOTTOM', 'a')}
+        exactly <strong>${mAbs} ${mAbs === 1 ? 'time' : 'times'}</strong>.
+      </div>
+      <div class="sub-arrow">↓ &nbsp; Put <strong>m</strong> on the ${mInTop ? 'BOTTOM' : 'TOP'} (${mAbs} ${mAbs === 1 ? 'copy' : 'copies'}) &nbsp; ↓</div>
+      <div class="expr-row">${factorChips}</div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    const { mAbs, mInTop } = ctx.derived;
+    const one = mInTop ? '(1 km / 1000 m)' : '(1000 m / 1 km)';
+    return mAbs === 1 ? one : `${one} × ${one}`;
+  }
+
+  buildWhyItWorks(ctx) {
+    const { mAbs, mInTop } = ctx.derived;
+    return mInTop
+      ? `Because m appears ${mAbs} ${mAbs === 1 ? 'time' : 'times'} in the top, we need ${mAbs} ${mAbs === 1 ? 'copy' : 'copies'} of (1 km / 1000 m) so every single m gets cancelled one-for-one.`
+      : `Because m sits in the BOTTOM here (per metre), we MUST flip the unit factor to (1000 m / 1 km) so m on top cancels m on bottom!`;
+  }
+
+  buildCheckpoint(ctx) {
+    const { mAbs, mInTop } = ctx.derived;
+    if (mAbs === 1) {
+      return {
+        type: 'choice',
+        question: `Which length unit factor cancels our single metre (m) sitting in the ${mInTop ? 'TOP' : 'BOTTOM'}?`,
+        options: [
+          { label: '1 km / 1000 m', value: 'kmTop' },
+          { label: '1000 m / 1 km', value: 'mTop' },
+          { label: '1000 km / 1 m', value: 'wrongFact' }
+        ],
+        correctValue: mInTop ? 'kmTop' : 'mTop',
+        misconceptions: {
+          [mInTop ? 'mTop' : 'kmTop']: mInTop
+            ? 'Careful! Our starting m is in the TOP, so putting 1000 m on top would give m² instead of cancelling. Put 1000 m in the BOTTOM.'
+            : 'Watch out! Here m is in the BOTTOM (kg/m). To cancel bottom m, put 1000 m in the TOP!',
+          wrongFact: 'Check the equality fact! 1 km equals 1000 m—never 1000 km = 1 m.'
+        }
+      };
+    }
+    return {
+      type: 'choice',
+      question: `Because we have m × m (${mAbs} copies of m in the TOP), what length factors do we multiply by?`,
+      options: [
+        { label: '(1 km / 1000 m) × (1 km / 1000 m)', value: 'twoRight' },
+        { label: 'Just one copy: (1 km / 1000 m)', value: 'oneOnly' },
+        { label: '(1000 m / 1 km) × (1000 m / 1 km)', value: 'flipped' }
+      ],
+      correctValue: 'twoRight',
+      misconceptions: {
+        oneOnly: 'Watch out! One copy of (1 km / 1000 m) only cancels ONE m, leaving the second m unconverted! You need TWO copies for m × m.',
+        flipped: 'Both copies of m start in the TOP, so 1000 m must go in the BOTTOM to cancel them.'
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    const { mAbs, mInTop } = ctx.derived;
+    const rightOne = mInTop ? '1 km / 1000 m' : '1000 m / 1 km';
+    return [
+      {
+        tag: 'Check Starting Position',
+        q: `In Step ${ctx.getDisplayNumber('expand_powers')}, is m in the top or the bottom of our fraction?`,
+        a: `m is in the ${mInTop ? 'TOP (numerator)' : 'BOTTOM (denominator)'}.`
+      },
+      {
+        tag: 'Aim the Unit Factor',
+        q: `By the Opposite-Side Rule from Step ${ctx.getDisplayNumber('understand_uf')}, should 1000 m go on the bottom or the top?`,
+        a: `1000 m must go on the ${mInTop ? 'BOTTOM' : 'TOP'}, giving (${rightOne}).`
+      },
+      {
+        tag: 'Match the Copy Count',
+        q: `How many copies of m must be cancelled?`,
+        a: `${mAbs} ${mAbs === 1 ? 'copy' : 'copies'}, so we use ${mAbs === 1 ? rightOne : `(${rightOne}) × (${rightOne})`}.`
+      }
+    ];
+  }
+}
+
+class Step_08_BuildTimeFactors extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'build_time_factors',
+      ruleName: 'Time Unit Factors (s → min → h)',
+      title: 'Build the Time Unit Factor Chain(s)',
+      readOnlyDependencies: ['derived.hasS', 'derived.sAbs', 'derived.timeFactors']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    const { hasS, sAbs } = ctx.derived;
+    if (!hasS) return 'Check if seconds (s) appear in our unit—none appear, so we add 0 time factors.';
+    return `For each second (s) in the bottom, attach the two-step chain (60 s / 1 min) × (60 min / 1 h).`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { hasS, sAbs, timeFactors } = ctx.derived;
+    if (!hasS) {
+      return `
+        <div class="note-callout">
+          <span class="note-tag">Time Check</span>
+          <p class="note-text">
+            Our unit (${ctx.params.unitDef.siSymbolHTML}) has <strong>no seconds (s)</strong> at all!
+            So we need <strong>0 time unit factors</strong>—do not add any 60s.
+          </p>
+        </div>
+      `;
+    }
+    const chainHTML = timeFactors.map((f) => ui.renderUnitFactorHTML(f)).join('<span class="op-sym">×</span>');
+    return `
+      <div class="math-big" style="font-size:1.08rem;">
+        In Step ${ctx.getDisplayNumber('expand_powers')}, <strong>s</strong> sits in the ${ui.tok('BOTTOM', 'b')}
+        exactly <strong>${sAbs} ${sAbs === 1 ? 'time' : 'times'}</strong>.
+      </div>
+      <div class="sub-arrow">↓ &nbsp; Each bottom <strong>s</strong> needs 2 hops: s → min → h (${timeFactors.length} fractions total) &nbsp; ↓</div>
+      <div class="expr-row">${chainHTML}</div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    const { hasS, sAbs } = ctx.derived;
+    if (!hasS) return 'No seconds → 0 time factors';
+    return sAbs === 1
+      ? '(60 s/1 min) × (60 min/1 h)'
+      : '2 chains of (60 s/1 min)×(60 min/1 h)';
+  }
+
+  buildWhyItWorks(ctx) {
+    const { hasS, sAbs } = ctx.derived;
+    if (!hasS) return 'Always check whether a unit is actually present before adding conversion factors—this prevents adding unnecessary 60s to pure length or area problems.';
+    return `Because s sits in the bottom, 60 s goes on TOP to cancel it, introducing min in the bottom. Then 60 min goes on TOP to cancel min, leaving h in the bottom! Repeating this ${sAbs} ${sAbs === 1 ? 'time' : 'times'} converts every single s.`;
+  }
+
+  buildCheckpoint(ctx) {
+    const { hasS, sAbs } = ctx.derived;
+    if (!hasS) {
+      return {
+        type: 'number',
+        question: 'How many time unit factors (with 60) do we need for this problem?',
+        correctValue: 0,
+        misconceptions: {
+          '2': 'Look closely at our unit: does it contain seconds (s)? No! So we need 0 time factors.',
+          '4': 'There are no seconds (s) in this problem, so we need 0 time factors.'
+        }
+      };
+    }
+    const total60s = 2 * sAbs;
+    return {
+      type: 'number',
+      question: `In total, how many "60" unit fractions are needed to convert ${sAbs === 1 ? '1 copy of s' : 's × s (2 copies of s)'} into hours?`,
+      correctValue: total60s,
+      misconceptions: {
+        [String(sAbs)]: 'Careful! Converting s → min → h takes TWO 60-fractions per second (one for s→min, and one for min→h).',
+        [String(total60s === 4 ? 2 : 4)]: total60s === 4
+          ? '2 fractions only convert ONE copy of s! Because we have s × s (two copies), we need 2 × 2 = 4 fractions.'
+          : '4 fractions are for s² (two copies of s). Here we only have 1 copy of s, so we need just 2 fractions.'
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    const { hasS, sAbs } = ctx.derived;
+    if (!hasS) {
+      return [
+        {
+          tag: 'Check for Seconds',
+          q: `Look at Step ${ctx.getDisplayNumber('audit_base_units')}: does ${ctx.params.unitDef.siSymbolPlain} contain seconds (s)?`,
+          a: 'No, there are no seconds (s) in this unit.'
+        },
+        {
+          tag: 'Decide Whether to Multiply by 60',
+          q: 'If there are no seconds to convert, should we add any (60 s / 1 min) fractions?',
+          a: 'No — we add none.'
+        },
+        {
+          tag: 'State the Count',
+          q: 'So how many time unit fractions do we need?',
+          a: '0.'
+        }
+      ];
+    }
+    const total60s = 2 * sAbs;
+    return [
+      {
+        tag: 'One Second Needs Two Hops',
+        q: 'To turn ONE single second (s) into hours (h) via minutes, how many 60-fractions do we use?',
+        a: '2 fractions: (60 s / 1 min) and (60 min / 1 h).'
+      },
+      {
+        tag: 'Count Copies of s',
+        q: `In Step ${ctx.getDisplayNumber('expand_powers')}, how many copies of s sit in the bottom?`,
+        a: `${sAbs} ${sAbs === 1 ? 'copy' : 'copies'} of s.`
+      },
+      {
+        tag: 'Multiply Hops by Copies',
+        q: `What is 2 fractions × ${sAbs} ${sAbs === 1 ? 'copy' : 'copies'}?`,
+        a: `${total60s} time fractions total.`
+      }
+    ];
+  }
+}
+
+class Step_09_AssembleExpression extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'assemble_expression',
+      ruleName: 'Complete Unit-Factor Product',
+      title: 'Assemble the Full Multiplication Chain',
+      readOnlyDependencies: ['params.value', 'derived.expandedTopUnits', 'derived.expandedBotUnits', 'derived.allUnitFactors']
+    });
+  }
+
+  buildWhatWeDo() {
+    return 'Line up our starting fraction followed by every unit factor we built.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { value } = ctx.params;
+    const { expandedTopUnits, expandedBotUnits, allUnitFactors } = ctx.derived;
+    const startTop = `${MathToolkit.formatWithCommas(value)} ${expandedTopUnits.join(' × ')}`;
+    const startBot = expandedBotUnits.length ? `1 ${expandedBotUnits.join(' × ')}` : '1';
+    const pieces = [
+      ui.frac(startTop, startBot, 'sign'),
+      ...allUnitFactors.map((f) => ui.renderUnitFactorHTML(f))
+    ];
+    return `
+      <div class="expr-row">
+        ${pieces.join('<span class="op-sym">×</span>')}
+      </div>
+      <div class="sub-arrow" style="font-size:0.95rem;">
+        Total fractions in our chain: <strong>1 starting fraction + ${allUnitFactors.length} unit ${allUnitFactors.length === 1 ? 'factor' : 'factors'} = ${1 + allUnitFactors.length} fractions</strong>.
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `1 start fraction × ${ctx.derived.allUnitFactors.length} unit factor(s)`;
+  }
+
+  buildWhyItWorks() {
+    return 'Putting every fraction in one clean horizontal chain lets you verify that no unit factor was dropped before you begin cancelling.';
+  }
+
+  buildCheckpoint(ctx) {
+    const ufCount = ctx.derived.allUnitFactors.length;
+    return {
+      type: 'number',
+      question: 'Not counting the green starting fraction, how many unit factors (blue + yellow) are in our chain?',
+      correctValue: ufCount,
+      misconceptions: {
+        [String(ufCount + 1)]: 'That includes the green starting fraction! Count only the blue (length) and yellow (time) unit factors.',
+        [String(Math.max(0, ufCount - 1))]: 'Count every blue and yellow fraction box carefully one by one.'
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    const lenC = ctx.derived.lengthFactors.length;
+    const timeC = ctx.derived.timeFactors.length;
+    return [
+      {
+        tag: 'Count Length Factors',
+        q: `From Step ${ctx.getDisplayNumber('build_length_factors')}, how many blue length unit factors did we build?`,
+        a: `${lenC} blue length ${lenC === 1 ? 'factor' : 'factors'}.`
+      },
+      {
+        tag: 'Count Time Factors',
+        q: `From Step ${ctx.getDisplayNumber('build_time_factors')}, how many yellow time unit factors did we build?`,
+        a: `${timeC} yellow time ${timeC === 1 ? 'factor' : 'factors'}.`
+      },
+      {
+        tag: 'Add Both Counts',
+        q: `What is ${lenC} + ${timeC}?`,
+        a: `${lenC} + ${timeC} = ${lenC + timeC} unit factors.`
+      }
+    ];
+  }
+}
+
+class Step_10_CancelUnits extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'cancel_units',
+      ruleName: 'One-for-One Unit Cancellation',
+      title: 'Cancel Matching Units Top-and-Bottom',
+      readOnlyDependencies: ['params.unitDef', 'derived.expandedTopUnits', 'derived.expandedBotUnits', 'derived.allUnitFactors', 'derived.targetExpandedTop', 'derived.targetExpandedBot']
+    });
+  }
+
+  buildWhatWeDo() {
+    return 'Cross off matching units one-for-one between Numerator and Denominator and check what survives.';
+  }
+
+  #styleUnit(u, isFinal) {
+    if (isFinal) return `<span class="keep-unit">${u}</span>`;
+    if (u === 'm') return `<span class="cancel-tag cancel-m">${u}</span>`;
+    if (u === 's') return `<span class="cancel-tag cancel-s">${u}</span>`;
+    if (u === 'min') return `<span class="cancel-tag cancel-min">${u}</span>`;
+    return `<span class="keep-unit">${u}</span>`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { unitDef, value } = ctx.params;
+    const { expandedTopUnits, expandedBotUnits, allUnitFactors, targetExpandedTop, targetExpandedBot } = ctx.derived;
+    const startTop = `${MathToolkit.formatWithCommas(value)} ${expandedTopUnits.map((u) => this.#styleUnit(u, u === 'kg')).join(' × ')}`;
+    const startBot = expandedBotUnits.length
+      ? `1 ${expandedBotUnits.map((u) => this.#styleUnit(u, false)).join(' × ')}`
+      : '1';
+
+    const factorFracs = allUnitFactors.map((f) => {
+      const keepTop = f.numUnit === 'km' || f.numUnit === 'h';
+      const keepBot = f.denUnit === 'km' || f.denUnit === 'h';
+      return ui.frac(
+        `${f.numVal} ${this.#styleUnit(f.numUnit, keepTop)}`,
+        `${f.denVal} ${this.#styleUnit(f.denUnit, keepBot)}`
+      );
+    });
+
+    const survTop = targetExpandedTop.length ? targetExpandedTop.join(' × ') : '1';
+    const survBot = targetExpandedBot.length ? targetExpandedBot.join(' × ') : '1';
+    const survFrac = targetExpandedBot.length
+      ? ui.frac(survTop, survBot, 'sign')
+      : ui.tok(survTop, 'sign');
+
+    return `
+      <div class="expr-row">
+        ${[ui.frac(startTop, startBot), ...factorFracs].join('<span class="op-sym">×</span>')}
+      </div>
+      <div class="sub-arrow">↓ &nbsp; Only the green uncancelled units remain! &nbsp; ↓</div>
+      <div class="expr-row">
+        ${survFrac}
+        <span class="op-sym">=</span>
+        ${ui.tok(unitDef.targetSymbolHTML, 'ans')}
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `Units cancel cleanly → ${ctx.params.unitDef.targetSymbolPlain}`;
+  }
+
+  buildWhyItWorks() {
+    return 'Cancelling units BEFORE doing arithmetic is a built-in safety check: if the surviving units match your target unit exactly, you know your fractions were aimed the right way!';
+  }
+
+  buildCheckpoint(ctx) {
+    const { unitDef } = ctx.params;
+    const distractors = CONFIG.derivedUnits
+      .filter((u) => u.targetSymbolPlain !== unitDef.targetSymbolPlain)
+      .slice(0, 2);
+    return {
+      type: 'choice',
+      question: 'After cancelling matching units one-for-one, what exact target unit survives?',
+      options: [
+        { label: unitDef.targetSymbolPlain, value: 'right' },
+        { label: distractors[0].targetSymbolPlain, value: 'd1' },
+        { label: unitDef.siSymbolPlain, value: 'si' }
+      ],
+      correctValue: 'right',
+      misconceptions: {
+        d1: `Look at the green uncancelled boxes above and combine repeated units using a × a = a².`,
+        si: `${unitDef.siSymbolPlain} was our starting SI unit! Those old m and s units got cancelled out.`
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    const { unitDef } = ctx.params;
+    const { targetExpandedTop, targetExpandedBot } = ctx.derived;
+    return [
+      {
+        tag: 'Read Surviving Top Units',
+        q: 'Which green uncancelled unit(s) remain in the TOP (numerator)?',
+        a: targetExpandedTop.length ? targetExpandedTop.join(' × ') : 'None (just 1).'
+      },
+      {
+        tag: 'Read Surviving Bottom Units',
+        q: 'Which green uncancelled unit(s) remain in the BOTTOM (denominator)?',
+        a: targetExpandedBot.length ? targetExpandedBot.join(' × ') : 'None (just 1).'
+      },
+      {
+        tag: 'Write Compact Unit',
+        q: 'Using a × a = a² to pack any repeated units, what final unit do we get?',
+        a: `${unitDef.targetSymbolPlain}.`
+      }
+    ];
+  }
+}
+
+class Step_11_SeparateNumbers extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'separate_numbers',
+      ruleName: 'Multiply Fractions & Drop × 1',
+      title: 'Collect All Numbers and Drop Multiplying by 1',
+      readOnlyDependencies: ['params.unitDef', 'derived.topNumericRaw', 'derived.botNumericRaw', 'derived.topNonOne', 'derived.botNonOne']
+    });
+  }
+
+  buildWhatWeDo() {
+    return 'Multiply top numbers together, bottom numbers together, and simplify away every × 1.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { unitDef } = ctx.params;
+    const { topNumericRaw, botNumericRaw, topNonOne, botNonOne } = ctx.derived;
+    const rawTop = topNumericRaw.map((n) => MathToolkit.formatWithCommas(n)).join(' × ');
+    const rawBot = botNumericRaw.map((n) => MathToolkit.formatWithCommas(n)).join(' × ');
+    const cleanTop = topNonOne.length ? topNonOne.map((n) => MathToolkit.formatWithCommas(n)).join(' × ') : '1';
+    const cleanBot = botNonOne.length ? botNonOne.map((n) => MathToolkit.formatWithCommas(n)).join(' × ') : '1';
+
+    return `
+      <div class="expr-row">
+        ${ui.frac(rawTop, rawBot)}
+        ${ui.tok(unitDef.targetSymbolHTML, 'ans')}
+      </div>
+      <div class="sub-arrow">↓ &nbsp; Drop multiplying by 1 (since a × 1 = a) &nbsp; ↓</div>
+      <div class="expr-row">
+        ${ui.frac(cleanTop, cleanBot, 'a')}
+        ${ui.tok(unitDef.targetSymbolHTML, 'ans')}
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    const { topNonOne, botNonOne } = ctx.derived;
+    const t = topNonOne.length ? topNonOne.join('×') : '1';
+    const b = botNonOne.length ? botNonOne.join('×') : '1';
+    return `(${t}) / (${b}) ${ctx.params.unitDef.targetSymbolPlain}`;
+  }
+
+  buildWhyItWorks() {
+    return 'Multiplying any number by 1 never changes its value (7 × 1 = 7). Clearing out the 1s leaves only the numbers that actually change the answer.';
+  }
+
+  buildCheckpoint(ctx) {
+    const { botNonOne } = ctx.derived;
+    const botProduct = botNonOne.reduce((acc, n) => acc * n, 1);
+    return {
+      type: 'choice',
+      question: 'Why are we allowed to erase "× 1" from the top and bottom?',
+      options: [
+        { label: 'Multiplying any number by 1 leaves it unchanged', value: 'right' },
+        { label: 'Because 1 equals 0 in fractions', value: 'zero' },
+        { label: 'Because bottom numbers do not matter', value: 'ignore' }
+      ],
+      correctValue: 'right',
+      misconceptions: {
+        zero: 'Careful! Multiplying by 0 would make everything 0, whereas multiplying by 1 keeps the exact same number.',
+        ignore: `Bottom numbers definitely matter (here the denominator is ${MathToolkit.formatWithCommas(botProduct)})! Only multiplying by 1 can be dropped safely.`
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    const { value } = ctx.params;
+    return [
+      {
+        tag: 'Test With Our Number',
+        q: `What do you get when you multiply ${MathToolkit.formatWithCommas(value)} × 1?`,
+        a: `You get ${MathToolkit.formatWithCommas(value)} — the exact same number!`
+      },
+      {
+        tag: 'Test With 1000',
+        q: 'What do you get when you multiply 1000 × 1 × 1?',
+        a: 'Still 1000!'
+      },
+      {
+        tag: 'State the Rule',
+        q: 'So why can we drop all the "× 1" factors without changing the fraction?',
+        a: 'Because multiplying any number by 1 leaves it unchanged.'
+      }
+    ];
+  }
+}
+
+class Step_12_SplitPowersTop extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'split_powers_top',
+      ruleName: 'Collect Powers of 10 (Numerator)',
+      title: 'Pull Out Every Power of 10 From the Top',
+      readOnlyDependencies: ['derived.topSplitItems', 'derived.coreFactors', 'derived.topPow10']
+    });
+  }
+
+  buildWhatWeDo() {
+    return 'Split each top number into (non-10 part) × (power of 10), then add all the 10-exponents.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { topSplitItems, coreFactors, topPow10 } = ctx.derived;
+    const rows = topSplitItems.map((it) => `
+      <tr>
+        <td>${MathToolkit.formatWithCommas(it.raw)}</td>
+        <td>${it.core} × ${ui.pow10(it.pow)}</td>
+        <td style="color:var(--text-muted); font-size:0.86rem;">+${it.pow} power${it.pow === 1 ? '' : 's'} of 10</td>
+      </tr>
+    `).join('');
+
+    const powList = topSplitItems.map((it) => it.pow).join(' + ');
+    return `
+      <table class="info-table" aria-label="Numerator power of 10 split">
+        <thead><tr><th>Top Factor</th><th>Split Into Core × 10ⁿ</th><th>10-Exponent</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <div class="sub-arrow">↓ &nbsp; Add the exponents of 10: ${powList} = <strong>${topPow10}</strong> &nbsp; ↓</div>
+      <div class="math-big">
+        Top = ${ui.tok(coreFactors.join(' × '), 'a')} × ${ui.tok(ui.pow10(topPow10), 'sign')}
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `Top = (${ctx.derived.coreFactors.join(' × ')}) × 10^${ctx.derived.topPow10}`;
+  }
+
+  buildWhyItWorks() {
+    return 'Pulling all trailing zeros out as powers of 10 (like 60 = 6 × 10¹ and 1000 = 1 × 10³) keeps the remaining multiplication small and easy to track!';
+  }
+
+  buildCheckpoint(ctx) {
+    const { topPow10, numSixCount, valSplit } = ctx.derived;
+    return {
+      type: 'number',
+      question: 'When we collect all powers of 10 from the TOP (numerator), what is the total exponent of 10 (the n in 10ⁿ)?',
+      correctValue: topPow10,
+      misconceptions: {
+        [String(numSixCount)]: valSplit.power > 0
+          ? `Don't forget the ${valSplit.power} power(s) of 10 inside our starting number ${MathToolkit.formatWithCommas(ctx.params.value)}!`
+          : 'Check every row in the table and add all numbers in the rightmost column.',
+        [String(topPow10 - 1)]: 'Recount the 10-exponents row by row—one power of 10 was missed!'
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    const { topSplitItems, topPow10 } = ctx.derived;
+    const hints = [];
+    let running = 0;
+    topSplitItems.forEach((it, idx) => {
+      if (idx === 0) {
+        running = it.pow;
+        hints.push({
+          tag: 'First Factor',
+          q: `Look at Row 1 (${MathToolkit.formatWithCommas(it.raw)} = ${it.core} × 10^${it.pow}): how many powers of 10 come from it?`,
+          a: `${it.pow} (running total = ${running}).`
+        });
+      } else {
+        const prev = running;
+        running += it.pow;
+        hints.push({
+          tag: `Add Row ${idx + 1}`,
+          q: `Row ${idx + 1} (${it.raw}) adds ${it.pow} more power(s) of 10. What is ${prev} + ${it.pow}?`,
+          a: `${prev} + ${it.pow} = ${running}.`
+        });
+      }
+    });
+    if (hints.length < 3) {
+      hints.push({
+        tag: 'Check All Rows',
+        q: `Are there any other rows left in the top table?`,
+        a: `No — we counted every single top factor.`
+      });
+    }
+    hints.push({
+      tag: 'Total Top Exponent',
+      q: `So what is the total power of 10 in the top (numerator)?`,
+      a: `10^${topPow10}, so enter ${topPow10}.`
+    });
+    return hints;
+  }
+}
+
+class Step_13_DenomPowerTen extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'denom_power_ten',
+      ruleName: 'Denominator as a Power of 10',
+      title: 'Write the Bottom (Denominator) as a Power of 10',
+      readOnlyDependencies: ['derived.botNonOne', 'derived.botPow10']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return ctx.derived.botPow10 > 0
+      ? 'Rewrite each 1000 in the bottom as 10³ and combine them into one power of 10.'
+      : 'Notice that the bottom is just 1 (which equals 10⁰, zero powers of 10).';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { botNonOne, botPow10, coreFactors, topPow10 } = ctx.derived;
+    const { unitDef } = ctx.params;
+    let explainHTML = '';
+    if (botPow10 === 0) {
+      explainHTML = `Bottom is <strong>1</strong> = ${ui.tok(ui.pow10(0), 'b')} (since 10<sup>0</sup> = 1)`;
+    } else if (botNonOne.length === 1) {
+      explainHTML = `1000 = 10 × 10 × 10 = ${ui.tok(ui.pow10(3), 'b')}`;
+    } else {
+      explainHTML = `1000 × 1000 = 10<sup>3</sup> × 10<sup>3</sup> = 10<sup>3+3</sup> = ${ui.tok(ui.pow10(6), 'b')}`;
+    }
+
+    return `
+      <div class="math-big">${explainHTML}</div>
+      <div class="sub-arrow">↓ &nbsp; Our fraction is now super clean &nbsp; ↓</div>
+      <div class="expr-row">
+        ${ui.frac(`${coreFactors.join(' × ')} × ${ui.pow10(topPow10)}`, botPow10 === 0 ? '1' : ui.pow10(botPow10), 'b')}
+        ${ui.tok(unitDef.targetSymbolHTML, 'ans')}
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `Bottom = 10^${ctx.derived.botPow10}`;
+  }
+
+  buildWhyItWorks() {
+    return 'Writing 1000 as 10³ (or 1,000,000 as 10⁶) puts the bottom in the exact same base-10 language as the top so we can combine them using exponent laws.';
+  }
+
+  buildCheckpoint(ctx) {
+    const { botPow10 } = ctx.derived;
+    return {
+      type: 'number',
+      question: 'When the bottom (denominator) is written as 10ⁿ, what is the exponent n?',
+      correctValue: botPow10,
+      misconceptions: {
+        '3': botPow10 === 6 ? 'One 1000 gives 10³, but here we have TWO copies (1000 × 1000 = 10³ × 10³ = 10⁶)!' : 'Check the bottom: here it is 1 = 10⁰, not 1000.',
+        '1000': 'Careful! 1000 is the whole number, not the exponent. How many 10s multiply to make 1000? Three (10³), so enter the exponent!'
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    const { botNonOne, botPow10 } = ctx.derived;
+    if (botPow10 === 0) {
+      return [
+        {
+          tag: 'Check the Bottom',
+          q: 'In Step ' + ctx.getDisplayNumber('separate_numbers') + ', what number sits in the bottom (denominator)?',
+          a: 'Just the number 1 (there are no 1000s in the bottom).'
+        },
+        {
+          tag: 'Count Zeros',
+          q: 'How many zeros does the number 1 have?',
+          a: '0 zeros, because 10⁰ = 1.'
+        },
+        {
+          tag: 'State the Exponent',
+          q: 'So what is the exponent n in 10ⁿ for the bottom?',
+          a: '0.'
+        }
+      ];
+    }
+    return [
+      {
+        tag: 'Count 1000s in Bottom',
+        q: 'How many copies of 1000 sit in the bottom (denominator)?',
+        a: `${botNonOne.length} ${botNonOne.length === 1 ? 'copy' : 'copies'} of 1000.`
+      },
+      {
+        tag: 'Power of 10 for One 1000',
+        q: 'Since 1000 = 10 × 10 × 10, what power of 10 is each 1000?',
+        a: '10³ (exponent 3).'
+      },
+      {
+        tag: 'Total Bottom Exponent',
+        q: `What is 3 × ${botNonOne.length}?`,
+        a: `${botPow10} (so the bottom is 10^${botPow10}).`
+      }
+    ];
+  }
+}
+
+class Step_14_NegativeExponentLaw extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'negative_exponent_law',
+      ruleName: 'Negative Exponent Law: 1 / aⁿ = a⁻ⁿ',
+      title: 'Bring the Bottom Power of 10 Up to the Top',
+      readOnlyDependencies: ['derived.coreFactors', 'derived.topPow10', 'derived.botPow10']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return ctx.derived.botPow10 > 0
+      ? `Move 10^${ctx.derived.botPow10} from bottom to top by flipping its exponent sign to −${ctx.derived.botPow10}.`
+      : 'Because the bottom is already 1 (10⁰), nothing needs to move up!';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { coreFactors, topPow10, botPow10 } = ctx.derived;
+    const { unitDef } = ctx.params;
+    const negExp = -botPow10;
+    return `
+      <div class="note-callout" style="margin-bottom:10px;">
+        <span class="note-tag">Exponent Law (From Workbook)</span>
+        <p class="note-text">
+          <code>1 / a<sup>n</sup> = a<sup>−n</sup></code>.
+          ${botPow10 > 0
+            ? `So <code>1 / 10<sup>${botPow10}</sup> = 10<sup>−${botPow10}</sup></code>.`
+            : `Here the bottom is <code>1</code>, so dividing by 1 leaves the top unchanged (<code>10<sup>0</sup></code>).`}
+        </p>
+      </div>
+      <div class="math-big">
+        ${ui.tok(coreFactors.join(' × '), 'a')} × ${ui.tok(ui.pow10(topPow10), 'sign')}
+        ${botPow10 > 0 ? `× ${ui.tok(ui.pow10(negExp), 'b')}` : ''}
+        ${ui.tok(unitDef.targetSymbolHTML, 'ans')}
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    const { coreFactors, topPow10, botPow10 } = ctx.derived;
+    return botPow10 > 0
+      ? `(${coreFactors.join('×')}) × 10^${topPow10} × 10^-${botPow10}`
+      : `(${coreFactors.join('×')}) × 10^${topPow10} (bottom is 1)`;
+  }
+
+  buildWhyItWorks() {
+    return 'A negative exponent simply means "divide by that power of 10." Writing 1/10³ as 10⁻³ lets us line everything up on one flat row with no fraction bar left!';
+  }
+
+  buildCheckpoint(ctx) {
+    const { botPow10 } = ctx.derived;
+    if (botPow10 === 0) {
+      return {
+        type: 'choice',
+        question: 'Since the denominator is 1, does any power of 10 need a negative exponent here?',
+        options: [
+          { label: 'No, dividing by 1 changes nothing', value: 'right' },
+          { label: 'Yes, write 10⁻³', value: 'm3' },
+          { label: 'Yes, write 10⁻⁶', value: 'm6' }
+        ],
+        correctValue: 'right',
+        misconceptions: {
+          m3: 'Careful! We only write 10⁻³ when 1000 sits in the bottom. Here 1000 was in the TOP, and the bottom is 1!',
+          m6: 'There is no 10⁶ in the bottom here—the bottom is just 1.'
+        }
+      };
+    }
+    return {
+      type: 'number',
+      question: `When 1 / 10^${botPow10} moves up to the numerator as 10ⁿ, what is the signed exponent n? (Include the minus sign!)`,
+      correctValue: -botPow10,
+      misconceptions: {
+        [String(botPow10)]: `Don't forget the minus sign! Moving 10^${botPow10} from the denominator UP to the numerator flips +${botPow10} into −${botPow10}.`
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    const { botPow10 } = ctx.derived;
+    if (botPow10 === 0) {
+      return [
+        {
+          tag: 'Check Denominator',
+          q: `In Step ${ctx.getDisplayNumber('denom_power_ten')}, what was the bottom number?`,
+          a: 'Just 1 (exponent 0).'
+        },
+        {
+          tag: 'Check Division by 1',
+          q: 'Does dividing an expression by 1 change any exponent?',
+          a: 'No! Dividing by 1 leaves everything unchanged.'
+        },
+        {
+          tag: 'Pick the Answer',
+          q: 'So do we need a negative exponent here?',
+          a: 'No, dividing by 1 changes nothing.'
+        }
+      ];
+    }
+    return [
+      {
+        tag: 'Recall Bottom Power',
+        q: `From Step ${ctx.getDisplayNumber('denom_power_ten')}, what power of 10 was in the denominator?`,
+        a: `10^${botPow10}.`
+      },
+      {
+        tag: 'Apply the Law',
+        q: `According to 1 / aⁿ = a⁻ⁿ, what happens to the sign of ${botPow10} when it moves from bottom to top?`,
+        a: `It flips from positive (+${botPow10}) to negative (−${botPow10}).`
+      },
+      {
+        tag: 'State the Signed Exponent',
+        q: `So what exact signed number should you enter for n?`,
+        a: `-${botPow10}.`
+      }
+    ];
+  }
+}
+
+class Step_15_MultiplyCoreDigits extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'multiply_core_digits',
+      ruleName: 'Multiply the Non-10 Core Numbers',
+      title: 'Multiply the Core Numbers Step by Step',
+      readOnlyDependencies: ['derived.valSplit', 'derived.numSixCount', 'derived.timeSixProduct', 'derived.coreProduct']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return ctx.derived.numSixCount > 0
+      ? 'Group the 6s first (6×6 = 36), then multiply neatly with the starting core number.'
+      : 'Because there are no 6s from time units, the core number stays unchanged!';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { valSplit, numSixCount, timeSixProduct, coreProduct } = ctx.derived;
+    const vCore = valSplit.core;
+
+    if (numSixCount === 0) {
+      return `
+        <div class="math-big">
+          Core number: ${ui.tok(vCore, 'a')} × 1 = ${ui.tok(coreProduct, 'ans')}
+        </div>
+        <div class="sub-arrow" style="font-size:0.95rem;">No time unit factors (no 6s) here, so the core number is simply <strong>${coreProduct}</strong>.</div>
+      `;
+    }
+
+    if (numSixCount === 2) {
+      const colHTML = vCore > 1 ? ui.renderVerticalMult(36, vCore) : '';
+      return `
+        <div class="math-big" style="font-size:1.12rem;">
+          First group the two 6s: ${ui.tok('6 × 6 = 36', 'b')}
+        </div>
+        ${vCore > 1 ? `<div class="sub-arrow">↓ &nbsp; Now multiply 36 × ${vCore} &nbsp; ↓</div>${colHTML}` : `<div class="sub-arrow">↓ &nbsp; 1 × 36 = 36 &nbsp; ↓</div>`}
+        <div class="math-big" style="margin-top:8px;">
+          Core Product = ${ui.tok(vCore, 'a')} × ${ui.tok('36', 'b')} = ${ui.tok(coreProduct, 'ans')}
+        </div>
+      `;
+    }
+
+    // numSixCount === 4 (6×6×6×6 = 36×36 = 1296)
+    const col36 = ui.renderVerticalMult(36, 36);
+    const colFinal = vCore > 1 ? ui.renderVerticalMult(1296, vCore) : '';
+    return `
+      <div class="math-big" style="font-size:1.1rem;">
+        Pair the four 6s: (6 × 6) × (6 × 6) = ${ui.tok('36 × 36', 'b')}
+      </div>
+      ${col36}
+      ${vCore > 1
+        ? `<div class="sub-arrow">↓ &nbsp; Now multiply 1296 × ${vCore} &nbsp; ↓</div>${colFinal}`
+        : `<div class="sub-arrow">↓ &nbsp; Starting core is 1, so 1 × 1296 = 1296 &nbsp; ↓</div>`}
+      <div class="math-big" style="margin-top:8px;">
+        Core Product = ${ui.tok(vCore, 'a')} × ${ui.tok('1296', 'b')} = ${ui.tok(coreProduct, 'ans')}
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `Core product = ${MathToolkit.formatWithCommas(ctx.derived.coreProduct)}`;
+  }
+
+  buildWhyItWorks() {
+    return 'Multiplying 6 × 6 = 36 first turns four small numbers into one neat column problem (36 × 36 = 1296), keeping your working memory calm.';
+  }
+
+  buildCheckpoint(ctx) {
+    const { valSplit, timeSixProduct, coreProduct } = ctx.derived;
+    return {
+      type: 'number',
+      question: `What is the exact product of all the non-10 core numbers (${valSplit.core} × ${timeSixProduct})?`,
+      correctValue: coreProduct,
+      misconceptions: {
+        [String(timeSixProduct)]: valSplit.core > 1 ? `That's only the 6s (${timeSixProduct})! Don't forget to multiply by our starting core number ${valSplit.core}.` : 'Recheck the column multiplication above.',
+        [String(valSplit.core + timeSixProduct)]: `Careful! You added ${valSplit.core} + ${timeSixProduct}. Here we must MULTIPLY them!`
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    const { valSplit, numSixCount, timeSixProduct, coreProduct } = ctx.derived;
+    const vCore = valSplit.core;
+    const hints = [];
+
+    if (numSixCount === 0) {
+      hints.push({
+        tag: 'Spot Starting Core',
+        q: `From Step ${ctx.getDisplayNumber('split_powers_top')}, what is the non-10 core of our starting number?`,
+        a: `${vCore}.`
+      });
+      hints.push({
+        tag: 'Check for Any 6s',
+        q: 'Are there any 6s from time factors to multiply by?',
+        a: 'No (0 time factors), so we just multiply by 1.'
+      });
+      hints.push({
+        tag: 'Final Core Product',
+        q: `What is ${vCore} × 1?`,
+        a: `${coreProduct}.`
+      });
+      return hints;
+    }
+
+    hints.push({
+      tag: 'Pair First Two 6s',
+      q: 'Start with the first pair of 6s: what is 6 × 6?',
+      a: '6 × 6 = 36.'
+    });
+
+    if (numSixCount === 4) {
+      hints.push({
+        tag: 'Multiply 36 × 6',
+        q: 'To find 36 × 36, start with the ones digit: what is 36 × 6?',
+        a: '36 × 6 = 216.'
+      });
+      hints.push({
+        tag: 'Multiply 36 × 30',
+        q: 'Next multiply by the tens digit (30): what is 36 × 30?',
+        a: '36 × 3 = 108, so 36 × 30 = 1080.'
+      });
+      hints.push({
+        tag: 'Add Partial Products',
+        q: 'Now add both rows: what is 216 + 1080?',
+        a: '216 + 1080 = 1296.'
+      });
+    }
+
+    if (vCore > 1) {
+      if (vCore >= 10) {
+        const tens = Math.floor(vCore / 10) * 10;
+        const ones = vCore % 10;
+        hints.push({
+          tag: 'Split Core Multiplication',
+          q: `Split ${vCore} into ${tens} + ${ones}. What is ${timeSixProduct} × ${tens}?`,
+          a: `${timeSixProduct * tens}.`
+        });
+        if (ones > 0) {
+          hints.push({
+            tag: 'Multiply Ones Part',
+            q: `And what is ${timeSixProduct} × ${ones}?`,
+            a: `${timeSixProduct * ones}.`
+          });
+          hints.push({
+            tag: 'Combine Both Parts',
+            q: `Add them together: what is ${timeSixProduct * tens} + ${timeSixProduct * ones}?`,
+            a: `${coreProduct}.`
+          });
+        } else {
+          hints.push({
+            tag: 'Final Core Product',
+            q: `So what is ${timeSixProduct} × ${vCore}?`,
+            a: `${coreProduct}.`
+          });
+        }
+      } else {
+        hints.push({
+          tag: 'Multiply by Starting Core',
+          q: `Now multiply ${timeSixProduct} × ${vCore}. What do you get?`,
+          a: `${timeSixProduct} × ${vCore} = ${coreProduct}.`
+        });
+      }
+    } else {
+      hints.push({
+        tag: 'Multiply by 1',
+        q: `Our starting core is 1. What is 1 × ${timeSixProduct}?`,
+        a: `${coreProduct}.`
+      });
+    }
+
+    return hints;
+  }
+}
+
+class Step_16_CombinePowersTen extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'combine_powers_ten',
+      ruleName: 'Product of Powers: aᵐ × aⁿ = aᵐ⁺ⁿ',
+      title: 'Combine the Powers of 10 Into One Exponent',
+      readOnlyDependencies: ['derived.coreProduct', 'derived.topPow10', 'derived.botPow10', 'derived.netPow10']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    const { topPow10, botPow10 } = ctx.derived;
+    return botPow10 > 0
+      ? `Add the exponents ${topPow10} + (−${botPow10}), remembering that "plus of minus is minus."`
+      : `Keep the single power of 10 (${topPow10}) since nothing needed to be subtracted.`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { coreProduct, topPow10, botPow10, netPow10 } = ctx.derived;
+    const { unitDef } = ctx.params;
+    const expSteps = botPow10 > 0
+      ? `
+        <div class="note-callout" style="margin-bottom:10px;">
+          <span class="note-tag">Exponent &amp; Sign Rules (From Workbook)</span>
+          <p class="note-text">
+            1. <code>a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup></code> → <code>10<sup>${topPow10}</sup> × 10<sup>−${botPow10}</sup> = 10<sup>${topPow10} + (−${botPow10})</sup></code><br>
+            2. <strong>Plus of minus is minus</strong> → <code>${topPow10} + (−${botPow10}) = ${topPow10} − ${botPow10} = ${MathToolkit.formatSignedExp(netPow10)}</code>
+          </p>
+        </div>
+      `
+      : `
+        <div class="note-callout" style="margin-bottom:10px;">
+          <span class="note-tag">Power of 10 Check</span>
+          <p class="note-text">
+            We have <code>10<sup>${topPow10}</sup> × 10<sup>0</sup> = 10<sup>${topPow10} + 0</sup> = 10<sup>${topPow10}</sup></code>.
+          </p>
+        </div>
+      `;
+
+    return `
+      ${expSteps}
+      <div class="math-big">
+        ${ui.tok(MathToolkit.formatWithCommas(coreProduct), 'a')} × ${ui.tok(ui.pow10(netPow10), 'sign')} ${ui.tok(unitDef.targetSymbolHTML, 'ans')}
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    const { coreProduct, netPow10 } = ctx.derived;
+    return `${MathToolkit.formatWithCommas(coreProduct)} × 10^${netPow10}`;
+  }
+
+  buildWhyItWorks() {
+    return 'When two powers have the exact same base (10), multiplying them simply adds their exponents. Adding a negative exponent is the same as subtracting!';
+  }
+
+  buildCheckpoint(ctx) {
+    const { topPow10, botPow10, netPow10 } = ctx.derived;
+    return {
+      type: 'number',
+      question: `What is the final net exponent of 10 (${topPow10} − ${botPow10})? (Include a minus sign if negative!)`,
+      correctValue: netPow10,
+      misconceptions: {
+        [String(topPow10 + botPow10)]: `Careful! Plus of minus is MINUS, so we subtract (${topPow10} − ${botPow10}), not add (${topPow10} + ${botPow10})!`,
+        [String(-netPow10)]: netPow10 < 0
+          ? `Watch the sign! Because ${botPow10} is larger than ${topPow10}, ${topPow10} − ${botPow10} is NEGATIVE (−${Math.abs(netPow10)}).`
+          : `Because ${topPow10} is larger than ${botPow10}, ${topPow10} − ${botPow10} is POSITIVE (${netPow10}).`
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    const { topPow10, botPow10, netPow10 } = ctx.derived;
+    return [
+      {
+        tag: 'Read Both Exponents',
+        q: `From Steps ${ctx.getDisplayNumber('split_powers_top')} and ${ctx.getDisplayNumber('negative_exponent_law')}, which two exponents of 10 are we combining?`,
+        a: `${topPow10} and ${botPow10 > 0 ? `−${botPow10}` : '0'}.`
+      },
+      {
+        tag: 'Simplify the Sign',
+        q: botPow10 > 0 ? `Since "plus of minus is minus", how do we rewrite ${topPow10} + (−${botPow10})?` : `What is ${topPow10} + 0?`,
+        a: botPow10 > 0 ? `${topPow10} − ${botPow10}.` : `${topPow10}.`
+      },
+      {
+        tag: 'Compute the Difference',
+        q: `What is ${topPow10} − ${botPow10}?`,
+        a: netPow10 < 0
+          ? `Since ${botPow10} is ${Math.abs(netPow10)} bigger than ${topPow10}, ${topPow10} − ${botPow10} = -${Math.abs(netPow10)}.`
+          : `${netPow10}.`
+      }
+    ];
+  }
+}
+
+class Step_17_ApplyNetPower extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'apply_net_power',
+      ruleName: 'Evaluate Power of 10 & Place Decimal',
+      title: 'Apply the Final Power of 10 to Get the Number',
+      readOnlyDependencies: ['derived.coreProduct', 'derived.netPow10', 'derived.finalStr', 'derived.finalDisplay']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    const { netPow10 } = ctx.derived;
+    if (netPow10 > 0) return `Multiply by 10^${netPow10} (add ${netPow10} zero${netPow10 === 1 ? '' : 's'} to the right).`;
+    if (netPow10 === 0) return 'Remember 10⁰ = 1, so multiplying by 1 leaves the number unchanged.';
+    return `Divide by 10^${Math.abs(netPow10)} by shifting the decimal point LEFT ${Math.abs(netPow10)} place${Math.abs(netPow10) === 1 ? '' : 's'}.`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { coreProduct, netPow10, finalDisplay } = ctx.derived;
+    const { unitDef } = ctx.params;
+    const absExp = Math.abs(netPow10);
+    const powVal = MathToolkit.formatWithCommas(Math.pow(10, absExp));
+    let ruleBox = '';
+
+    if (netPow10 > 0) {
+      const tensExpand = Array(absExp).fill('10').join(' × ');
+      ruleBox = `
+        <div class="note-callout" style="margin-bottom:10px;">
+          <span class="note-tag">Positive Power of 10</span>
+          <p class="note-text">
+            <code>10<sup>${absExp}</sup> = ${tensExpand} = ${powVal}</code>.<br>
+            Multiplying a whole number by <strong>${powVal}</strong> attaches <strong>${absExp} zero${absExp === 1 ? '' : 's'}</strong> on the right!
+          </p>
+        </div>
+      `;
+    } else if (netPow10 === 0) {
+      ruleBox = `
+        <div class="note-callout" style="margin-bottom:10px;">
+          <span class="note-tag">Zero Power of 10</span>
+          <p class="note-text">
+            Any nonzero number to the power 0 equals <strong>1</strong>: <code>10<sup>0</sup> = 1</code>.<br>
+            So <code>${MathToolkit.formatWithCommas(coreProduct)} × 1 = ${finalDisplay}</code>.
+          </p>
+        </div>
+      `;
+    } else {
+      ruleBox = `
+        <div class="note-callout" style="margin-bottom:10px;">
+          <span class="note-tag">Negative Power of 10 (Decimal Shift Left)</span>
+          <p class="note-text">
+            <code>10<sup>−${absExp}</sup> = 1 / 10<sup>${absExp}</sup> = 1 / ${powVal}</code>.<br>
+            Start at the decimal point on the right end of <strong>${coreProduct}.</strong> and hop <strong>${absExp} place${absExp === 1 ? '' : 's'} LEFT</strong>!
+          </p>
+        </div>
+      `;
+    }
+
+    return `
+      ${ruleBox}
+      <div class="hop-box">
+        ${MathToolkit.formatWithCommas(coreProduct)} × ${ui.pow10(netPow10)}
+        &nbsp;=&nbsp;
+        <span class="boxed-answer">${finalDisplay}</span>
+        ${ui.tok(unitDef.targetSymbolHTML, 'ans')}
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `${ctx.derived.finalDisplay} ${ctx.params.unitDef.targetSymbolPlain}`;
+  }
+
+  buildWhyItWorks() {
+    return 'In our base-10 number system, each positive power of 10 multiplies by 10 (shifting right), 10⁰ = 1 stays put, and each negative power of 10 divides by 10 (shifting the decimal point left).';
+  }
+
+  buildCheckpoint(ctx) {
+    const { coreProduct, netPow10, finalNumeric, finalStr } = ctx.derived;
+    const misconceptions = {};
+    if (netPow10 !== 0) {
+      const wrongWayStr = MathToolkit.exactDecimalShift(coreProduct, -netPow10);
+      misconceptions[wrongWayStr] = netPow10 < 0
+        ? `Watch the direction! Because the exponent is NEGATIVE (−${Math.abs(netPow10)}), shift the decimal point LEFT (making it smaller), not right!`
+        : `Because the exponent is POSITIVE (+${netPow10}), shift RIGHT (adding ${netPow10} zero${netPow10 === 1 ? '' : 's'}), not left!`;
+    }
+    if (netPow10 !== 0) {
+      misconceptions[String(coreProduct)] = `You typed the core product (${coreProduct}) before applying 10^${netPow10}!`;
+    }
+    return {
+      type: 'number',
+      question: `Type the final numeric value for ${coreProduct} × 10^${netPow10}:`,
+      correctValue: finalNumeric,
+      tolerance: 1e-9,
+      misconceptions,
+      placeholder: 'e.g. ' + (finalStr.includes('.') ? '25.2' : '129600')
+    };
+  }
+
+  buildHints(ctx) {
+    const { coreProduct, netPow10, finalStr } = ctx.derived;
+    const absExp = Math.abs(netPow10);
+    if (netPow10 > 0) {
+      return [
+        {
+          tag: 'Check Sign of Exponent',
+          q: `Is the exponent +${absExp} positive or negative?`,
+          a: `Positive (+${absExp}), which means we multiply by 10 a total of ${absExp} ${absExp === 1 ? 'time' : 'times'}.`
+        },
+        {
+          tag: 'Count Zeros to Attach',
+          q: `How many zeros do we attach to the right end of ${coreProduct}?`,
+          a: `Exactly ${absExp} zero${absExp === 1 ? '' : 's'}.`
+        },
+        {
+          tag: 'Read Final Number',
+          q: `When we attach ${absExp} zero${absExp === 1 ? '' : 's'} to ${coreProduct}, what number do we get?`,
+          a: `${finalStr}.`
+        }
+      ];
+    }
+    if (netPow10 === 0) {
+      return [
+        {
+          tag: 'Recall Zero Exponent Rule',
+          q: 'What does 10⁰ equal?',
+          a: '10⁰ = 1.'
+        },
+        {
+          tag: 'Multiply by 1',
+          q: `What is ${coreProduct} × 1?`,
+          a: `${coreProduct}.`
+        },
+        {
+          tag: 'Confirm Final Number',
+          q: 'So what exact number should you enter?',
+          a: `${finalStr}.`
+        }
+      ];
+    }
+    return [
+      {
+        tag: 'Check Sign of Exponent',
+        q: `Is the exponent −${absExp} positive or negative?`,
+        a: `Negative (−${absExp}), which means we divide by ${Math.pow(10, absExp)} and shift the decimal point LEFT.`
+      },
+      {
+        tag: 'Locate Starting Decimal',
+        q: `Where does the hidden decimal point sit on the whole number ${coreProduct}?`,
+        a: `Right after the last digit: ${coreProduct}.`
+      },
+      {
+        tag: 'Hop Left Step by Step',
+        q: `If you hop the decimal point LEFT ${absExp} place${absExp === 1 ? '' : 's'} from ${coreProduct}., what number do you land on?`,
+        a: `${finalStr} (drop any extra trailing zero after the decimal point).`
+      }
+    ];
+  }
+}
+
+class Step_18_FinalAnswerCheck extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'final_answer_check',
+      ruleName: 'Final Sentence & Physical Reasonableness Check',
+      title: 'Write the Final Sentence & Sanity-Check the Size',
+      readOnlyDependencies: ['params.unitDef', 'params.value', 'derived.finalDisplay', 'derived.finalNumeric']
+    });
+  }
+
+  buildWhatWeDo() {
+    return 'Write the complete workbook answer sentence and verify that the size makes real-world sense.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const { unitDef, value } = ctx.params;
+    const { finalDisplay } = ctx.derived;
+    const valDisp = MathToolkit.formatWithCommas(value);
+    return `
+      <div class="math-big" style="font-family:var(--font-sans); font-size:1.25rem; background:#FFFFFF; border:2px solid var(--ans-border); border-radius:12px; padding:16px;">
+        <strong>Ans:</strong> ${ui.tok(`${valDisp} ${unitDef.siSymbolHTML}`, 'a')} is
+        <span class="boxed-answer">${finalDisplay} ${unitDef.targetSymbolHTML}</span>
+      </div>
+      <div class="note-callout" style="margin-top:12px;">
+        <span class="note-tag">Physical Reasonableness Check</span>
+        <p class="note-text">${unitDef.intuition}</p>
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    const { unitDef, value } = ctx.params;
+    return `Ans: ${MathToolkit.formatWithCommas(value)} ${unitDef.siSymbolPlain} = ${ctx.derived.finalDisplay} ${unitDef.targetSymbolPlain}`;
+  }
+
+  buildWhyItWorks() {
+    return 'Strong scientists and engineers always check two things at the finish line: (1) Did I attach the exact new unit? (2) Does the new number being larger or smaller make physical sense?';
+  }
+
+  buildCheckpoint(ctx) {
+    const { value, unitDef } = ctx.params;
+    const { finalNumeric, finalDisplay } = ctx.derived;
+    const gotLarger = finalNumeric > value;
+    return {
+      type: 'choice',
+      question: `Compared to the starting number (${MathToolkit.formatWithCommas(value)}), did the converted number (${finalDisplay}) become larger or smaller—and does it carry the right unit (${unitDef.targetSymbolPlain})?`,
+      options: [
+        { label: `${gotLarger ? 'Larger' : 'Smaller'}, with unit ${unitDef.targetSymbolPlain}`, value: 'right' },
+        { label: `${gotLarger ? 'Smaller' : 'Larger'}, with unit ${unitDef.targetSymbolPlain}`, value: 'wrongDir' },
+        { label: `${gotLarger ? 'Larger' : 'Smaller'}, keeping old SI unit ${unitDef.siSymbolPlain}`, value: 'oldUnit' }
+      ],
+      correctValue: 'right',
+      misconceptions: {
+        wrongDir: `Compare the two numbers directly: ${finalDisplay} is ${gotLarger ? 'LARGER' : 'SMALLER'} than ${MathToolkit.formatWithCommas(value)}.`,
+        oldUnit: `Don't forget to switch to the new target unit! After converting, the unit is ${unitDef.targetSymbolPlain}, not ${unitDef.siSymbolPlain}.`
+      }
+    };
+  }
+
+  buildHints(ctx) {
+    const { value, unitDef } = ctx.params;
+    const { finalNumeric, finalDisplay } = ctx.derived;
+    const gotLarger = finalNumeric > value;
+    return [
+      {
+        tag: 'Compare the Two Numbers',
+        q: `Which number is bigger: our starting value ${MathToolkit.formatWithCommas(value)} or our converted value ${finalDisplay}?`,
+        a: `${gotLarger ? finalDisplay : MathToolkit.formatWithCommas(value)} is bigger, so the converted number became ${gotLarger ? 'Larger' : 'Smaller'}.`
+      },
+      {
+        tag: 'Verify the Target Unit',
+        q: `From Step ${ctx.getDisplayNumber('cancel_units')}, what surviving unit belongs on ${finalDisplay}?`,
+        a: `${unitDef.targetSymbolPlain}.`
+      },
+      {
+        tag: 'Match Full Verification',
+        q: 'Putting direction and target unit together, which choice verifies our complete answer?',
+        a: `${gotLarger ? 'Larger' : 'Smaller'}, with unit ${unitDef.targetSymbolPlain}.`
+      }
+    ];
+  }
+}
+
+/* ================= [MODULE: STEP REGISTRY] ================= */
+const StepRegistry = (() => {
+  const steps = Object.freeze([
+    new Step_01_ReadQuestion(),
+    new Step_02_UnpackBaseUnits(),
+    new Step_03_ExpandPowers(),
+    new Step_04_AuditBaseUnits(),
+    new Step_05_RecallFacts(),
+    new Step_06_UnderstandUnitFactor(),
+    new Step_07_BuildLengthFactors(),
+    new Step_08_BuildTimeFactors(),
+    new Step_09_AssembleExpression(),
+    new Step_10_CancelUnits(),
+    new Step_11_SeparateNumbers(),
+    new Step_12_SplitPowersTop(),
+    new Step_13_DenomPowerTen(),
+    new Step_14_NegativeExponentLaw(),
+    new Step_15_MultiplyCoreDigits(),
+    new Step_16_CombinePowersTen(),
+    new Step_17_ApplyNetPower(),
+    new Step_18_FinalAnswerCheck()
+  ]);
+
+  const indexByKey = new Map();
+  steps.forEach((s, i) => {
+    if (indexByKey.has(s.stepKey)) throw new Error(`Duplicate stepKey: ${s.stepKey}`);
+    indexByKey.set(s.stepKey, i);
+  });
+
+  function getSteps() { return steps; }
+  function getTotalSteps() { return steps.length; }
+  function getAt(idx) { return steps[idx]; }
+  function getDisplayNumber(stepKey) {
+    const idx = indexByKey.get(stepKey);
+    if (idx === undefined) throw new Error(`Unknown stepKey lookup: ${stepKey}`);
+    return idx + 1;
+  }
+
+  return Object.freeze({ getSteps, getTotalSteps, getAt, getDisplayNumber });
+})();
+
+/* ================= [MODULE: STORAGE SERVICE] ================= */
+const StorageService = (() => {
+  function load() {
+    try {
+      const raw = localStorage.getItem(CONFIG.storageKey);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          completed: Number(parsed.completed) || 0,
+          streak: Number(parsed.streak) || 0
+        };
+      }
+    } catch (e) {}
+    return { completed: 0, streak: 0 };
+  }
+
+  function save(stats) {
+    try {
+      localStorage.setItem(CONFIG.storageKey, JSON.stringify(stats));
+    } catch (e) {}
+  }
+
+  return Object.freeze({ load, save });
+})();
+
+/* ================= [MODULE: STATE MANAGER] ================= */
+class StateManager {
+  constructor() {
+    this.ctx = null;
+    this.currentIndex = 0;
+    this.mode = CONFIG.defaultMode;
+    this.solvedKeys = new Set();
+    this.hintTierByKey = {};
+    this.whyOpenByKey = {};
+    this.feedbackByKey = {};
+    this.completedProblem = false;
+    this.unitFilter = 'random';
+    this.stats = StorageService.load();
+  }
+
+  startNewProblem(ctx) {
+    this.ctx = ctx;
+    this.currentIndex = 0;
+    this.solvedKeys = new Set();
+    this.hintTierByKey = {};
+    this.whyOpenByKey = {};
+    this.feedbackByKey = {};
+    this.completedProblem = false;
+  }
+
+  setMode(newMode) {
+    this.mode = newMode;
+    this.feedbackByKey = {};
+  }
+
+  getActiveStep() {
+    return StepRegistry.getAt(this.currentIndex);
+  }
+
+  isSolved(stepKey) {
+    return this.solvedKeys.has(stepKey);
+  }
+
+  markSolved(stepKey) {
+    this.solvedKeys.add(stepKey);
+  }
+
+  getHintTier(stepKey) {
+    return this.hintTierByKey[stepKey] || 0;
+  }
+
+  advanceHint(stepKey, totalHints) {
+    const nextTier = Math.min(this.getHintTier(stepKey) + 1, totalHints);
+    this.hintTierByKey[stepKey] = nextTier;
+    if (nextTier >= totalHints) {
+      this.markSolved(stepKey);
+      this.feedbackByKey[stepKey] = {
+        ok: true,
+        message: 'All step-by-step hints unlocked! You can now click Next Step to continue.'
+      };
+    }
+    return nextTier;
+  }
+
+  toggleWhy(stepKey) {
+    this.whyOpenByKey[stepKey] = !this.whyOpenByKey[stepKey];
+  }
+
+  isWhyOpen(stepKey) {
+    return Boolean(this.whyOpenByKey[stepKey]);
+  }
+
+  setFeedback(stepKey, ok, message) {
+    this.feedbackByKey[stepKey] = { ok, message };
+  }
+
+  getFeedback(stepKey) {
+    return this.feedbackByKey[stepKey] || null;
+  }
+
+  goPrev() {
+    if (this.currentIndex > 0) {
+      this.currentIndex -= 1;
+      const prevKey = this.getActiveStep().stepKey;
+      this.markSolved(prevKey);
+    }
+  }
+
+  goNext() {
+    const total = StepRegistry.getTotalSteps();
+    if (this.currentIndex >= total - 1) {
+      this.completedProblem = true;
+      this.stats.completed += 1;
+      this.stats.streak += 1;
+      StorageService.save(this.stats);
+      return 'completed';
+    }
+    this.currentIndex += 1;
+    return 'advanced';
+  }
+
+  reviewFromStart() {
+    this.completedProblem = false;
+    this.currentIndex = 0;
+    StepRegistry.getSteps().forEach((s) => this.markSolved(s.stepKey));
+  }
+}
+
+/* ================= [MODULE: UI RENDERER] ================= */
+const UIRenderer = (() => {
+  function renderStats(stats) {
+    document.getElementById('stat-completed').textContent = `Completed: ${stats.completed}`;
+    document.getElementById('stat-streak').textContent = `Streak: ${stats.streak}`;
+  }
+
+  function renderTeacherDrawer(unitFilter) {
+    const rows = CONFIG.derivedUnits.map((u) => {
+      const rangeStr = u.valueSpec.type === 'range'
+        ? `${u.valueSpec.min} to ${u.valueSpec.max} (step ${u.valueSpec.step})`
+        : `${MathToolkit.formatWithCommas(u.valueSpec.values[0])} to ${MathToolkit.formatWithCommas(u.valueSpec.values[u.valueSpec.values.length - 1])} (${u.valueSpec.values.length} clean values)`;
+      return `<tr><td>${u.displayName}</td><td><code>${u.siSymbolPlain}</code> → <code>${u.targetSymbolPlain}</code></td><td>${rangeStr}</td></tr>`;
+    }).join('');
+
+    const options = `<option value="random" ${unitFilter === 'random' ? 'selected' : ''}>Random Derived Unit (Default)</option>` +
+      CONFIG.derivedUnits.map((u) => `<option value="${u.id}" ${unitFilter === u.id ? 'selected' : ''}>Only: ${u.displayName} (${u.siSymbolPlain})</option>`).join('');
+
+    document.getElementById('settings-drawer').innerHTML = `
+      <h3>Derived Units &amp; Ranges (Editable in CONFIG)</h3>
+      <p style="margin:0 0 6px 0;">
+        <strong>Total Atomic Micro-Steps:</strong> ${StepRegistry.getTotalSteps()} encapsulated OOP steps (covers PDF solution + unchanged <code>kg</code>, hidden denominator <code>1</code>, opposite-side unit-factor orientation, flipped denominator metres, and positive/zero/negative net powers of 10).
+      </p>
+      <table class="drawer-table">
+        <thead><tr><th>Derived Quantity</th><th>SI → km-kg-h</th><th>Possible Value Range</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <div class="drawer-actions">
+        <label for="unit-filter-select" style="font-weight:800;">Unit Pool:</label>
+        <select id="unit-filter-select" class="drawer-select">${options}</select>
+        <button type="button" id="btn-load-pdf-example" class="btn-sm">Load PDF Example (10 m/s²)</button>
+      </div>
+    `;
+  }
+
+  function renderBannerAndProgress(state) {
+    const { unitDef, value } = state.ctx.params;
+    const banner = document.getElementById('problem-banner');
+    banner.setAttribute('data-problem-id', state.ctx.problemId);
+
+    document.getElementById('problem-statement').innerHTML =
+      `Convert ${unitDef.name} of <span class="tok tok-a">${MathToolkit.formatWithCommas(value)} ${unitDef.siSymbolHTML}</span> to <span class="tok tok-ans">${unitDef.targetSymbolHTML}</span>.`;
+
+    const total = StepRegistry.getTotalSteps();
+    const shownStepNum = state.completedProblem ? total : state.currentIndex + 1;
+    const pct = Math.round((shownStepNum / total) * 100);
+    document.getElementById('progress-text').textContent = state.completedProblem
+      ? `All ${total} Steps Completed!`
+      : `Step ${shownStepNum} of ${total}`;
+    document.getElementById('progress-pct').textContent = `${pct}%`;
+    document.getElementById('progress-fill').style.width = `${pct}%`;
+  }
+
+  function renderAuditTrail(state) {
+    const auditTrail = document.getElementById('audit-trail');
+    const auditList = document.getElementById('audit-list');
+    const completedCount = state.completedProblem ? StepRegistry.getTotalSteps() : state.currentIndex;
+
+    if (completedCount === 0) {
+      auditTrail.classList.add('hidden');
+      return;
+    }
+
+    auditTrail.classList.remove('hidden');
+    const rows = [];
+    for (let i = 0; i < completedCount; i++) {
+      const s = StepRegistry.getAt(i);
+      const summaryText = s.buildSummaryResult(state.ctx);
+      rows.push(`
+        <div class="completed-step" data-step-key="${s.stepKey}">
+          <span class="completed-step-title">✓ Step ${i + 1}: ${s.title}</span>
+          <span class="completed-step-result">${summaryText}</span>
+        </div>
+      `);
+    }
+    auditList.innerHTML = rows.join('');
+  }
+
+  function renderActiveStepCard(state, vm) {
+    const stepNum = state.currentIndex + 1;
+    const total = StepRegistry.getTotalSteps();
+    const isFirst = state.currentIndex === 0;
+    const isLast = state.currentIndex === total - 1;
+    const solved = state.isSolved(vm.stepKey);
+    const needPracticeUnlock = state.mode === 'practice' && !solved;
+    const hintTier = state.getHintTier(vm.stepKey);
+    const totalHints = vm.checkpoint.hints.length;
+    const whyOpen = state.isWhyOpen(vm.stepKey);
+    const fb = state.getFeedback(vm.stepKey);
+
+    let checkpointHTML = '';
+    if (state.mode === 'practice') {
+      const cp = vm.checkpoint;
+      let controls = '';
+      if (cp.type === 'choice') {
+        controls = `<div class="choice-row">` + cp.options.map((opt) =>
+          `<button type="button" class="choice-btn" data-choice-val="${opt.value}">${opt.label}</button>`
+        ).join('') + `</div>`;
+      } else {
+        controls = `
+          <div class="input-row">
+            <input type="text" inputmode="decimal" class="ans-input" id="practice-input" placeholder="${cp.placeholder || '?'}" aria-label="Your numeric answer">
+            <button type="button" class="btn-primary" id="btn-check-num">Check</button>
+          </div>
+        `;
+      }
+
+      const fbHTML = fb
+        ? `<div class="feedback-msg ${fb.ok ? 'feedback-ok' : 'feedback-hint'}">${fb.message}</div>`
+        : '';
+
+      checkpointHTML = `
+        <div class="checkpoint-box" data-region="checkpoint">
+          <p class="checkpoint-q">Your turn: ${cp.question}</p>
+          ${controls}
+          <div id="feedback-slot" data-region="feedback">${fbHTML}</div>
+        </div>
+      `;
+    }
+
+    const hintBtnLabel = hintTier === 0
+      ? `Need a Hint? (0/${totalHints})`
+      : hintTier < totalHints
+        ? `Show Next Hint (${hintTier}/${totalHints})`
+        : `All Hints Shown (${totalHints}/${totalHints})`;
+
+    const area = document.getElementById('active-step-area');
+    area.innerHTML = `
+      <article class="step-card step--${vm.stepKey}"
+        data-region="step-card"
+        data-step-key="${vm.stepKey}"
+        data-step-num="${stepNum}"
+        data-step-total="${total}"
+        data-step-version="${vm.version}">
+        <div class="step-badge-row" data-region="badge-row">
+          <span class="step-badge">Step ${stepNum} of ${total}</span>
+          <span class="rule-chip">${vm.ruleName}</span>
+        </div>
+        <h2 class="step-title" data-region="title">${vm.title}</h2>
+        <p class="what-we-do" data-region="what-we-do">${vm.whatWeDo}</p>
+
+        <div class="math-stage" data-region="math-stage">
+          ${vm.visualHTML}
+        </div>
+
+        ${checkpointHTML}
+
+        <div class="helper-row">
+          <button type="button" class="btn-sm" id="btn-why">${whyOpen ? 'Hide Why' : 'Why does this work?'}</button>
+          ${state.mode === 'practice' ? `<button type="button" class="btn-sm" id="btn-hint" ${hintTier >= totalHints ? 'disabled' : ''}>${hintBtnLabel}</button>` : ''}
+        </div>
+
+        ${whyOpen ? `<div class="info-panel" data-region="why-panel"><strong>Why:</strong> ${vm.whyItWorks}</div>` : ''}
+        ${HintEngine.renderTrailHTML(vm.checkpoint.hints, hintTier)}
+
+        <div class="nav-footer" data-region="nav-footer">
+          <button type="button" id="btn-prev" ${isFirst ? 'disabled' : ''}>← Previous Step</button>
+          <button type="button" id="btn-next" class="btn-primary" ${needPracticeUnlock ? 'disabled' : ''}>
+            ${isLast ? 'Finish Problem ✓' : 'Next Step →'}
+          </button>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderErrorBoundary(state, step, err) {
+    const stepNum = state.currentIndex + 1;
+    const total = StepRegistry.getTotalSteps();
+    const isFirst = state.currentIndex === 0;
+    const isLast = state.currentIndex === total - 1;
+    document.getElementById('active-step-area').innerHTML = `
+      <article class="error-boundary-card" data-step-key="${step.stepKey}">
+        <h2 style="margin:0 0 8px 0;">Step Isolation Notice</h2>
+        <p style="margin:0 0 8px 0;">One isolated step encountered an unexpected issue, but your session is safe.</p>
+        <p style="margin:0 0 12px 0; font-family:var(--font-math); font-size:0.88rem;">
+          stepKey: ${step.stepKey} | Step ${stepNum}/${total} | v${step.version} | ${state.ctx.problemId}<br>
+          Error: ${err && err.message ? err.message : 'Unknown error'}
+        </p>
+        <div class="nav-footer">
+          <button type="button" id="btn-prev" ${isFirst ? 'disabled' : ''}>← Previous Step</button>
+          <button type="button" id="btn-next" class="btn-primary">${isLast ? 'Finish Problem ✓' : 'Next Step →'}</button>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderSummary(state) {
+    const { unitDef, value } = state.ctx.params;
+    const { topPow10, botPow10, netPow10, coreProduct, finalDisplay } = state.ctx.derived;
+    const valDisp = MathToolkit.formatWithCommas(value);
+    const summary = document.getElementById('summary-area');
+    summary.innerHTML = `
+      <div class="summary-card">
+        <h2>Well Done! You Completed All ${StepRegistry.getTotalSteps()} Steps</h2>
+        <p style="margin:0; color:var(--text-muted);">Every unit factor, cancellation, and power of 10 is cleanly verified from start to finish.</p>
+
+        <table class="summary-table">
+          <tr><th>Quantity</th><td>${unitDef.displayName}</td></tr>
+          <tr><th>Starting SI Value</th><td>${valDisp} ${unitDef.siSymbolHTML}</td></tr>
+          <tr><th>Target Unit</th><td>${unitDef.targetSymbolHTML}</td></tr>
+          <tr><th>Core Non-10 Product</th><td>${MathToolkit.formatWithCommas(coreProduct)}</td></tr>
+          <tr><th>Powers of 10</th><td>10<sup>${topPow10}</sup> / 10<sup>${botPow10}</sup> = 10<sup>${MathToolkit.formatSignedExp(netPow10)}</sup></td></tr>
+          <tr><th>Final Answer</th><td><strong>Ans: ${valDisp} ${unitDef.siSymbolHTML} is ${finalDisplay} ${unitDef.targetSymbolHTML}</strong></td></tr>
+        </table>
+
+        <div class="btn-group" style="justify-content:center; margin-top:16px;">
+          <button type="button" class="btn-primary" id="btn-summary-new">Practice Another (New Numbers)</button>
+          <button type="button" id="btn-summary-review">Review Steps Again</button>
+        </div>
+      </div>
+    `;
+  }
+
+  return Object.freeze({
+    renderStats,
+    renderTeacherDrawer,
+    renderBannerAndProgress,
+    renderAuditTrail,
+    renderActiveStepCard,
+    renderErrorBoundary,
+    renderSummary
+  });
+})();
+
+/* ================= [MODULE: GAME CONTROLLER] ================= */
+const GameController = (() => {
+  const state = new StateManager();
+
+  function generateNewProblem(forcedUnitId = null, forcedValue = null) {
+    const pickUnit = forcedUnitId !== null ? forcedUnitId : (state.unitFilter === 'random' ? null : state.unitFilter);
+    const { unitDef, value } = MathToolkit.sampleProblem(pickUnit, forcedValue);
+    const ctx = ProblemContextFactory.create(unitDef, value, StepRegistry.getDisplayNumber);
+    state.startNewProblem(ctx);
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderAll() {
+    UIRenderer.renderStats(state.stats);
+    UIRenderer.renderBannerAndProgress(state);
+    UIRenderer.renderAuditTrail(state);
+
+    const activeArea = document.getElementById('active-step-area');
+    const summaryArea = document.getElementById('summary-area');
+
+    if (state.completedProblem) {
+      activeArea.classList.add('hidden');
+      summaryArea.classList.remove('hidden');
+      UIRenderer.renderSummary(state);
+      bindSummaryEvents();
+      return;
+    }
+
+    summaryArea.classList.add('hidden');
+    activeArea.classList.remove('hidden');
+    renderActiveStepSafe();
+  }
+
+  function renderActiveStepSafe() {
+    const step = state.getActiveStep();
+    try {
+      const vm = step.buildViewModel(state.ctx, MathNotationRenderer);
+      UIRenderer.renderActiveStepCard(state, vm);
+      bindStepEvents(step, vm);
+    } catch (err) {
+      UIRenderer.renderErrorBoundary(state, step, err);
+      bindNavOnly();
+    }
+  }
+
+  function bindNavOnly() {
+    const prevBtn = document.getElementById('btn-prev');
+    const nextBtn = document.getElementById('btn-next');
+    if (prevBtn) prevBtn.addEventListener('click', () => { state.goPrev(); renderAll(); });
+    if (nextBtn) nextBtn.addEventListener('click', () => {
+      const res = state.goNext();
+      renderAll();
+      if (res === 'completed') document.getElementById('summary-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  function bindStepEvents(step, vm) {
+    bindNavOnly();
+
+    const whyBtn = document.getElementById('btn-why');
+    if (whyBtn) {
+      whyBtn.addEventListener('click', () => {
+        state.toggleWhy(vm.stepKey);
+        renderActiveStepSafe();
+      });
+    }
+
+    const hintBtn = document.getElementById('btn-hint');
+    if (hintBtn) {
+      hintBtn.addEventListener('click', () => {
+        state.advanceHint(vm.stepKey, vm.checkpoint.hints.length);
+        renderActiveStepSafe();
+      });
+    }
+
+    if (state.mode === 'practice') {
+      const area = document.getElementById('active-step-area');
+      if (vm.checkpoint.type === 'choice') {
+        area.querySelectorAll('.choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const val = btn.getAttribute('data-choice-val');
+            const result = step.evaluate(val, state.ctx);
+            area.querySelectorAll('.choice-btn').forEach((b) => b.classList.remove('wrong', 'correct'));
+            btn.classList.add(result.ok ? 'correct' : 'wrong');
+            if (result.ok) state.markSolved(vm.stepKey);
+            state.setFeedback(vm.stepKey, result.ok, result.feedbackMessage);
+            const nextBtn = document.getElementById('btn-next');
+            if (nextBtn && result.ok) nextBtn.disabled = false;
+            const slot = document.getElementById('feedback-slot');
+            if (slot) {
+              slot.innerHTML = `<div class="feedback-msg ${result.ok ? 'feedback-ok' : 'feedback-hint'}">${result.feedbackMessage}</div>`;
+            }
+          });
+        });
+      } else {
+        const submitNum = () => {
+          const inp = document.getElementById('practice-input');
+          if (!inp) return;
+          const result = step.evaluate(inp.value, state.ctx);
+          if (result.ok) state.markSolved(vm.stepKey);
+          state.setFeedback(vm.stepKey, result.ok, result.feedbackMessage);
+          const nextBtn = document.getElementById('btn-next');
+          if (nextBtn && result.ok) nextBtn.disabled = false;
+          const slot = document.getElementById('feedback-slot');
+          if (slot) {
+            slot.innerHTML = `<div class="feedback-msg ${result.ok ? 'feedback-ok' : 'feedback-hint'}">${result.feedbackMessage}</div>`;
+          }
+        };
+        const checkBtn = document.getElementById('btn-check-num');
+        const inp = document.getElementById('practice-input');
+        if (checkBtn) checkBtn.addEventListener('click', submitNum);
+        if (inp) {
+          inp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') submitNum();
+          });
+        }
+      }
+    }
+  }
+
+  function bindSummaryEvents() {
+    const newBtn = document.getElementById('btn-summary-new');
+    const revBtn = document.getElementById('btn-summary-review');
+    if (newBtn) newBtn.addEventListener('click', () => generateNewProblem());
+    if (revBtn) revBtn.addEventListener('click', () => {
+      state.reviewFromStart();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  function bindTeacherDrawerEvents() {
+    const sel = document.getElementById('unit-filter-select');
+    const pdfBtn = document.getElementById('btn-load-pdf-example');
+    if (sel) {
+      sel.addEventListener('change', () => {
+        state.unitFilter = sel.value;
+        generateNewProblem();
+      });
+    }
+    if (pdfBtn) {
+      pdfBtn.addEventListener('click', () => {
+        generateNewProblem('acceleration', 10);
+      });
+    }
+  }
+
+  function setMode(newMode) {
+    state.setMode(newMode);
+    document.getElementById('btn-mode-guided').classList.toggle('active', newMode === 'guided');
+    document.getElementById('btn-mode-practice').classList.toggle('active', newMode === 'practice');
+    renderAll();
+  }
+
+  function boot() {
+    UIRenderer.renderTeacherDrawer(state.unitFilter);
+    bindTeacherDrawerEvents();
+
+    document.getElementById('btn-mode-guided').addEventListener('click', () => setMode('guided'));
+    document.getElementById('btn-mode-practice').addEventListener('click', () => setMode('practice'));
+    document.getElementById('btn-new-top').addEventListener('click', () => generateNewProblem());
+    document.getElementById('btn-settings-toggle').addEventListener('click', () => {
+      document.getElementById('settings-drawer').classList.toggle('hidden');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || state.completedProblem) return;
+      if (e.key === 'ArrowRight' || (e.key === 'Enter' && e.target.tagName !== 'BUTTON')) {
+        const nextBtn = document.getElementById('btn-next');
+        if (nextBtn && !nextBtn.disabled) nextBtn.click();
+      } else if (e.key === 'ArrowLeft') {
+        const prevBtn = document.getElementById('btn-prev');
+        if (prevBtn && !prevBtn.disabled) prevBtn.click();
+      }
+    });
+
+    generateNewProblem();
+  }
+
+  return Object.freeze({ boot });
+})();
+
+document.addEventListener('DOMContentLoaded', GameController.boot);
+</script>
+</body>
+</html>

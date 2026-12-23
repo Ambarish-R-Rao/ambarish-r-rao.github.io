@@ -1,0 +1,4220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SI to CGS Unit Conversion Trainer — Step-by-Step Workbook</title>
+<style>
+  :root {
+    --bg: #FAF9F6;
+    --surface: #FFFFFF;
+    --text: #1E293B;
+    --text-muted: #475569;
+    --border: #CBD5E1;
+    --primary: #1D4ED8;
+    --primary-hover: #1E40AF;
+    --primary-soft: #EFF6FF;
+    --num1-bg: #DBEAFE;
+    --num1-text: #1E3A8A;
+    --num1-border: #93C5FD;
+    --num2-bg: #FEF3C7;
+    --num2-text: #78350F;
+    --num2-border: #FCD34D;
+    --sign-bg: #ECFDF5;
+    --sign-text: #065F46;
+    --sign-border: #6EE7B7;
+    --ans-bg: #F3E8FF;
+    --ans-text: #581C87;
+    --ans-border: #C4B5FD;
+    --danger-soft: #FFF1F2;
+    --danger-text: #881337;
+    --danger-border: #FECDD3;
+    --radius: 14px;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-math: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app-shell {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px 16px 48px 16px;
+  }
+
+  /* Header */
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .brand p {
+    margin: 2px 0 0 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .stats-pill-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Controls Strip */
+  .controls-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  button {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    min-height: 48px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  button:hover:not(:disabled) {
+    background: #F1F5F9;
+  }
+
+  button:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  button.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+  }
+
+  button.btn-primary:hover:not(:disabled) {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+  }
+
+  button.btn-sm {
+    min-height: 40px;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+  }
+
+  button.btn-toggle.active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  /* Teacher Settings Drawer */
+  .settings-drawer {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    font-size: 0.92rem;
+  }
+
+  .settings-drawer h3 {
+    margin: 0 0 8px 0;
+    font-size: 1rem;
+  }
+
+  .picker-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 10px 0 12px 0;
+    padding: 10px 12px;
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  .picker-select {
+    flex: 1 1 240px;
+    min-height: 42px;
+    padding: 6px 10px;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+  }
+
+  /* Progress Rail */
+  .progress-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  /* Problem Banner */
+  .problem-banner {
+    background: var(--surface);
+    border: 2px solid var(--text);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+
+  .problem-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .problem-statement {
+    font-size: 1.32rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* Color-Coded Tokens */
+  .tok {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-family: var(--font-math);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    border: 2px solid transparent;
+    line-height: 1.3;
+    vertical-align: middle;
+  }
+
+  .tok-a {
+    background: var(--num1-bg);
+    color: var(--num1-text);
+    border-color: var(--num1-border);
+  }
+
+  .tok-b {
+    background: var(--num2-bg);
+    color: var(--num2-text);
+    border-color: var(--num2-border);
+  }
+
+  .tok-sign {
+    background: var(--sign-bg);
+    color: var(--sign-text);
+    border-color: var(--sign-border);
+  }
+
+  .tok-ans {
+    background: var(--ans-bg);
+    color: var(--ans-text);
+    border-color: var(--ans-border);
+  }
+
+  .tok-op {
+    background: #F1F5F9;
+    color: #0F172A;
+    border-color: #CBD5E1;
+  }
+
+  .tok-cancel {
+    text-decoration: line-through;
+    text-decoration-thickness: 3px;
+    text-decoration-color: #BE123C;
+    opacity: 0.65;
+  }
+
+  /* Native Offline Stacked Fractions */
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 4px 5px;
+    font-family: var(--font-math);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+  }
+
+  .frac-num {
+    padding: 2px 8px 4px 8px;
+    border-bottom: 3px solid var(--text);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .frac-den {
+    padding: 4px 8px 2px 8px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .expr-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 6px 0;
+  }
+
+  /* Audit Trail (Solved So Far) */
+  .audit-trail {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .audit-heading {
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin: 4px 0 2px 2px;
+  }
+
+  .completed-step {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-left: 5px solid #94A3B8;
+    border-radius: 10px;
+    padding: 10px 14px;
+    opacity: 0.9;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.94rem;
+  }
+
+  .completed-step-title {
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .completed-step-result {
+    font-family: var(--font-math);
+    font-weight: 800;
+    color: var(--text);
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 8px;
+  }
+
+  /* Active Step Card */
+  .step-card {
+    background: var(--surface);
+    border: 2px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    animation: gentleIn 0.2s ease;
+  }
+
+  @keyframes gentleIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .step-badge {
+    display: inline-block;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid #BFDBFE;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rule-chip {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #334155;
+    background: #F1F5F9;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .step-title {
+    margin: 4px 0 8px 0;
+    font-size: 1.32rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .what-we-do {
+    margin: 0 0 16px 0;
+    font-size: 1.03rem;
+    color: var(--text);
+    font-weight: 600;
+    background: #F8FAFC;
+    border-left: 4px solid var(--primary);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+  }
+
+  /* Visual Math Stage */
+  .math-stage {
+    background: #F8FAFC;
+    border: 2px dashed #CBD5E1;
+    border-radius: 12px;
+    padding: 18px 14px;
+    margin-bottom: 16px;
+    text-align: center;
+    overflow-x: auto;
+  }
+
+  .math-big {
+    font-family: var(--font-math);
+    font-size: 1.25rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  .sub-arrow {
+    font-size: 0.98rem;
+    color: var(--text-muted);
+    margin: 8px 0;
+    font-weight: 800;
+  }
+
+  .note-callout {
+    background: #FFFFFF;
+    border: 2px solid var(--sign-border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 6px auto;
+    max-width: 600px;
+    text-align: left;
+  }
+
+  .note-tag {
+    display: inline-block;
+    background: var(--sign-bg);
+    color: var(--sign-text);
+    border: 1px solid var(--sign-border);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+
+  .note-text {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .data-table {
+    width: 100%;
+    max-width: 580px;
+    margin: 6px auto;
+    border-collapse: collapse;
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 0.95rem;
+  }
+
+  .data-table th, .data-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+
+  .data-table th {
+    background: #F1F5F9;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .data-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .compare-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .compare-pill {
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-family: var(--font-math);
+    font-weight: 800;
+    font-size: 0.98rem;
+    border: 2px solid transparent;
+  }
+
+  .compare-avoid {
+    background: var(--danger-soft);
+    color: var(--danger-text);
+    border-color: var(--danger-border);
+  }
+
+  .compare-clean {
+    background: var(--sign-bg);
+    color: var(--sign-text);
+    border-color: var(--sign-border);
+  }
+
+  .boxed-answer {
+    display: inline-block;
+    border: 3px solid var(--text);
+    background: var(--ans-bg);
+    color: var(--ans-text);
+    font-family: var(--font-math);
+    font-size: 1.45rem;
+    font-weight: 900;
+    padding: 6px 16px;
+    border-radius: 8px;
+    margin: 4px;
+  }
+
+  /* Scoped styling for Step 18 workbook sentence */
+  .step--final_boxed_answer .final-sentence-box {
+    font-family: var(--font-sans);
+    font-size: 1.15rem;
+    font-weight: 700;
+    background: #FFFFFF;
+    border: 2px solid var(--ans-border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-top: 12px;
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  /* Active Recall Checkpoint Zone */
+  .checkpoint-box {
+    background: #FFFBEB;
+    border: 2px solid #FCD34D;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+
+  .checkpoint-q {
+    font-weight: 800;
+    margin: 0 0 10px 0;
+    color: #78350F;
+    font-size: 1rem;
+  }
+
+  .choice-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .choice-btn {
+    flex: 1 1 150px;
+    background: #FFFFFF;
+    border: 2px solid #CBD5E1;
+    color: var(--text);
+    font-family: var(--font-math);
+    font-weight: 800;
+    font-size: 0.96rem;
+    text-align: center;
+  }
+
+  .choice-btn.correct {
+    background: var(--sign-bg);
+    border-color: #10B981;
+    color: var(--sign-text);
+  }
+
+  .choice-btn.wrong {
+    background: var(--danger-soft);
+    border-color: var(--danger-border);
+    color: var(--danger-text);
+  }
+
+  .input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .ans-input {
+    width: 150px;
+    min-height: 48px;
+    font-family: var(--font-math);
+    font-size: 1.2rem;
+    font-weight: 800;
+    padding: 8px 12px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    text-align: center;
+    background: #FFFFFF;
+    color: var(--text);
+  }
+
+  .ans-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #BFDBFE;
+  }
+
+  .feedback-msg {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .feedback-ok {
+    background: var(--sign-bg);
+    color: var(--sign-text);
+    border: 1px solid var(--sign-border);
+  }
+
+  .feedback-hint {
+    background: var(--danger-soft);
+    color: var(--danger-text);
+    border: 1px solid var(--danger-border);
+  }
+
+  /* Helper Row, Why Panel, Cumulative IBQ Hint Trail */
+  .helper-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .info-panel {
+    background: #F1F5F9;
+    border-left: 4px solid #64748B;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .hint-panel {
+    background: #FFFBEB;
+    border: 2px solid #FDE68A;
+    border-left: 5px solid #D97706;
+    border-radius: 0 10px 10px 0;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .ibq-item {
+    background: #FFFFFF;
+    border: 1px solid #FDE68A;
+    border-radius: 8px;
+    padding: 10px 12px;
+    opacity: 0.88;
+  }
+
+  .ibq-item.ibq-latest {
+    border: 2px solid #D97706;
+    background: #FEF3C7;
+    opacity: 1;
+  }
+
+  .ibq-meta {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #92400E;
+    margin-bottom: 4px;
+  }
+
+  .ibq-q {
+    margin: 0 0 4px 0;
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .ibq-a {
+    margin: 0;
+    padding-left: 12px;
+    border-left: 3px solid #D97706;
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: #334155;
+  }
+
+  /* Navigation Footer */
+  .nav-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .nav-footer button {
+    min-width: 140px;
+  }
+
+  /* Summary Card */
+  .summary-card {
+    background: var(--surface);
+    border: 2px solid #10B981;
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    text-align: center;
+    margin-top: 12px;
+    animation: gentleIn 0.25s ease;
+  }
+
+  .summary-card h2 {
+    margin: 0 0 6px 0;
+    color: #065F46;
+    font-size: 1.45rem;
+  }
+
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    text-align: left;
+    font-size: 0.93rem;
+  }
+
+  .summary-table th, .summary-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .summary-table th {
+    background: #F8FAFC;
+    color: var(--text-muted);
+    font-weight: 800;
+    width: 34%;
+  }
+
+  .summary-table td {
+    font-family: var(--font-math);
+    font-weight: 700;
+  }
+
+  /* Scoped Error Boundary Card */
+  .error-boundary-card {
+    background: var(--danger-soft);
+    border: 2px solid var(--danger-border);
+    border-radius: var(--radius);
+    padding: 18px;
+    color: var(--danger-text);
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .app-shell { padding: 12px 10px 40px 10px; }
+    .step-card { padding: 14px; }
+    .problem-statement { font-size: 1.12rem; }
+    .math-big { font-size: 1.05rem; }
+    .nav-footer button { flex: 1 1 45%; min-width: 0; }
+    .boxed-answer { font-size: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <header class="top-bar">
+    <div class="brand">
+      <h1>SI → CGS Physical Quantity Trainer</h1>
+      <p>Zero-gap unit conversion. One tiny step at a time. No timers.</p>
+    </div>
+    <div class="stats-pill-row">
+      <div class="stat-pill" id="stat-completed">Completed: 0</div>
+      <div class="stat-pill" id="stat-streak">Streak: 0</div>
+    </div>
+  </header>
+
+  <div class="controls-strip">
+    <div class="btn-group">
+      <button type="button" id="btn-mode-guided" class="btn-sm btn-toggle active">Guided Walkthrough</button>
+      <button type="button" id="btn-mode-practice" class="btn-sm btn-toggle">Active Recall</button>
+    </div>
+    <div class="btn-group">
+      <button type="button" id="btn-settings-toggle" class="btn-sm">Teacher Info</button>
+      <button type="button" id="btn-new-top" class="btn-sm btn-primary">New Quantity</button>
+    </div>
+  </div>
+
+  <div id="settings-drawer" class="settings-drawer hidden">
+    <h3>Active Curriculum Bank &amp; Quick Selector</h3>
+    <p style="margin: 0 0 8px 0;">
+      <strong>Bank Size:</strong> 16 verified real-world SI derived quantities (Density, Speed, Gravity, Force, Energy, Power, Pressure, Surface Tension, Viscosity, Young's Modulus, <em>G</em>, Planck's <em>h</em>).<br>
+      <strong>Micro-Steps:</strong> 18 isolated OOP steps covering SI vs. CGS, invariant seconds, unpacking named units, hidden denominator <code>1</code>, unit-factor = <code>1</code> proof, diagonal flip rule, powers of 10, signed exponent addition, <code>10<sup>0</sup> = 1</code>, two-way standard form, and physical sanity checking.
+    </p>
+    <div class="picker-row">
+      <label for="quantity-picker" style="font-weight:800;">Jump to a specific quantity:</label>
+      <select id="quantity-picker" class="picker-select"></select>
+      <button type="button" id="btn-load-selected" class="btn-sm btn-primary">Load</button>
+    </div>
+    <p style="margin: 0; color: var(--text-muted); font-size: 0.84rem;">
+      Tip: Every step is an isolated class inside <code>&lt;script&gt;</code>. Edit <code>CONFIG.quantities</code> at the top of the script to add custom physical constants offline.
+    </p>
+  </div>
+
+  <div class="progress-card">
+    <div class="progress-meta">
+      <span id="progress-text">Step 1 of 18</span>
+      <span id="progress-pct">6%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <section class="problem-banner" id="problem-banner" aria-label="Current Problem">
+    <div class="problem-label">Your Physics Question</div>
+    <div class="problem-statement" id="problem-statement">Loading...</div>
+  </section>
+
+  <section id="audit-trail" class="audit-trail hidden" data-region="audit-trail" aria-label="Completed steps so far">
+    <div class="audit-heading">Solved So Far (Keep Checking Your Path)</div>
+    <div id="audit-list"></div>
+  </section>
+
+  <main id="active-step-area"></main>
+
+  <section id="summary-area" class="hidden" data-region="summary-card"></section>
+</div>
+
+<script>
+/* =====================================================================
+ * STEP MANIFEST (1 Class = 1 Atomic Micro-Step | Keyed by stepKey)
+ * ---------------------------------------------------------------------
+ * 01 | read_question              | Step_01_ReadQuestion            | reads: params, derived.shownSIUnitHTML
+ * 02 | si_vs_cgs                  | Step_02_SIvsCGS                 | reads: derived.hasKg, hasM, hasS
+ * 03 | unpack_base_units          | Step_03_UnpackBaseUnits         | reads: params, derived.baseSIUnitHTML
+ * 04 | write_as_fraction          | Step_04_WriteAsFraction         | reads: derived.numSIUnits, denSIUnits
+ * 05 | expand_unit_powers         | Step_05_ExpandUnitPowers        | reads: derived.expandedNumUnits, expandedDenUnits
+ * 06 | recall_base_links          | Step_06_RecallBaseLinks         | reads: derived.hasKg, hasM, hasS
+ * 07 | why_unit_factor_is_one     | Step_07_WhyUnitFactorIsOne      | reads: derived.hasKg, hasM
+ * 08 | orient_unit_factors        | Step_08_OrientUnitFactors       | reads: derived.orientationTarget
+ * 09 | multiply_all_unit_factors  | Step_09_MultiplyAllUnitFactors  | reads: derived.unitFactors
+ * 10 | cancel_old_units           | Step_10_CancelOldUnits          | reads: derived.unitFactors, survivingUnits
+ * 11 | separate_numbers_and_units | Step_11_SeparateNumbersAndUnits | reads: derived.numFactorNums, denFactorNums
+ * 12 | recombine_cgs_units        | Step_12_RecombineCGSUnits       | reads: derived.cgsUnitHTML, params.namedCGSUnit
+ * 13 | convert_factors_to_pow10   | Step_13_ConvertFactorsToPow10   | reads: derived.numExpFromUnits, denExpFromUnits
+ * 14 | move_denom_pow10           | Step_14_MoveDenomPow10          | reads: derived.denExpFromUnits, movedDenExp
+ * 15 | combine_unit_exponents     | Step_15_CombineUnitExponents    | reads: params, derived.rawExp10
+ * 16 | normalize_standard_form    | Step_16_NormalizeStandardForm   | reads: derived.stdCoeffStr, shiftExp, finalExp10
+ * 17 | physical_sanity_check      | Step_17_PhysicalSanityCheck     | reads: params.sanityCue, derived.netUnitExp
+ * 18 | final_boxed_answer         | Step_18_FinalBoxedAnswer        | reads: derived.finalStandardHTML, finalPlainNumber
+ * ===================================================================== */
+
+/* ================= [MODULE: CONFIG] ================= */
+const CONFIG = Object.freeze({
+  topicTitle: 'SI to CGS Conversion of Derived Physical Quantities',
+  readingLevel: 'Simple English (Grade 5)',
+  defaultMode: 'guided', // 'guided' or 'practice'
+  storageKey: 'offline_si_cgs_trainer_v1',
+  quantities: Object.freeze([
+    Object.freeze({
+      id: 'density_air',
+      quantityName: 'Density of air',
+      category: 'Density',
+      givenCoeff: 1.293,
+      givenExp10: 0,
+      namedSIUnit: null,
+      namedSIExplanation: 'kg/m³ is already written using base SI units (kilogram and meter).',
+      namedCGSUnit: null,
+      kgPow: 1, mPow: -3, sPow: 0,
+      sanityCue: 'A tiny 1 cm³ sugar cube of air holds far less mass than a huge 1 m³ box of air, so the number in g/cm³ MUST be much smaller (1,000 times smaller).'
+    }),
+    Object.freeze({
+      id: 'density_water',
+      quantityName: 'Density of pure water (at 4 °C)',
+      category: 'Density',
+      givenCoeff: 1000,
+      givenExp10: 0,
+      namedSIUnit: null,
+      namedSIExplanation: 'kg/m³ is already written using base SI units (kilogram and meter).',
+      namedCGSUnit: null,
+      kgPow: 1, mPow: -3, sPow: 0,
+      sanityCue: 'One big 1 m³ tank of water weighs 1,000 kg, while a tiny 1 cm³ cube of water weighs just 1 gram—so the CGS number MUST become 1,000 times smaller.'
+    }),
+    Object.freeze({
+      id: 'density_mercury',
+      quantityName: 'Density of mercury',
+      category: 'Density',
+      givenCoeff: 13600,
+      givenExp10: 0,
+      namedSIUnit: null,
+      namedSIExplanation: 'kg/m³ is already written using base SI units (kilogram and meter).',
+      namedCGSUnit: null,
+      kgPow: 1, mPow: -3, sPow: 0,
+      sanityCue: 'A 1 cm³ drop of mercury weighs 13.6 g, which is 1,000 times smaller in numeric value than 13,600 kg/m³.'
+    }),
+    Object.freeze({
+      id: 'density_iron',
+      quantityName: 'Density of iron',
+      category: 'Density',
+      givenCoeff: 7870,
+      givenExp10: 0,
+      namedSIUnit: null,
+      namedSIExplanation: 'kg/m³ is already written using base SI units (kilogram and meter).',
+      namedCGSUnit: null,
+      kgPow: 1, mPow: -3, sPow: 0,
+      sanityCue: 'A tiny 1 cm³ iron die weighs 7.87 g, so converting from kg/m³ to g/cm³ divides the number by 1,000.'
+    }),
+    Object.freeze({
+      id: 'speed_sound',
+      quantityName: 'Speed of sound in air (at 20 °C)',
+      category: 'Speed',
+      givenCoeff: 343,
+      givenExp10: 0,
+      namedSIUnit: null,
+      namedSIExplanation: 'm/s is already written using base SI units (meter and second).',
+      namedCGSUnit: null,
+      kgPow: 0, mPow: 1, sPow: -1,
+      sanityCue: 'Centimeters are 100 times smaller than meters, so sound covers 100 times more centimeters in the same 1 second—making the CGS number larger.'
+    }),
+    Object.freeze({
+      id: 'speed_light',
+      quantityName: 'Speed of light in vacuum',
+      category: 'Speed',
+      givenCoeff: 3,
+      givenExp10: 8,
+      namedSIUnit: null,
+      namedSIExplanation: 'm/s is already written using base SI units (meter and second).',
+      namedCGSUnit: null,
+      kgPow: 0, mPow: 1, sPow: -1,
+      sanityCue: 'Because 1 meter equals 100 centimeters and time stays 1 second, light travels 100 times more centimeters per second—so the CGS number MUST be larger.'
+    }),
+    Object.freeze({
+      id: 'gravity_earth',
+      quantityName: 'Acceleration due to gravity on Earth (g)',
+      category: 'Acceleration',
+      givenCoeff: 9.8,
+      givenExp10: 0,
+      namedSIUnit: null,
+      namedSIExplanation: 'm/s² is already written using base SI units (meter and second).',
+      namedCGSUnit: null,
+      kgPow: 0, mPow: 1, sPow: -2,
+      sanityCue: 'Only meter changes to 100 centimeters while s² stays unchanged, so the number MUST grow 100 times larger (9.8 becomes 980).'
+    }),
+    Object.freeze({
+      id: 'one_newton',
+      quantityName: 'One Newton of Force (1 N)',
+      category: 'Force',
+      givenCoeff: 1,
+      givenExp10: 0,
+      namedSIUnit: 'N',
+      namedSIExplanation: 'By F = m × a, 1 N (newton) = 1 kg·m/s².',
+      namedCGSUnit: 'dyne',
+      kgPow: 1, mPow: 1, sPow: -2,
+      sanityCue: 'Both grams and centimeters are much smaller units than kilograms and meters, so it takes 100,000 tiny dynes to match 1 newton—a much larger number.'
+    }),
+    Object.freeze({
+      id: 'one_joule',
+      quantityName: 'One Joule of Work or Energy (1 J)',
+      category: 'Energy',
+      givenCoeff: 1,
+      givenExp10: 0,
+      namedSIUnit: 'J',
+      namedSIExplanation: 'By W = F × d, 1 J (joule) = 1 N·m = 1 kg·m²/s².',
+      namedCGSUnit: 'erg',
+      kgPow: 1, mPow: 2, sPow: -2,
+      sanityCue: 'One erg is an extraordinarily tiny unit of energy, so 1 joule contains 10,000,000 (10⁷) ergs—a much larger number.'
+    }),
+    Object.freeze({
+      id: 'one_watt',
+      quantityName: 'One Watt of Power (1 W)',
+      category: 'Power',
+      givenCoeff: 1,
+      givenExp10: 0,
+      namedSIUnit: 'W',
+      namedSIExplanation: 'By P = W / t, 1 W (watt) = 1 J/s = 1 kg·m²/s³.',
+      namedCGSUnit: 'erg/s',
+      kgPow: 1, mPow: 2, sPow: -3,
+      sanityCue: 'Since 1 J = 10⁷ erg and seconds do not change, 1 watt equals 10⁷ erg/s—a much larger number.'
+    }),
+    Object.freeze({
+      id: 'atm_pressure',
+      quantityName: 'Standard atmospheric pressure (1 atm)',
+      category: 'Pressure',
+      givenCoeff: 1.013,
+      givenExp10: 5,
+      namedSIUnit: 'Pa',
+      namedSIExplanation: 'By P = F / A, 1 Pa (pascal) = 1 N/m² = 1 kg/(m·s²).',
+      namedCGSUnit: 'dyne/cm² (barye)',
+      kgPow: 1, mPow: -1, sPow: -2,
+      sanityCue: 'Mass gives ×1,000 on top while one meter gives ÷100 on bottom, leaving ×10 overall—so the CGS number MUST be 10 times larger.'
+    }),
+    Object.freeze({
+      id: 'surface_tension_water',
+      quantityName: 'Surface tension of pure water (at 20 °C)',
+      category: 'Surface Tension',
+      givenCoeff: 0.0728,
+      givenExp10: 0,
+      namedSIUnit: 'N/m',
+      namedSIExplanation: 'Since 1 N = 1 kg·m/s², dividing by m cancels meters: 1 N/m = 1 kg/s².',
+      namedCGSUnit: 'dyne/cm',
+      kgPow: 1, mPow: 0, sPow: -2,
+      sanityCue: 'After meters cancel inside N/m, only kg → 1,000 g remains, so the CGS number MUST be 1,000 times larger (0.0728 becomes 72.8).'
+    }),
+    Object.freeze({
+      id: 'viscosity_water',
+      quantityName: 'Dynamic viscosity of water (at 20 °C)',
+      category: 'Viscosity',
+      givenCoeff: 0.001,
+      givenExp10: 0,
+      namedSIUnit: 'Pa·s',
+      namedSIExplanation: 'Since 1 Pa = 1 kg/(m·s²), multiplying by s gives 1 Pa·s = 1 kg/(m·s).',
+      namedCGSUnit: 'poise',
+      kgPow: 1, mPow: -1, sPow: -1,
+      sanityCue: 'Mass multiplies by 1,000 while one meter on the bottom divides by 100, so the CGS number MUST be 10 times larger (0.001 becomes 0.01 poise).'
+    }),
+    Object.freeze({
+      id: 'grav_constant',
+      quantityName: 'Universal gravitational constant (G)',
+      category: 'Gravitation',
+      givenCoeff: 6.67,
+      givenExp10: -11,
+      namedSIUnit: 'N·m²/kg²',
+      namedSIExplanation: 'Substitute N = kg·m/s²: (kg·m/s²)·m²/kg² simplifies to m³/(kg·s²).',
+      namedCGSUnit: 'dyne·cm²/g²',
+      kgPow: -1, mPow: 3, sPow: -2,
+      sanityCue: 'Three meters on top give ×10⁶ while one kilogram on bottom gives ÷10³, leaving ×10³ overall—so the CGS number MUST be 1,000 times larger (10⁻¹¹ becomes 10⁻⁸).'
+    }),
+    Object.freeze({
+      id: 'youngs_steel',
+      quantityName: "Young's modulus of steel",
+      category: 'Elasticity',
+      givenCoeff: 2,
+      givenExp10: 11,
+      namedSIUnit: 'N/m²',
+      namedSIExplanation: 'Substitute N = kg·m/s²: (kg·m/s²)/m² simplifies to kg/(m·s²).',
+      namedCGSUnit: 'dyne/cm²',
+      kgPow: 1, mPow: -1, sPow: -2,
+      sanityCue: 'Just like pressure, kg on top (×10³) and m on bottom (÷10²) multiply the number by 10—so the CGS number MUST be 10 times larger.'
+    }),
+    Object.freeze({
+      id: 'planck_constant',
+      quantityName: "Planck's constant (h)",
+      category: 'Quantum Physics',
+      givenCoeff: 6.626,
+      givenExp10: -34,
+      namedSIUnit: 'J·s',
+      namedSIExplanation: 'Since 1 J = 1 kg·m²/s², multiplying by s cancels one s: 1 J·s = 1 kg·m²/s.',
+      namedCGSUnit: 'erg·s',
+      kgPow: 1, mPow: 2, sPow: -1,
+      sanityCue: 'Converting kg (×10³) and m² (×10⁴) multiplies the value by 10⁷—so the CGS number MUST be 10⁷ times larger (10⁻³⁴ becomes 10⁻²⁷).'
+    })
+  ])
+});
+
+/* ================= [MODULE: MathToolkit] ================= */
+const MathToolkit = Object.freeze({
+  normalizePositiveDecimal(num) {
+    const raw = String(num);
+    if (!/^\d+(\.\d+)?$/.test(raw)) {
+      throw new Error('normalizePositiveDecimal expects plain positive decimal: ' + raw);
+    }
+    const dotPos = raw.indexOf('.');
+    const dotIdx = dotPos === -1 ? raw.length : dotPos;
+    const digitsOnly = raw.replace('.', '');
+    let firstNonZero = -1;
+    for (let i = 0; i < digitsOnly.length; i++) {
+      if (digitsOnly[i] !== '0') {
+        firstNonZero = i;
+        break;
+      }
+    }
+    if (firstNonZero === -1) {
+      return { stdCoeffStr: '0', stdCoeffNum: 0, shiftExp: 0 };
+    }
+    const shiftExp = dotIdx - firstNonZero - 1;
+    const sigDigits = digitsOnly.slice(firstNonZero).replace(/0+$/, '');
+    const stdCoeffStr = sigDigits.length === 1
+      ? sigDigits
+      : sigDigits[0] + '.' + sigDigits.slice(1);
+    return {
+      stdCoeffStr,
+      stdCoeffNum: Number(stdCoeffStr),
+      shiftExp
+    };
+  },
+
+  formatPlainIfSmall(stdCoeffStr, exp10) {
+    if (exp10 < -4 || exp10 > 5) return null;
+    const parts = stdCoeffStr.split('.');
+    const intPart = parts[0];
+    const fracPart = parts[1] || '';
+    const allDigits = intPart + fracPart;
+    const newDotPos = intPart.length + exp10;
+    if (newDotPos <= 0) {
+      return '0.' + '0'.repeat(-newDotPos) + allDigits;
+    }
+    if (newDotPos >= allDigits.length) {
+      return allDigits + '0'.repeat(newDotPos - allDigits.length);
+    }
+    return allDigits.slice(0, newDotPos) + '.' + allDigits.slice(newDotPos);
+  },
+
+  formatSignedInt(n) {
+    if (n === 0) return '0';
+    return n > 0 ? `+${n}` : `${n}`;
+  },
+
+  formatExpHTML(base, exp) {
+    return `${base}<sup>${exp}</sup>`;
+  },
+
+  formatUnitPartHTML(symbol, pow) {
+    const absP = Math.abs(pow);
+    if (absP === 0) return '';
+    return absP === 1 ? symbol : `${symbol}<sup>${absP}</sup>`;
+  },
+
+  formatCompoundUnitHTML(kgPow, mPow, sPow, system) {
+    const uKg = system === 'CGS' ? 'g' : 'kg';
+    const uM = system === 'CGS' ? 'cm' : 'm';
+    const uS = 's';
+    const nums = [];
+    const dens = [];
+    if (kgPow > 0) nums.push(this.formatUnitPartHTML(uKg, kgPow));
+    if (kgPow < 0) dens.push(this.formatUnitPartHTML(uKg, kgPow));
+    if (mPow > 0) nums.push(this.formatUnitPartHTML(uM, mPow));
+    if (mPow < 0) dens.push(this.formatUnitPartHTML(uM, mPow));
+    if (sPow > 0) nums.push(this.formatUnitPartHTML(uS, sPow));
+    if (sPow < 0) dens.push(this.formatUnitPartHTML(uS, sPow));
+
+    const numStr = nums.length ? nums.join('·') : '1';
+    if (!dens.length) return numStr;
+    const denStr = dens.length > 1 ? `(${dens.join('·')})` : dens[0];
+    return `${numStr}/${denStr}`;
+  },
+
+  formatCompoundUnitPlain(kgPow, mPow, sPow, system) {
+    const supMap = { '2': '²', '3': '³', '4': '⁴' };
+    const fmt = (sym, p) => {
+      const a = Math.abs(p);
+      if (a === 0) return '';
+      return a === 1 ? sym : sym + (supMap[String(a)] || '^' + a);
+    };
+    const uKg = system === 'CGS' ? 'g' : 'kg';
+    const uM = system === 'CGS' ? 'cm' : 'm';
+    const nums = [];
+    const dens = [];
+    if (kgPow > 0) nums.push(fmt(uKg, kgPow));
+    if (kgPow < 0) dens.push(fmt(uKg, kgPow));
+    if (mPow > 0) nums.push(fmt(uM, mPow));
+    if (mPow < 0) dens.push(fmt(uM, mPow));
+    if (sPow > 0) nums.push(fmt('s', sPow));
+    if (sPow < 0) dens.push(fmt('s', sPow));
+    const n = nums.length ? nums.join('·') : '1';
+    if (!dens.length) return n;
+    const d = dens.length > 1 ? `(${dens.join('·')})` : dens[0];
+    return `${n}/${d}`;
+  },
+
+  formatSciHTML(coeffStr, exp10) {
+    if (exp10 === 0) return `${coeffStr}`;
+    return `${coeffStr} × 10<sup>${exp10}</sup>`;
+  },
+
+  formatSciPlain(coeffStr, exp10) {
+    if (exp10 === 0) return `${coeffStr}`;
+    return `${coeffStr} × 10^${exp10}`;
+  },
+
+  deepFreeze(obj) {
+    if (obj && typeof obj === 'object' && !Object.isFrozen(obj)) {
+      Object.freeze(obj);
+      Object.keys(obj).forEach((k) => this.deepFreeze(obj[k]));
+    }
+    return obj;
+  },
+
+  pickRandomQuantity(lastId) {
+    const pool = CONFIG.quantities;
+    for (let attempt = 0; attempt < 100; attempt++) {
+      const q = pool[Math.floor(Math.random() * pool.length)];
+      if (q.id !== lastId || pool.length <= 1) return q;
+    }
+    return pool[0];
+  }
+});
+
+/* ================= [MODULE: ProblemContext] ================= */
+class ProblemContext {
+  constructor(quantitySpec, registryRef) {
+    this.problemId = `${quantitySpec.id}|v=1`;
+    this.params = Object.freeze({ ...quantitySpec });
+    this._registry = registryRef;
+
+    const { givenCoeff, givenExp10, kgPow, mPow, sPow, namedSIUnit, namedCGSUnit } = quantitySpec;
+
+    const baseSIUnitHTML = MathToolkit.formatCompoundUnitHTML(kgPow, mPow, sPow, 'SI');
+    const baseSIUnitPlain = MathToolkit.formatCompoundUnitPlain(kgPow, mPow, sPow, 'SI');
+    const cgsUnitHTML = MathToolkit.formatCompoundUnitHTML(kgPow, mPow, sPow, 'CGS');
+    const cgsUnitPlain = MathToolkit.formatCompoundUnitPlain(kgPow, mPow, sPow, 'CGS');
+
+    const shownSIUnitHTML = namedSIUnit ? namedSIUnit : baseSIUnitHTML;
+    const shownSIUnitPlain = namedSIUnit ? namedSIUnit : baseSIUnitPlain;
+
+    const givenValHTML = MathToolkit.formatSciHTML(String(givenCoeff), givenExp10);
+    const givenValPlain = MathToolkit.formatSciPlain(String(givenCoeff), givenExp10);
+
+    const numSIUnits = [];
+    const denSIUnits = [];
+    const expandedNumUnits = [];
+    const expandedDenUnits = [];
+    const survivingNumCGS = [];
+    const survivingDenCGS = [];
+
+    if (kgPow > 0) {
+      numSIUnits.push({ sym: 'kg', pow: kgPow });
+      for (let i = 0; i < kgPow; i++) {
+        expandedNumUnits.push('kg');
+        survivingNumCGS.push('g');
+      }
+    } else if (kgPow < 0) {
+      denSIUnits.push({ sym: 'kg', pow: Math.abs(kgPow) });
+      for (let i = 0; i < Math.abs(kgPow); i++) {
+        expandedDenUnits.push('kg');
+        survivingDenCGS.push('g');
+      }
+    }
+
+    if (mPow > 0) {
+      numSIUnits.push({ sym: 'm', pow: mPow });
+      for (let i = 0; i < mPow; i++) {
+        expandedNumUnits.push('m');
+        survivingNumCGS.push('cm');
+      }
+    } else if (mPow < 0) {
+      denSIUnits.push({ sym: 'm', pow: Math.abs(mPow) });
+      for (let i = 0; i < Math.abs(mPow); i++) {
+        expandedDenUnits.push('m');
+        survivingDenCGS.push('cm');
+      }
+    }
+
+    if (sPow > 0) {
+      numSIUnits.push({ sym: 's', pow: sPow });
+      for (let i = 0; i < sPow; i++) {
+        expandedNumUnits.push('s');
+        survivingNumCGS.push('s');
+      }
+    } else if (sPow < 0) {
+      denSIUnits.push({ sym: 's', pow: Math.abs(sPow) });
+      for (let i = 0; i < Math.abs(sPow); i++) {
+        expandedDenUnits.push('s');
+        survivingDenCGS.push('s');
+      }
+    }
+
+    const unitFactors = [];
+    if (kgPow > 0) {
+      for (let i = 0; i < kgPow; i++) {
+        unitFactors.push({
+          kind: 'kg',
+          originalSide: 'top',
+          topNum: 1000, topPow10: 3, topUnit: 'g',
+          botNum: 1, botPow10: 0, botUnit: 'kg'
+        });
+      }
+    } else if (kgPow < 0) {
+      for (let i = 0; i < Math.abs(kgPow); i++) {
+        unitFactors.push({
+          kind: 'kg',
+          originalSide: 'bottom',
+          topNum: 1, topPow10: 0, topUnit: 'kg',
+          botNum: 1000, botPow10: 3, botUnit: 'g'
+        });
+      }
+    }
+
+    if (mPow > 0) {
+      for (let i = 0; i < mPow; i++) {
+        unitFactors.push({
+          kind: 'm',
+          originalSide: 'top',
+          topNum: 100, topPow10: 2, topUnit: 'cm',
+          botNum: 1, botPow10: 0, botUnit: 'm'
+        });
+      }
+    } else if (mPow < 0) {
+      for (let i = 0; i < Math.abs(mPow); i++) {
+        unitFactors.push({
+          kind: 'm',
+          originalSide: 'bottom',
+          topNum: 1, topPow10: 0, topUnit: 'm',
+          botNum: 100, botPow10: 2, botUnit: 'cm'
+        });
+      }
+    }
+
+    const numFactorNums = unitFactors.filter((f) => f.topNum > 1).map((f) => f.topNum);
+    const denFactorNums = unitFactors.filter((f) => f.botNum > 1).map((f) => f.botNum);
+    const numPow10List = unitFactors.filter((f) => f.topPow10 > 0).map((f) => f.topPow10);
+    const denPow10List = unitFactors.filter((f) => f.botPow10 > 0).map((f) => f.botPow10);
+
+    const numExpFromUnits = numPow10List.reduce((acc, v) => acc + v, 0);
+    const denExpFromUnits = denPow10List.reduce((acc, v) => acc + v, 0);
+    const movedDenExp = -denExpFromUnits;
+    const netUnitExp = numExpFromUnits - denExpFromUnits;
+    const rawExp10 = givenExp10 + netUnitExp;
+
+    const norm = MathToolkit.normalizePositiveDecimal(givenCoeff);
+    const stdCoeffStr = norm.stdCoeffStr;
+    const shiftExp = norm.shiftExp;
+    const finalExp10 = rawExp10 + shiftExp;
+
+    const finalStandardHTML = `${MathToolkit.formatSciHTML(stdCoeffStr, finalExp10)} ${cgsUnitHTML}`;
+    const finalStandardPlain = `${MathToolkit.formatSciPlain(stdCoeffStr, finalExp10)} ${cgsUnitPlain}`;
+    const finalExplicitSciHTML = `${stdCoeffStr} × 10<sup>${finalExp10}</sup> ${cgsUnitHTML}`;
+    const finalPlainNumber = MathToolkit.formatPlainIfSmall(stdCoeffStr, finalExp10);
+
+    const denomConvertible = unitFactors.find((f) => f.originalSide === 'bottom');
+    const orientationTarget = denomConvertible || unitFactors[0];
+
+    this.derived = MathToolkit.deepFreeze({
+      baseSIUnitHTML,
+      baseSIUnitPlain,
+      cgsUnitHTML,
+      cgsUnitPlain,
+      shownSIUnitHTML,
+      shownSIUnitPlain,
+      givenValHTML,
+      givenValPlain,
+      hasNamedSI: Boolean(namedSIUnit),
+      hasNamedCGS: Boolean(namedCGSUnit),
+      hasKg: kgPow !== 0,
+      hasM: mPow !== 0,
+      hasS: sPow !== 0,
+      numSIUnits,
+      denSIUnits,
+      expandedNumUnits,
+      expandedDenUnits,
+      survivingNumCGS,
+      survivingDenCGS,
+      unitFactors,
+      totalConvertibleCopies: unitFactors.length,
+      numFactorNums,
+      denFactorNums,
+      numPow10List,
+      denPow10List,
+      numExpFromUnits,
+      denExpFromUnits,
+      movedDenExp,
+      netUnitExp,
+      rawExp10,
+      stdCoeffStr,
+      shiftExp,
+      finalExp10,
+      finalStandardHTML,
+      finalStandardPlain,
+      finalExplicitSciHTML,
+      finalPlainNumber,
+      orientationTarget
+    });
+
+    this.invariants = Object.freeze({
+      hasConvertibleUnit: unitFactors.length > 0,
+      finiteExponents: Number.isInteger(rawExp10) && Number.isInteger(finalExp10),
+      nonZeroNetConversion: netUnitExp !== 0
+    });
+
+    Object.freeze(this);
+  }
+
+  getDisplayNumber(stepKey) {
+    return this._registry.getDisplayNumber(stepKey);
+  }
+
+  getTotalSteps() {
+    return this._registry.getTotalSteps();
+  }
+}
+
+/* ================= [MODULE: MathNotationRenderer] ================= */
+const MathNotationRenderer = Object.freeze({
+  tokA(html) { return `<span class="tok tok-a">${html}</span>`; },
+  tokB(html) { return `<span class="tok tok-b">${html}</span>`; },
+  tokSign(html) { return `<span class="tok tok-sign">${html}</span>`; },
+  tokAns(html) { return `<span class="tok tok-ans">${html}</span>`; },
+  tokOp(html) { return `<span class="tok tok-op">${html}</span>`; },
+  tokCancel(html, cls = 'tok-b') { return `<span class="tok ${cls} tok-cancel">${html}</span>`; },
+
+  frac(numHTML, denHTML) {
+    return `<span class="frac"><span class="frac-num">${numHTML}</span><span class="frac-den">${denHTML}</span></span>`;
+  },
+
+  renderExpandedUnitList(arr, cancelConvertible = false) {
+    if (!arr.length) return '1';
+    return arr.map((u) => {
+      if (u === 's') return this.tokSign('s');
+      if (cancelConvertible) {
+        return this.tokCancel(u, u === 'kg' ? 'tok-b' : 'tok-a');
+      }
+      return u === 'kg' ? this.tokB('kg') : this.tokA('m');
+    }).join(' × ');
+  },
+
+  renderCGSUnitList(arr) {
+    if (!arr.length) return '1';
+    return arr.map((u) => {
+      if (u === 's') return this.tokSign('s');
+      return u === 'g' ? this.tokB('g') : this.tokA('cm');
+    }).join(' × ');
+  },
+
+  renderUnitFactor(f, cancelled = false) {
+    const topU = f.topUnit === 'kg' || f.topUnit === 'm'
+      ? (cancelled ? this.tokCancel(f.topUnit, f.kind === 'kg' ? 'tok-b' : 'tok-a') : (f.kind === 'kg' ? this.tokB(f.topUnit) : this.tokA(f.topUnit)))
+      : (f.kind === 'kg' ? this.tokB(f.topUnit) : this.tokA(f.topUnit));
+    const botU = f.botUnit === 'kg' || f.botUnit === 'm'
+      ? (cancelled ? this.tokCancel(f.botUnit, f.kind === 'kg' ? 'tok-b' : 'tok-a') : (f.kind === 'kg' ? this.tokB(f.botUnit) : this.tokA(f.botUnit)))
+      : (f.kind === 'kg' ? this.tokB(f.botUnit) : this.tokA(f.botUnit));
+    return this.frac(`${f.topNum} ${topU}`, `${f.botNum} ${botU}`);
+  }
+});
+
+/* ================= [MODULE: CheckpointValidator] ================= */
+const CheckpointValidator = Object.freeze({
+  evaluate(cp, rawInput) {
+    if (cp.type === 'choice') {
+      const val = String(rawInput);
+      if (val === String(cp.correctValue)) {
+        return {
+          ok: true,
+          normalizedInput: val,
+          feedbackCode: 'CORRECT',
+          feedbackMessage: 'Correct! Click Next Step when you are ready.'
+        };
+      }
+      const msg = (cp.misconceptions && cp.misconceptions[val])
+        ? cp.misconceptions[val]
+        : 'Not quite yet. Check the visual stage above or click Need a Hint.';
+      return {
+        ok: false,
+        normalizedInput: val,
+        feedbackCode: 'WRONG_CHOICE',
+        feedbackMessage: msg
+      };
+    }
+
+    const trimmed = String(rawInput == null ? '' : rawInput).trim().replace(/^\+/, '');
+    if (trimmed === '' || isNaN(Number(trimmed))) {
+      return {
+        ok: false,
+        normalizedInput: trimmed,
+        feedbackCode: 'INVALID_NUMBER',
+        feedbackMessage: 'Please type a valid number first (for example: 3 or -6).'
+      };
+    }
+    let numVal = Number(trimmed);
+    if (Object.is(numVal, -0)) numVal = 0;
+
+    const tol = cp.tolerance || 0;
+    const isMatch = Math.abs(numVal - Number(cp.correctValue)) <= tol;
+    if (isMatch) {
+      return {
+        ok: true,
+        normalizedInput: numVal,
+        feedbackCode: 'CORRECT',
+        feedbackMessage: `Spot on! ${numVal} is right. Click Next Step to continue.`
+      };
+    }
+    const key = String(numVal);
+    const msg = (cp.misconceptions && cp.misconceptions[key])
+      ? cp.misconceptions[key]
+      : 'Good try! Trace the numbers in the box above or click Need a Hint for a guided bridge.';
+    return {
+      ok: false,
+      normalizedInput: numVal,
+      feedbackCode: 'WRONG_NUMBER',
+      feedbackMessage: msg
+    };
+  }
+});
+
+/* ================= [MODULE: BaseMathStep] ================= */
+class BaseMathStep {
+  constructor({ stepKey, version = '1.0.0', ruleName, title, readOnlyDependencies = [] }) {
+    this.stepKey = stepKey;
+    this.version = version;
+    this.ruleName = ruleName;
+    this.title = title;
+    this.readOnlyDependencies = Object.freeze([...readOnlyDependencies]);
+  }
+
+  buildWhatWeDo(ctx) { throw new Error(`Missing buildWhatWeDo in ${this.stepKey}`); }
+  buildVisualHTML(ctx, ui) { throw new Error(`Missing buildVisualHTML in ${this.stepKey}`); }
+  buildSummaryResult(ctx) { throw new Error(`Missing buildSummaryResult in ${this.stepKey}`); }
+  buildWhyItWorks(ctx) { throw new Error(`Missing buildWhyItWorks in ${this.stepKey}`); }
+  buildHints(ctx) { throw new Error(`Missing buildHints in ${this.stepKey}`); }
+  buildCheckpoint(ctx) { throw new Error(`Missing buildCheckpoint in ${this.stepKey}`); }
+
+  evaluate(rawInput, ctx) {
+    const cp = this.buildCheckpoint(ctx);
+    return CheckpointValidator.evaluate(cp, rawInput);
+  }
+
+  buildViewModel(ctx, ui) {
+    const hints = this.buildHints(ctx);
+    const checkpoint = { ...this.buildCheckpoint(ctx), hints };
+    const vm = {
+      stepKey: this.stepKey,
+      version: this.version,
+      ruleName: this.ruleName,
+      title: this.title,
+      whatWeDo: this.buildWhatWeDo(ctx),
+      visualHTML: this.buildVisualHTML(ctx, ui),
+      summaryResult: this.buildSummaryResult(ctx),
+      whyItWorks: this.buildWhyItWorks(ctx),
+      checkpoint
+    };
+    this.assertValidContract(vm);
+    return Object.freeze(vm);
+  }
+
+  assertValidContract(vm) {
+    if (!vm.stepKey || !vm.title || !vm.whatWeDo || !vm.visualHTML) {
+      throw new Error(`Contract error in ${this.stepKey}: empty required field.`);
+    }
+    if (!vm.checkpoint || !Array.isArray(vm.checkpoint.hints) || vm.checkpoint.hints.length < 3) {
+      throw new Error(`Contract error in ${this.stepKey}: hints must contain >= 3 IBQ items.`);
+    }
+    vm.checkpoint.hints.forEach((h, idx) => {
+      if (!h.tag || !h.q || !h.a) {
+        throw new Error(`Contract error in ${this.stepKey}: hint[${idx}] missing {tag, q, a}.`);
+      }
+    });
+    if (vm.checkpoint.type === 'choice') {
+      const vals = vm.checkpoint.options.map((o) => String(o.value));
+      if (new Set(vals).size !== vals.length) {
+        throw new Error(`Contract error in ${this.stepKey}: duplicate choice values detected.`);
+      }
+      if (!vals.includes(String(vm.checkpoint.correctValue))) {
+        throw new Error(`Contract error in ${this.stepKey}: correctValue not in options.`);
+      }
+    }
+  }
+
+  selfTest(ctx, ui) {
+    const vm = this.buildViewModel(ctx, ui);
+    const combined = `${vm.whatWeDo} ${vm.visualHTML} ${vm.summaryResult} ${vm.whyItWorks}`;
+    if (combined.includes('undefined') || combined.includes('NaN')) {
+      throw new Error(`SelfTest failed in ${this.stepKey}: undefined/NaN detected.`);
+    }
+    return true;
+  }
+}
+
+/* ================= [MODULE: ISOLATED STEP CLASSES (01 to 18)] ================= */
+
+class Step_01_ReadQuestion extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'read_question',
+      version: '1.0.0',
+      ruleName: 'Separating Value from Unit',
+      title: 'Read the Known Value and Its SI Unit',
+      readOnlyDependencies: ['params.quantityName', 'derived.givenValHTML', 'derived.shownSIUnitHTML']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return 'Spot the number part and the SI unit part inside the given measurement.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const p = ctx.params;
+    const d = ctx.derived;
+    return `
+      <div class="math-big">
+        <strong>${p.quantityName}</strong> =
+        ${ui.tokA(d.givenValHTML)}
+        ${ui.tokB(d.shownSIUnitHTML)}
+      </div>
+      <div class="sub-arrow">↓ &nbsp; Every physical measurement has TWO parts &nbsp; ↓</div>
+      <div class="compare-row">
+        <div class="compare-pill" style="background:var(--num1-bg);color:var(--num1-text);border-color:var(--num1-border);">
+          Number part: ${d.givenValHTML}
+        </div>
+        <div class="compare-pill" style="background:var(--num2-bg);color:var(--num2-text);border-color:var(--num2-border);">
+          SI Unit part: ${d.shownSIUnitHTML}
+        </div>
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `${ctx.derived.givenValPlain} (${ctx.derived.shownSIUnitPlain})`;
+  }
+
+  buildWhyItWorks(ctx) {
+    return 'A number alone (like 1.293) is incomplete in physics until you attach its unit. Converting to CGS means keeping the exact same physical reality while changing the unit costume.';
+  }
+
+  buildHints(ctx) {
+    const d = ctx.derived;
+    return [
+      {
+        tag: 'Spot the Blue Pill',
+        q: 'Look at the two colored boxes on screen: which box holds the numerical size?',
+        a: `The blue box holds the number part: ${d.givenValPlain}.`
+      },
+      {
+        tag: 'Spot the Amber Pill',
+        q: 'Which colored box holds the unit letters attached to that number?',
+        a: `The amber box holds the SI unit: ${d.shownSIUnitPlain}.`
+      },
+      {
+        tag: 'Check Our Goal',
+        q: 'Does converting from SI to CGS change the physical quantity itself, or only the unit system used to express it?',
+        a: `Only the unit system changes—so we keep the starting SI unit ${d.shownSIUnitPlain} clearly marked as what we are replacing.`
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    const d = ctx.derived;
+    const decoy = d.shownSIUnitPlain === 'g/cm³' ? 'kg/s' : 'g/cm³';
+    return {
+      type: 'choice',
+      question: `In this problem, which part is the starting SI unit of "${ctx.params.quantityName}"?`,
+      options: [
+        { label: d.shownSIUnitPlain, value: 'unit' },
+        { label: d.givenValPlain, value: 'number' },
+        { label: decoy, value: 'cgs' }
+      ],
+      correctValue: 'unit',
+      misconceptions: {
+        number: `${d.givenValPlain} is the numerical size, not the unit. Look at the amber box for the SI unit.`,
+        cgs: `Careful! ${decoy} is a CGS unit, not our starting SI unit (${d.shownSIUnitPlain}).`
+      }
+    };
+  }
+}
+
+class Step_02_SIvsCGS extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'si_vs_cgs',
+      version: '1.0.0',
+      ruleName: 'SI vs. CGS System Map',
+      title: 'Compare SI Units to CGS Units',
+      readOnlyDependencies: ['derived.hasKg', 'derived.hasM', 'derived.hasS']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return 'Match each SI base unit to its CGS partner, and notice that seconds never change.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const d = ctx.derived;
+    return `
+      <div class="note-callout">
+        <span class="note-tag">What CGS Stands For</span>
+        <p class="note-text">
+          <strong>C</strong>entimeter (length) · <strong>G</strong>ram (mass) · <strong>S</strong>econd (time)
+        </p>
+      </div>
+      <table class="data-table" aria-label="SI to CGS base unit table">
+        <tr><th>Quantity</th><th>SI System (Start)</th><th>CGS System (Target)</th><th>In This Problem?</th></tr>
+        <tr>
+          <td><strong>Length</strong></td>
+          <td>${ui.tokA('m')} (meter)</td>
+          <td>${ui.tokA('cm')} (centimeter)</td>
+          <td>${d.hasM ? '<strong>Yes — convert!</strong>' : 'Not present'}</td>
+        </tr>
+        <tr>
+          <td><strong>Mass</strong></td>
+          <td>${ui.tokB('kg')} (kilogram)</td>
+          <td>${ui.tokB('g')} (gram)</td>
+          <td>${d.hasKg ? '<strong>Yes — convert!</strong>' : 'Not present'}</td>
+        </tr>
+        <tr>
+          <td><strong>Time</strong></td>
+          <td>${ui.tokSign('s')} (second)</td>
+          <td>${ui.tokSign('s')} (second)</td>
+          <td>${d.hasS ? '<strong>Yes — stays s!</strong>' : 'Not present'}</td>
+        </tr>
+      </table>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return 'SI (m, kg, s) → CGS (cm, g, s)';
+  }
+
+  buildWhyItWorks(ctx) {
+    return 'Both SI and CGS share the exact same unit of time: the second (s). Students often lose marks by trying to convert seconds into minutes or milliseconds—never change seconds when going from SI to CGS!';
+  }
+
+  buildHints(ctx) {
+    return [
+      {
+        tag: 'Decode C-G-S',
+        q: 'What three unit names do the letters C, G, and S stand for?',
+        a: 'C = centimeter, G = gram, and S = second.'
+      },
+      {
+        tag: 'Compare Length & Mass',
+        q: 'Do meter (m) and kilogram (kg) change when we move from SI to CGS?',
+        a: 'Yes! Meter (m) changes to centimeter (cm), and kilogram (kg) changes to gram (g).'
+      },
+      {
+        tag: 'Check Time',
+        q: 'Look at the bottom row of the table: what does second (s) turn into in CGS?',
+        a: 'Second (s) stays second (s)—time is the one base unit that does NOT change!'
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    return {
+      type: 'choice',
+      question: 'Which base unit stays COMPLETELY UNCHANGED when converting from SI to CGS?',
+      options: [
+        { label: 'Second (s)', value: 's' },
+        { label: 'Meter (m)', value: 'm' },
+        { label: 'Kilogram (kg)', value: 'kg' }
+      ],
+      correctValue: 's',
+      misconceptions: {
+        m: 'Meter (m) MUST change to centimeter (cm) in CGS.',
+        kg: 'Kilogram (kg) MUST change to gram (g) in CGS.'
+      }
+    };
+  }
+}
+
+class Step_03_UnpackBaseUnits extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'unpack_base_units',
+      version: '1.0.0',
+      ruleName: 'Exposing Hidden Base Units',
+      title: 'Write the Unit in Fundamental SI Units (kg, m, s)',
+      readOnlyDependencies: ['params.namedSIUnit', 'params.namedSIExplanation', 'derived.baseSIUnitHTML']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return ctx.derived.hasNamedSI
+      ? `Unpack the shorthand unit "${ctx.params.namedSIUnit}" into kg, m, and s.`
+      : `Confirm that "${ctx.derived.baseSIUnitPlain}" is already made of pure base SI units.`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const p = ctx.params;
+    const d = ctx.derived;
+    if (d.hasNamedSI) {
+      return `
+        <div class="note-callout">
+          <span class="note-tag">Unpacking Named SI Unit</span>
+          <p class="note-text">${p.namedSIExplanation}</p>
+        </div>
+        <div class="sub-arrow">↓ &nbsp; Replace shorthand name with base units &nbsp; ↓</div>
+        <div class="math-big">
+          ${ui.tokA(d.givenValHTML)} ${ui.tokOp(p.namedSIUnit)}
+          &nbsp;=&nbsp;
+          ${ui.tokA(d.givenValHTML)} ${ui.tokB(d.baseSIUnitHTML)}
+        </div>
+      `;
+    }
+    return `
+      <div class="note-callout">
+        <span class="note-tag">Base Unit Check</span>
+        <p class="note-text">${p.namedSIExplanation}</p>
+      </div>
+      <div class="sub-arrow">↓ &nbsp; No hidden shorthand unit to unpack &nbsp; ↓</div>
+      <div class="math-big">
+        Ready in base SI units: ${ui.tokA(d.givenValHTML)} ${ui.tokB(d.baseSIUnitHTML)}
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `${ctx.derived.givenValPlain} ${ctx.derived.baseSIUnitPlain}`;
+  }
+
+  buildWhyItWorks(ctx) {
+    return 'Shorthand physics units like Newton (N), Joule (J), and Pascal (Pa) are nicknames hiding combinations of kg, m, and s. Unpacking them first reveals every single unit we actually need to convert.';
+  }
+
+  buildHints(ctx) {
+    const p = ctx.params;
+    const d = ctx.derived;
+    if (d.hasNamedSI) {
+      return [
+        {
+          tag: 'Spot the Nickname',
+          q: `Is "${p.namedSIUnit}" one of the three base SI units (m, kg, s), or is it a shorthand derived name?`,
+          a: 'It is a shorthand name hiding base SI units.'
+        },
+        {
+          tag: 'Read the Unpacking Rule',
+          q: 'What base-unit combination does the green box say replaces that nickname?',
+          a: `${p.namedSIExplanation}`
+        },
+        {
+          tag: 'Confirm Base Form',
+          q: `So how do we write ${p.namedSIUnit} using only kg, m, and s?`,
+          a: `We write it as ${d.baseSIUnitPlain}.`
+        }
+      ];
+    }
+    return [
+      {
+        tag: 'Scan the Unit Letters',
+        q: `Look at the letters inside ${d.baseSIUnitPlain}: are they already from the set {kg, m, s}?`,
+        a: `Yes! Every letter in ${d.baseSIUnitPlain} is already a fundamental SI base unit.`
+      },
+      {
+        tag: 'Check for Nicknames',
+        q: 'Do we see any nickname like N (newton), J (joule), or Pa (pascal) that needs unpacking?',
+        a: 'No nicknames are hiding here.'
+      },
+      {
+        tag: 'Confirm Base Form',
+        q: 'So what is our exact base-SI unit form?',
+        a: `It stays cleanly as ${d.baseSIUnitPlain}.`
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    const d = ctx.derived;
+    const wrong1 = d.baseSIUnitPlain === 'kg/m³' ? 'kg·m³' : 'kg/m³';
+    const wrong2 = d.baseSIUnitPlain === 'g/cm³' ? 'kg/s' : d.cgsUnitPlain;
+    return {
+      type: 'choice',
+      question: 'Which expression shows our quantity written cleanly in base SI units (kg, m, s)?',
+      options: [
+        { label: d.baseSIUnitPlain, value: 'right' },
+        { label: wrong1, value: 'wrong1' },
+        { label: wrong2, value: 'cgs' }
+      ],
+      correctValue: 'right',
+      misconceptions: {
+        wrong1: `Look carefully at which units sit on top and which sit after the slash (/). The exact base SI form is ${d.baseSIUnitPlain}.`,
+        cgs: `Hold on! ${wrong2} is already in CGS (or another unit). Right now we are only unpacking the starting SI unit into ${d.baseSIUnitPlain}.`
+      }
+    };
+  }
+}
+
+class Step_04_WriteAsFraction extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'write_as_fraction',
+      version: '1.0.0',
+      ruleName: 'Top vs. Bottom & The Hidden 1',
+      title: 'Rewrite the Slash (/) as a Stacked Fraction',
+      readOnlyDependencies: ['derived.numSIUnits', 'derived.denSIUnits', 'derived.givenValHTML']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return 'Place numerator units on top, denominator units below the bar, and show the hidden 1.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const d = ctx.derived;
+    const numUnitStr = d.numSIUnits.length
+      ? d.numSIUnits.map((u) => MathToolkit.formatUnitPartHTML(u.sym, u.pow)).join(' · ')
+      : '';
+    const denUnitStr = d.denSIUnits.length
+      ? d.denSIUnits.map((u) => MathToolkit.formatUnitPartHTML(u.sym, u.pow)).join(' · ')
+      : '';
+
+    const numHTML = `${ui.tokA(d.givenValHTML)}${numUnitStr ? ' ' + ui.tokB(numUnitStr) : ''}`;
+    const denHTML = `${ui.tokSign('1')}${denUnitStr ? ' ' + ui.tokB(denUnitStr) : ''}`;
+
+    return `
+      <div class="math-big">
+        ${d.givenValHTML} ${d.baseSIUnitHTML}
+      </div>
+      <div class="sub-arrow">↓ &nbsp; The slash "/" means "divided by 1 ..." &nbsp; ↓</div>
+      <div class="expr-flow math-big">
+        ${ui.frac(numHTML, denHTML)}
+      </div>
+      <div style="font-size:0.94rem; color:var(--text-muted); margin-top:8px;">
+        Notice the green <strong>1</strong> in the denominator! Writing <code>/m³</code> always means <em>"per <strong>1</strong> m³"</em>.
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    const d = ctx.derived;
+    const nU = d.numSIUnits.map((u) => MathToolkit.formatCompoundUnitPlain(u.sym === 'kg' ? u.pow : 0, u.sym === 'm' ? u.pow : 0, u.sym === 's' ? u.pow : 0, 'SI')).join('·');
+    const dU = d.denSIUnits.map((u) => MathToolkit.formatCompoundUnitPlain(u.sym === 'kg' ? u.pow : 0, u.sym === 'm' ? u.pow : 0, u.sym === 's' ? u.pow : 0, 'SI')).join('·');
+    return `(${d.givenValPlain} ${nU || ''}) / (1 ${dU || ''})`.replace(/\s+\)/g, ')');
+  }
+
+  buildWhyItWorks(ctx) {
+    return 'A flat slash like kg/m³ makes it hard for your eyes to see what is upstairs (numerator) and what is downstairs (denominator). Stacking it as a real fraction with its hidden 1 prevents upside-down conversion mistakes.';
+  }
+
+  buildHints(ctx) {
+    const d = ctx.derived;
+    const denList = d.denSIUnits.length
+      ? d.denSIUnits.map((u) => (u.pow > 1 ? `${u.sym}^${u.pow}` : u.sym)).join('·')
+      : 'no unit (just 1)';
+    return [
+      {
+        tag: 'Meaning of the Slash',
+        q: 'In a unit like kg/m³ or m/s, what mathematical symbol does the slash (/) stand for?',
+        a: 'The slash stands for a fraction bar (division), separating the top (numerator) from the bottom (denominator).'
+      },
+      {
+        tag: 'Spot the Hidden Number',
+        q: 'When no number is written in front of the bottom unit, what invisible number always sits there?',
+        a: 'The invisible number 1! Saying "per meter" always means "per 1 meter".'
+      },
+      {
+        tag: 'Check the Bottom Units',
+        q: 'Look below the horizontal bar in the fraction above: what unit(s) sit in the denominator?',
+        a: `The denominator holds 1 ${denList}.`
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    const d = ctx.derived;
+    const hasDen = d.denSIUnits.length > 0;
+    const firstDen = hasDen ? d.denSIUnits[0].sym : null;
+    const firstNum = d.numSIUnits.length > 0 ? d.numSIUnits[0].sym : null;
+    if (hasDen) {
+      return {
+        type: 'choice',
+        question: `In our stacked fraction, does the unit "${firstDen}" sit on the TOP (numerator) or BOTTOM (denominator)?`,
+        options: [
+          { label: 'Bottom (Denominator)', value: 'bottom' },
+          { label: 'Top (Numerator)', value: 'top' }
+        ],
+        correctValue: 'bottom',
+        misconceptions: {
+          top: `Look right below the horizontal fraction bar! "${firstDen}" came after the slash (/), so it sits on the BOTTOM (denominator).`
+        }
+      };
+    }
+    return {
+      type: 'choice',
+      question: `In our stacked fraction, does the unit "${firstNum}" sit on the TOP (numerator) or BOTTOM (denominator)?`,
+      options: [
+        { label: 'Top (Numerator)', value: 'top' },
+        { label: 'Bottom (Denominator)', value: 'bottom' }
+      ],
+      correctValue: 'top',
+      misconceptions: {
+        bottom: `Look above the fraction bar: "${firstNum}" sits on the TOP (numerator), with only 1 underneath.`
+      }
+    };
+  }
+}
+
+class Step_05_ExpandUnitPowers extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'expand_unit_powers',
+      version: '1.0.0',
+      ruleName: 'Expanding Unit Exponents',
+      title: 'Expand Every Unit Power into Multiplication',
+      readOnlyDependencies: ['derived.expandedNumUnits', 'derived.expandedDenUnits', 'derived.totalConvertibleCopies']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return 'Write out every power like m³ or s² as repeated multiplication so no copy gets missed.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const d = ctx.derived;
+    const numExpanded = `${ui.tokA(d.givenValHTML)} × ${ui.renderExpandedUnitList(d.expandedNumUnits, false)}`;
+    const denExpanded = d.expandedDenUnits.length
+      ? `1 × ${ui.renderExpandedUnitList(d.expandedDenUnits, false)}`
+      : '1';
+
+    return `
+      <div class="note-callout">
+        <span class="note-tag">Power Expansion Rule</span>
+        <p class="note-text">
+          <code>a<sup>2</sup> = a × a</code> &nbsp;|&nbsp;
+          <code>a<sup>3</sup> = a × a × a</code>
+          &nbsp;(because <code>a<sup>1</sup> × a<sup>1</sup> × a<sup>1</sup> = a<sup>1+1+1</sup> = a<sup>3</sup></code>)
+        </p>
+      </div>
+      <div class="sub-arrow">↓ &nbsp; Unpack every unit copy &nbsp; ↓</div>
+      <div class="expr-flow math-big">
+        ${ui.frac(numExpanded, denExpanded)}
+      </div>
+      <div style="font-size:0.94rem; color:var(--text-muted); margin-top:8px;">
+        Total convertible copies (<strong>kg</strong> + <strong>m</strong>): <strong>${d.totalConvertibleCopies}</strong>
+        ${d.hasS ? ' &nbsp;|&nbsp; Green <strong>s</strong> copies stay as seconds!' : ''}
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `${ctx.derived.totalConvertibleCopies} unit copy/copies to convert`;
+  }
+
+  buildWhyItWorks(ctx) {
+    return 'The #1 mistake in unit conversion is writing 1 m³ = 100 cm³. Expanding m³ into m × m × m makes it visually impossible to forget that EACH meter must be converted to 100 cm!';
+  }
+
+  buildHints(ctx) {
+    const p = ctx.params;
+    const d = ctx.derived;
+    const kgCount = Math.abs(p.kgPow);
+    const mCount = Math.abs(p.mPow);
+    return [
+      {
+        tag: 'Count kg Copies',
+        q: 'Look at the expanded fraction: how many amber "kg" boxes appear in total?',
+        a: `There ${kgCount === 1 ? 'is' : 'are'} ${kgCount} copy/copies of kg.`
+      },
+      {
+        tag: 'Count m Copies',
+        q: 'How many blue "m" boxes appear in total after expanding exponents?',
+        a: `There ${mCount === 1 ? 'is' : 'are'} ${mCount} copy/copies of m.`
+      },
+      {
+        tag: 'Check Seconds',
+        q: `Remember Step ${ctx.getDisplayNumber('si_vs_cgs')}: do we include green "s" boxes in our count of units to convert?`,
+        a: 'No! Seconds (s) stay unchanged in CGS, so we only count kg and m copies.'
+      },
+      {
+        tag: 'Add Them Up',
+        q: `What is ${kgCount} (kg copies) + ${mCount} (m copies)?`,
+        a: `${kgCount} + ${mCount} = ${d.totalConvertibleCopies} total unit copy/copies to convert!`
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    const p = ctx.params;
+    const d = ctx.derived;
+    const sCount = Math.abs(p.sPow);
+    const wrongWithS = d.totalConvertibleCopies + sCount;
+    const misconceptions = {};
+    if (sCount > 0) {
+      misconceptions[String(wrongWithS)] = `Almost! You counted the ${sCount} second (s) copy/copies too. Remember Step ${ctx.getDisplayNumber('si_vs_cgs')}: seconds do NOT change in CGS! Count only kg and m.`;
+    }
+    const distinctCount = (p.kgPow !== 0 ? 1 : 0) + (p.mPow !== 0 ? 1 : 0);
+    if (distinctCount !== d.totalConvertibleCopies) {
+      misconceptions[String(distinctCount)] = 'Careful! Remember to count EVERY expanded copy (for example m³ counts as 3 separate meters, not 1!).';
+    }
+    return {
+      type: 'number',
+      question: 'How many total copies of kg and m (NOT counting s) do we need to convert?',
+      correctValue: d.totalConvertibleCopies,
+      misconceptions
+    };
+  }
+}
+
+class Step_06_RecallBaseLinks extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'recall_base_links',
+      version: '1.0.0',
+      ruleName: 'Exact SI-to-CGS Equalities',
+      title: 'Lock In the Exact Conversion Equalities',
+      readOnlyDependencies: ['derived.hasKg', 'derived.hasM', 'derived.hasS']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return 'Recall the exact number of grams in 1 kg and centimeters in 1 m.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const d = ctx.derived;
+    const rows = [];
+    if (d.hasKg) {
+      rows.push(`<div class="math-big">${ui.tokB('1 kg')} = ${ui.tokB('1000 g')} &nbsp;<span style="font-size:0.9rem;color:var(--text-muted);">(kilo means 1,000)</span></div>`);
+    }
+    if (d.hasM) {
+      rows.push(`<div class="math-big" style="margin-top:8px;">${ui.tokA('1 m')} = ${ui.tokA('100 cm')} &nbsp;<span style="font-size:0.9rem;color:var(--text-muted);">(centi means 1/100 → 100 in 1 m)</span></div>`);
+    }
+    if (d.hasS) {
+      rows.push(`<div class="math-big" style="margin-top:8px;">${ui.tokSign('1 s')} = ${ui.tokSign('1 s')} &nbsp;<span style="font-size:0.9rem;color:var(--text-muted);">(unchanged!)</span></div>`);
+    }
+    return rows.join('');
+  }
+
+  buildSummaryResult(ctx) {
+    const d = ctx.derived;
+    const parts = [];
+    if (d.hasKg) parts.push('1 kg = 1000 g');
+    if (d.hasM) parts.push('1 m = 100 cm');
+    if (d.hasS) parts.push('1 s = 1 s');
+    return parts.join(' | ');
+  }
+
+  buildWhyItWorks(ctx) {
+    return 'Metric prefixes are pure base-10 clues: "kilo-" always means 1,000 (so 1 kg = 1,000 g), and "centi-" means hundredth (like 100 cents in 1 dollar, so 1 m = 100 cm).';
+  }
+
+  buildHints(ctx) {
+    const d = ctx.derived;
+    if (d.hasM) {
+      return [
+        {
+          tag: 'Prefix Clue',
+          q: 'Think of the word "century" (100 years) or "cent" (100 cents in a dollar): what number does "centi-" connect to?',
+          a: 'Centi- connects to 100!'
+        },
+        {
+          tag: 'Compare Size',
+          q: 'Which is longer: 1 meter (about one big step) or 1 centimeter (about the width of a fingernail)?',
+          a: '1 meter is much longer, so it takes many centimeters to make 1 meter.'
+        },
+        {
+          tag: 'Exact Equality',
+          q: 'So how many centimeters equal 1 meter?',
+          a: '1 m = 100 cm.'
+        }
+      ];
+    }
+    return [
+      {
+        tag: 'Prefix Clue',
+        q: 'In the metric system, what number does the prefix "kilo-" always stand for?',
+        a: 'Kilo- always stands for 1,000.'
+      },
+      {
+        tag: 'Compare Size',
+        q: 'Which is heavier: 1 kilogram (a liter bottle of water) or 1 gram (a paperclip)?',
+        a: '1 kilogram is much heavier, so it takes 1,000 grams to equal 1 kilogram.'
+      },
+      {
+        tag: 'Exact Equality',
+        q: 'So how many grams equal 1 kilogram?',
+        a: '1 kg = 1000 g.'
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    const d = ctx.derived;
+    if (d.hasM) {
+      return {
+        type: 'number',
+        question: 'How many centimeters (cm) are in 1 meter (m)?',
+        correctValue: 100,
+        misconceptions: {
+          1000: 'Careful! 1,000 is for kilo- (1 kg = 1,000 g or 1 km = 1,000 m). Centi- means 100: 1 m = 100 cm.',
+          10: '10 mm = 1 cm, and 100 cm = 1 m. Check the blue equality above!'
+        }
+      };
+    }
+    return {
+      type: 'number',
+      question: 'How many grams (g) are in 1 kilogram (kg)?',
+      correctValue: 1000,
+      misconceptions: {
+        100: 'Careful! 100 is for centi- (1 m = 100 cm). Kilo- means 1,000: 1 kg = 1000 g.',
+        10: 'Kilo- always means 1,000, not 10. So 1 kg = 1000 g.'
+      }
+    };
+  }
+}
+
+class Step_07_WhyUnitFactorIsOne extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'why_unit_factor_is_one',
+      version: '1.0.0',
+      ruleName: 'Why Multiplying by a Unit Factor Is Legal',
+      title: 'Understand Why Every Unit Factor Equals 1',
+      readOnlyDependencies: ['derived.hasKg', 'derived.hasM']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return 'See why dividing two equal measurements always equals 1, so multiplying by it is safe.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const d = ctx.derived;
+    const showKg = d.hasKg;
+    const eqTop = showKg ? '1000 g' : '100 cm';
+    const eqBot = showKg ? '1 kg' : '1 m';
+    const tokFn = showKg ? ui.tokB.bind(ui) : ui.tokA.bind(ui);
+
+    return `
+      <div class="note-callout">
+        <span class="note-tag">Key Concept: What Is a Unit Factor?</span>
+        <p class="note-text">
+          Whenever two quantities are <strong>equal</strong>, dividing one by the other ALWAYS equals <strong>1</strong>!
+        </p>
+      </div>
+      <div class="expr-flow math-big" style="margin-top:10px;">
+        ${ui.frac(tokFn(eqTop), tokFn(eqBot))} = ${ui.tokSign('1')}
+        &nbsp;&nbsp;and&nbsp;&nbsp;
+        ${ui.frac(tokFn(eqBot), tokFn(eqTop))} = ${ui.tokSign('1')}
+      </div>
+      <div style="font-size:0.94rem; color:var(--text-muted); margin-top:8px;">
+        Multiplying any measurement by <strong>1</strong> NEVER changes its true physical size—it only swaps its units!
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return 'Equal top & bottom ⇒ Unit factor = 1';
+  }
+
+  buildWhyItWorks(ctx) {
+    return 'Just as 5/5 = 1, putting 1000 g on top and 1 kg on the bottom is dividing a weight by the exact same weight—so the fraction equals 1! That is why we are allowed to multiply by as many unit factors as we need.';
+  }
+
+  buildHints(ctx) {
+    const showKg = ctx.derived.hasKg;
+    const a = showKg ? '1000 g' : '100 cm';
+    const b = showKg ? '1 kg' : '1 m';
+    return [
+      {
+        tag: 'Check Equality',
+        q: `Are ${a} and ${b} the exact same physical amount, or different amounts?`,
+        a: `They are the exact same physical amount (${b} = ${a}).`
+      },
+      {
+        tag: 'Division Rule',
+        q: 'In math, what do you always get when you divide a non-zero quantity by an equal quantity (like 7 ÷ 7)?',
+        a: 'You always get 1!'
+      },
+      {
+        tag: 'Multiplying by 1',
+        q: `So what is the true value of the fraction (${a}) / (${b}), and does multiplying by it change the real physical quantity?`,
+        a: 'The fraction equals 1, so multiplying by it keeps the exact same real physical quantity!'
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    const showKg = ctx.derived.hasKg;
+    const labelFrac = showKg ? '(1000 g) / (1 kg)' : '(100 cm) / (1 m)';
+    return {
+      type: 'choice',
+      question: `What is the true value of the unit factor ${labelFrac}?`,
+      options: [
+        { label: '1 (because top and bottom are equal)', value: 'one' },
+        { label: showKg ? '1000 (it makes the quantity 1000× bigger)' : '100 (it makes the quantity 100× bigger)', value: 'bigger' },
+        { label: '0 (the units erase everything)', value: 'zero' }
+      ],
+      correctValue: 'one',
+      misconceptions: {
+        bigger: `Aha! The number changes, but the unit shrinks by the exact same factor—because ${showKg ? '1000 g = 1 kg' : '100 cm = 1 m'}, the whole fraction equals 1!`,
+        zero: 'Dividing two equal non-zero amounts always gives 1, never 0.'
+      }
+    };
+  }
+}
+
+class Step_08_OrientUnitFactors extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'orient_unit_factors',
+      version: '1.0.0',
+      ruleName: 'The Diagonal Cancellation Rule',
+      title: 'Choose Which Way to Flip Each Unit Factor',
+      readOnlyDependencies: ['derived.orientationTarget']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return 'Place the old SI unit on the OPPOSITE side of the fraction bar so it cancels out cleanly.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const t = ctx.derived.orientationTarget;
+    const isBottom = t.originalSide === 'bottom';
+    const oldU = t.kind === 'kg' ? 'kg' : 'm';
+    const newU = t.kind === 'kg' ? 'g' : 'cm';
+    const goodFrac = ui.renderUnitFactor(t, false);
+    const badFrac = ui.frac(`${t.botNum} ${t.botUnit}`, `${t.topNum} ${t.topUnit}`);
+
+    return `
+      <div class="note-callout">
+        <span class="note-tag">Golden Rule: Opposite Sides Cancel!</span>
+        <p class="note-text">
+          • If the old SI unit starts on <strong>TOP</strong> → put it on the <strong>BOTTOM</strong> of the unit factor.<br>
+          • If the old SI unit starts on <strong>BOTTOM</strong> → put it on the <strong>TOP</strong> of the unit factor.
+        </p>
+      </div>
+      <div class="sub-arrow">↓ &nbsp; Test this on "${oldU}" in our problem (starts on ${isBottom ? 'BOTTOM' : 'TOP'}) &nbsp; ↓</div>
+      <div class="compare-row">
+        <div class="compare-pill compare-clean">
+          Correct (cancels ${oldU}): ${goodFrac}
+        </div>
+        <div class="compare-pill compare-avoid">
+          Flipped wrong (${oldU} won't cancel!): ${badFrac}
+        </div>
+      </div>
+      <div style="font-size:0.93rem; color:var(--text-muted); margin-top:8px;">
+        Notice how putting <strong>${oldU}</strong> on the <strong>${isBottom ? 'TOP' : 'BOTTOM'}</strong> pairs diagonally with <strong>${oldU}</strong> on the <strong>${isBottom ? 'BOTTOM' : 'TOP'}</strong>, leaving <strong>${newU}</strong> behind!
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    const t = ctx.derived.orientationTarget;
+    return `${t.kind} on ${t.originalSide} ⇒ use (${t.topNum} ${t.topUnit})/(${t.botNum} ${t.botUnit})`;
+  }
+
+  buildWhyItWorks(ctx) {
+    return 'In fraction multiplication, a factor on top cancels an identical factor on the bottom (like 3/1 × 1/3 = 1). If you put the old unit on the SAME side, you get m × m = m² instead of cancelling it!';
+  }
+
+  buildHints(ctx) {
+    const t = ctx.derived.orientationTarget;
+    const oldU = t.kind;
+    const oppSide = t.originalSide === 'bottom' ? 'TOP (numerator)' : 'BOTTOM (denominator)';
+    return [
+      {
+        tag: 'Find Starting Side',
+        q: `In Step ${ctx.getDisplayNumber('write_as_fraction')}, did "${oldU}" start on the top or the bottom of our fraction?`,
+        a: `"${oldU}" started on the ${t.originalSide.toUpperCase()}.`
+      },
+      {
+        tag: 'Apply Opposite-Side Rule',
+        q: `To cancel a unit sitting on the ${t.originalSide}, which side of the unit factor must "${oldU}" go on?`,
+        a: `It must go on the opposite side: the ${oppSide}.`
+      },
+      {
+        tag: 'Build the Exact Factor',
+        q: `With "${oldU}" on the ${oppSide}, which exact unit factor cancels "${oldU}"?`,
+        a: `(${t.topNum} ${t.topUnit}) / (${t.botNum} ${t.botUnit})!`
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    const t = ctx.derived.orientationTarget;
+    const rightLabel = `(${t.topNum} ${t.topUnit}) / (${t.botNum} ${t.botUnit})`;
+    const flippedLabel = `(${t.botNum} ${t.botUnit}) / (${t.topNum} ${t.topUnit})`;
+    const badNumLabel = t.kind === 'kg' ? '(100 g) / (1 kg)' : '(1000 cm) / (1 m)';
+    return {
+      type: 'choice',
+      question: `Since "${t.kind}" starts on the ${t.originalSide.toUpperCase()} of our fraction, which unit factor cancels it properly?`,
+      options: [
+        { label: rightLabel, value: 'right' },
+        { label: flippedLabel, value: 'flipped' },
+        { label: badNumLabel, value: 'badNum' }
+      ],
+      correctValue: 'right',
+      misconceptions: {
+        flipped: `Careful! That puts "${t.kind}" on the SAME side (${t.originalSide}), so it would multiply instead of cancelling! Flip it so "${t.kind}" sits on the opposite side.`,
+        badNum: `Check Step ${ctx.getDisplayNumber('recall_base_links')}! Remember 1 kg = 1000 g and 1 m = 100 cm.`
+      }
+    };
+  }
+}
+
+class Step_09_MultiplyAllUnitFactors extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'multiply_all_unit_factors',
+      version: '1.0.0',
+      ruleName: 'Writing Unit Factors for Every Copy',
+      title: 'Multiply by One Unit Factor for Every kg and m',
+      readOnlyDependencies: ['derived.unitFactors', 'derived.expandedNumUnits', 'derived.expandedDenUnits']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return 'Attach one matching unit factor for every single expanded kg and m copy.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const d = ctx.derived;
+    const baseNum = `${ui.tokA(d.givenValHTML)} × ${ui.renderExpandedUnitList(d.expandedNumUnits, false)}`;
+    const baseDen = d.expandedDenUnits.length
+      ? `1 × ${ui.renderExpandedUnitList(d.expandedDenUnits, false)}`
+      : '1';
+    const factorsHTML = d.unitFactors
+      .map((f) => `${ui.tokOp('×')} ${ui.renderUnitFactor(f, false)}`)
+      .join(' ');
+
+    return `
+      <div class="expr-flow math-big">
+        ${ui.frac(baseNum, baseDen)} ${factorsHTML}
+      </div>
+      <div style="font-size:0.93rem; color:var(--text-muted); margin-top:8px;">
+        We attached <strong>${d.unitFactors.length}</strong> unit factor${d.unitFactors.length > 1 ? 's' : ''}—one for each copy of <strong>kg</strong> and <strong>m</strong>!
+        ${d.hasS ? ' (Zero factors needed for <strong>s</strong>.)' : ''}
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `Attached all ${ctx.derived.unitFactors.length} unit factor(s)`;
+  }
+
+  buildWhyItWorks(ctx) {
+    return 'One unit factor can only cancel ONE copy of a unit. If you have m × m × m (three meters), you MUST multiply by three (1 m / 100 cm) factors so all three meters cancel out.';
+  }
+
+  buildHints(ctx) {
+    const p = ctx.params;
+    const d = ctx.derived;
+    const mCount = Math.abs(p.mPow);
+    const kgCount = Math.abs(p.kgPow);
+    return [
+      {
+        tag: 'Recall Copy Count',
+        q: `In Step ${ctx.getDisplayNumber('expand_unit_powers')}, how many copies of kg and m did we count?`,
+        a: `We counted ${kgCount} copy/copies of kg and ${mCount} copy/copies of m (${d.unitFactors.length} in total).`
+      },
+      {
+        tag: 'One Factor Per Copy',
+        q: 'How many copies of a unit can a single unit factor cancel?',
+        a: 'Each unit factor cancels exactly 1 copy.'
+      },
+      {
+        tag: 'Count the Attached Fractions',
+        q: 'Count the unit-factor fractions multiplied on the right side of the box above: how many are there?',
+        a: `There ${d.unitFactors.length === 1 ? 'is' : 'are'} exactly ${d.unitFactors.length} unit factor${d.unitFactors.length === 1 ? '' : 's'} attached.`
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    const d = ctx.derived;
+    const p = ctx.params;
+    const misconceptions = {};
+    if (d.unitFactors.length > 1) {
+      misconceptions['1'] = `One unit factor can only cancel 1 copy! Because we have ${d.unitFactors.length} total copies of kg and m, we need ${d.unitFactors.length} unit factors.`;
+    }
+    if (p.sPow !== 0) {
+      const withS = d.unitFactors.length + Math.abs(p.sPow);
+      misconceptions[String(withS)] = 'Remember: seconds (s) stay unchanged, so they get 0 unit factors. Count only the factors for kg and m!';
+    }
+    return {
+      type: 'number',
+      question: 'How many unit-factor fractions did we multiply onto our starting fraction?',
+      correctValue: d.unitFactors.length,
+      misconceptions
+    };
+  }
+}
+
+class Step_10_CancelOldUnits extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'cancel_old_units',
+      version: '1.0.0',
+      ruleName: '1-for-1 Diagonal Unit Cancellation',
+      title: 'Cancel Every Old SI Unit Pair',
+      readOnlyDependencies: ['derived.unitFactors', 'derived.survivingNumCGS', 'derived.survivingDenCGS']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return 'Cross out each matching top-and-bottom SI unit pair and verify only CGS units survive.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const d = ctx.derived;
+    const baseNum = `${ui.tokA(d.givenValHTML)} × ${ui.renderExpandedUnitList(d.expandedNumUnits, true)}`;
+    const baseDen = d.expandedDenUnits.length
+      ? `1 × ${ui.renderExpandedUnitList(d.expandedDenUnits, true)}`
+      : '1';
+    const factorsHTML = d.unitFactors
+      .map((f) => `${ui.tokOp('×')} ${ui.renderUnitFactor(f, true)}`)
+      .join(' ');
+
+    return `
+      <div class="expr-flow math-big">
+        ${ui.frac(baseNum, baseDen)} ${factorsHTML}
+      </div>
+      <div class="sub-arrow">↓ &nbsp; Every old kg and m crossed out in pairs! &nbsp; ↓</div>
+      <div style="font-size:0.98rem; font-weight:700; color:var(--sign-text);">
+        Surviving units on TOP: ${d.survivingNumCGS.length ? ui.renderCGSUnitList(d.survivingNumCGS) : '<strong>(none — 1)</strong>'}
+        &nbsp;&nbsp;|&nbsp;&nbsp;
+        Surviving units on BOTTOM: ${d.survivingDenCGS.length ? ui.renderCGSUnitList(d.survivingDenCGS) : '<strong>(none — 1)</strong>'}
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return 'All old SI units cancelled → only CGS units left';
+  }
+
+  buildWhyItWorks(ctx) {
+    return 'Checking that every single kg and m cancels out acts like a built-in safety detector: if an old SI unit is left uncancelled, you instantly know a factor was flipped or missed!';
+  }
+
+  buildHints(ctx) {
+    const d = ctx.derived;
+    const survivingAll = [...d.survivingNumCGS, ...d.survivingDenCGS];
+    const uniqueSurv = [...new Set(survivingAll)].join(', ');
+    return [
+      {
+        tag: 'Inspect Crossed-Out Units',
+        q: 'Look at every "kg" and "m" pill in the equation above: do ALL of them have red strike-through lines?',
+        a: 'Yes! Every single kg and m paired with an identical unit on the opposite side and cancelled.'
+      },
+      {
+        tag: 'Spot Surviving Units',
+        q: 'Which unit letters are NOT crossed out?',
+        a: `Only CGS units survive: ${uniqueSurv}.`
+      },
+      {
+        tag: 'Safety Check',
+        q: 'Are any old SI units (kg or m) left uncancelled?',
+        a: 'Zero! That proves our unit factors were set up and flipped correctly.'
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    return {
+      type: 'choice',
+      question: 'After cancelling matching top-and-bottom pairs, how many old SI units (kg or m) remain uncancelled?',
+      options: [
+        { label: '0 (all kg and m cancelled out)', value: 'zero' },
+        { label: '1 (one old unit stays behind)', value: 'one' },
+        { label: 'All of them stay behind', value: 'all' }
+      ],
+      correctValue: 'zero',
+      misconceptions: {
+        one: 'Look again at the red strike-through lines: every single kg and m found a partner on the opposite side, leaving 0 old SI units!',
+        all: 'Only the CGS units (g, cm, and unchanged s) stay behind—every kg and m cancelled out.'
+      }
+    };
+  }
+}
+
+class Step_11_SeparateNumbersAndUnits extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'separate_numbers_and_units',
+      version: '1.0.0',
+      ruleName: 'Grouping Numbers vs. Units',
+      title: 'Group All Numbers Together and All Units Together',
+      readOnlyDependencies: ['derived.numFactorNums', 'derived.denFactorNums', 'derived.survivingNumCGS', 'derived.survivingDenCGS']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return 'Collect all number factors in one fraction on the left and surviving CGS units on the right.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const d = ctx.derived;
+    const topNums = [ui.tokA(d.givenValHTML), ...d.numFactorNums.map((n) => ui.tokB(String(n)))].join(' × ');
+    const botNums = d.denFactorNums.length
+      ? d.denFactorNums.map((n) => ui.tokA(String(n))).join(' × ')
+      : ui.tokSign('1');
+
+    const topUnits = ui.renderCGSUnitList(d.survivingNumCGS);
+    const botUnits = ui.renderCGSUnitList(d.survivingDenCGS);
+
+    return `
+      <div class="expr-flow math-big">
+        ${ui.frac(topNums, botNums)}
+        ${ui.tokOp('×')}
+        ${ui.frac(topUnits, botUnits)}
+      </div>
+      <div style="font-size:0.93rem; color:var(--text-muted); margin-top:8px;">
+        Notice we dropped extra <code>× 1</code> factors because multiplying by <strong>1</strong> changes nothing!
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    const d = ctx.derived;
+    const nStr = [d.givenValPlain, ...d.numFactorNums].join('×');
+    const dStr = d.denFactorNums.length ? d.denFactorNums.join('×') : '1';
+    return `Numbers: (${nStr}) / (${dStr})`;
+  }
+
+  buildWhyItWorks(ctx) {
+    return 'Multiplication is commutative (order does not matter: 2 × 3 = 3 × 2). Pulling numbers to the left and units to the right frees your working memory so you can solve one piece at a time.';
+  }
+
+  buildHints(ctx) {
+    const d = ctx.derived;
+    const numCount = d.numFactorNums.length;
+    const denCount = d.denFactorNums.length;
+    return [
+      {
+        tag: 'Check Left Fraction (Numbers)',
+        q: 'Look at the top of the left fraction: besides our starting number, which conversion numbers (1000 or 100) sit on TOP?',
+        a: numCount ? `On top we have: ${d.numFactorNums.join(' × ')}.` : 'None—only our starting number sits on top.'
+      },
+      {
+        tag: 'Check Denominator Numbers',
+        q: 'Look at the bottom of the left fraction: which conversion numbers sit on the BOTTOM?',
+        a: denCount ? `On the bottom we have: ${d.denFactorNums.join(' × ')}.` : 'Just 1 (no 100 or 1000 sits on the bottom).'
+      },
+      {
+        tag: 'Count Total Factors',
+        q: `Add the count of top conversion numbers (${numCount}) and bottom conversion numbers (${denCount}): how many 1000s and 100s appear in total?`,
+        a: `${numCount} + ${denCount} = ${numCount + denCount} conversion number factor(s) in total!`
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    const d = ctx.derived;
+    const totalConversionNums = d.numFactorNums.length + d.denFactorNums.length;
+    const misconceptions = {
+      '0': 'Look at the left fraction—each unit factor contributed either a 1000 or a 100!'
+    };
+    return {
+      type: 'number',
+      question: 'Counting both top and bottom of the number fraction, how many 1000s and 100s appear in total?',
+      correctValue: totalConversionNums,
+      misconceptions
+    };
+  }
+}
+
+class Step_12_RecombineCGSUnits extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'recombine_cgs_units',
+      version: '1.0.0',
+      ruleName: 'Compact CGS Unit Notation',
+      title: 'Fold Repeated CGS Units Back into Exponents',
+      readOnlyDependencies: ['derived.survivingNumCGS', 'derived.survivingDenCGS', 'derived.cgsUnitHTML', 'params.namedCGSUnit']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return 'Combine repeated CGS units like cm × cm × cm into compact power form like cm³.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const d = ctx.derived;
+    const p = ctx.params;
+    const topUnits = ui.renderCGSUnitList(d.survivingNumCGS);
+    const botUnits = ui.renderCGSUnitList(d.survivingDenCGS);
+
+    return `
+      <div class="note-callout">
+        <span class="note-tag">Folding Rule</span>
+        <p class="note-text"><code>a × a = a<sup>2</sup></code> &nbsp;|&nbsp; <code>a × a × a = a<sup>3</sup></code> &nbsp;(general rule: <code>a</code> multiplied <code>n</code> times = <code>a<sup>n</sup></code>)</p>
+      </div>
+      <div class="expr-flow math-big" style="margin-top:8px;">
+        ${ui.frac(topUnits, botUnits)}
+        &nbsp;=&nbsp;
+        ${ui.tokAns(d.cgsUnitHTML)}
+      </div>
+      ${d.hasNamedCGS ? `<div style="margin-top:8px; font-size:0.95rem; font-weight:700; color:var(--ans-text);">Famous CGS nickname: <strong>${d.cgsUnitHTML}</strong> is also called <strong>${p.namedCGSUnit}</strong>!</div>` : ''}
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    const p = ctx.params;
+    return p.namedCGSUnit
+      ? `Unit: ${ctx.derived.cgsUnitPlain} (${p.namedCGSUnit})`
+      : `Unit: ${ctx.derived.cgsUnitPlain}`;
+  }
+
+  buildWhyItWorks(ctx) {
+    return 'Writing cm³ instead of cm × cm × cm is clean, compact, and matches every physics textbook. Our unit half of the answer is now 100% finished!';
+  }
+
+  buildHints(ctx) {
+    const d = ctx.derived;
+    const p = ctx.params;
+    return [
+      {
+        tag: 'Check Top CGS Units',
+        q: 'Which CGS unit letters survived on the top of the unit fraction?',
+        a: d.survivingNumCGS.length ? `Top has: ${d.survivingNumCGS.join(' × ')}.` : 'Top has no unit letters (just 1).'
+      },
+      {
+        tag: 'Check Bottom CGS Units',
+        q: 'Which CGS unit letters survived on the bottom of the unit fraction?',
+        a: d.survivingDenCGS.length ? `Bottom has: ${d.survivingDenCGS.join(' × ')}.` : 'Bottom has no unit letters (just 1).'
+      },
+      {
+        tag: 'Fold Repeats',
+        q: 'When we fold repeated letters into exponents and write top/bottom, what is our exact CGS unit?',
+        a: `Our final CGS unit is ${d.cgsUnitPlain}${p.namedCGSUnit ? ` (also known as ${p.namedCGSUnit})` : ''}.`
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    const d = ctx.derived;
+    const wrongFlip = d.cgsUnitPlain === 'g/cm³' ? 'cm³/g' : 'g/cm³';
+    return {
+      type: 'choice',
+      question: 'Which expression is the exact final CGS unit for our quantity?',
+      options: [
+        { label: d.cgsUnitPlain, value: 'right' },
+        { label: d.baseSIUnitPlain, value: 'stillSI' },
+        { label: wrongFlip, value: 'wrong' }
+      ],
+      correctValue: 'right',
+      misconceptions: {
+        stillSI: `Careful! ${d.baseSIUnitPlain} is still the old SI unit. Look at the purple pill for the CGS unit!`,
+        wrong: `Check which units survived on top vs. bottom. Our exact CGS unit is ${d.cgsUnitPlain}.`
+      }
+    };
+  }
+}
+
+class Step_13_ConvertFactorsToPow10 extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'convert_factors_to_pow10',
+      version: '1.0.0',
+      ruleName: 'Powers of 10 Product Rule',
+      title: 'Rewrite 1000s and 100s as Powers of 10',
+      readOnlyDependencies: ['derived.numPow10List', 'derived.denPow10List', 'derived.numExpFromUnits', 'derived.denExpFromUnits']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return 'Turn every 1000 into 10³ and every 100 into 10², then add exponents on top and on bottom separately.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const d = ctx.derived;
+    const topChain = d.numPow10List.length
+      ? d.numPow10List.map((e) => `10<sup>${e}</sup>`).join(' × ') +
+        (d.numPow10List.length > 1 ? ` = 10<sup>${d.numPow10List.join('+')}</sup>` : '') +
+        ` = ${ui.tokB(`10<sup>${d.numExpFromUnits}</sup>`)}`
+      : `${ui.tokB('10<sup>0</sup>')} (= 1)`;
+
+    const botChain = d.denPow10List.length
+      ? d.denPow10List.map((e) => `10<sup>${e}</sup>`).join(' × ') +
+        (d.denPow10List.length > 1 ? ` = 10<sup>${d.denPow10List.join('+')}</sup>` : '') +
+        ` = ${ui.tokA(`10<sup>${d.denExpFromUnits}</sup>`)}`
+      : `${ui.tokA('10<sup>0</sup>')} (= 1)`;
+
+    const numFrac = `${ui.tokA(d.givenValHTML)}${d.numExpFromUnits > 0 ? ' × ' + ui.tokB(`10<sup>${d.numExpFromUnits}</sup>`) : ''}`;
+    const denFrac = d.denExpFromUnits > 0 ? ui.tokA(`10<sup>${d.denExpFromUnits}</sup>`) : ui.tokSign('1');
+
+    return `
+      <div class="note-callout">
+        <span class="note-tag">Power-of-10 Shortcut Rules</span>
+        <p class="note-text">
+          <code>100 = 10 × 10 = 10<sup>2</sup></code> (2 zeros) &nbsp;|&nbsp;
+          <code>1000 = 10 × 10 × 10 = 10<sup>3</sup></code> (3 zeros)<br>
+          Multiplying same base adds powers: <code>a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup></code>
+        </p>
+      </div>
+      <div class="math-big" style="font-size:1.08rem; margin-top:10px;">
+        Top conversion factors: ${topChain}<br>
+        Bottom conversion factors: ${botChain}
+      </div>
+      <div class="sub-arrow">↓ &nbsp; Clean fraction using powers of 10 &nbsp; ↓</div>
+      <div class="expr-flow math-big">
+        ${ui.frac(numFrac, denFrac)} ${ui.tokAns(d.cgsUnitHTML)}
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    const d = ctx.derived;
+    return `Top: 10^${d.numExpFromUnits} | Bottom: 10^${d.denExpFromUnits}`;
+  }
+
+  buildWhyItWorks(ctx) {
+    return 'Writing 100 × 100 × 100 as 10² × 10² × 10² = 10⁶ saves you from miscounting long rows of zeros like 1,000,000!';
+  }
+
+  buildHints(ctx) {
+    const d = ctx.derived;
+    const askDen = d.denExpFromUnits > 0;
+    const list = askDen ? d.denPow10List : d.numPow10List;
+    const total = askDen ? d.denExpFromUnits : d.numExpFromUnits;
+    const nums = askDen ? d.denFactorNums : d.numFactorNums;
+    const side = askDen ? 'BOTTOM (denominator)' : 'TOP (numerator)';
+
+    const hints = [
+      {
+        tag: 'List the Numbers',
+        q: `Look at the ${side} conversion factors from Step ${ctx.getDisplayNumber('separate_numbers_and_units')}: which 100s or 1000s sit there?`,
+        a: `On the ${side} we have: ${nums.join(' × ')}.`
+      },
+      {
+        tag: 'Count Zeros to Get Powers',
+        q: 'When we turn each 100 into 10² and each 1000 into 10³, what exponents do we get?',
+        a: `We get the exponent list: ${list.join(', ')}.`
+      }
+    ];
+    if (list.length > 1) {
+      let running = list[0];
+      for (let i = 1; i < list.length; i++) {
+        const next = running + list[i];
+        hints.push({
+          tag: `Add Exponent ${i}`,
+          q: `Add the next power: what is ${running} + ${list[i]}?`,
+          a: `${running} + ${list[i]} = ${next}.`
+        });
+        running = next;
+      }
+    }
+    hints.push({
+      tag: 'Final Combined Power',
+      q: `So the ${side} conversion factors combine into 10 to what power?`,
+      a: `They combine into 10^${total}, so the exponent is ${total}!`
+    });
+    return hints;
+  }
+
+  buildCheckpoint(ctx) {
+    const d = ctx.derived;
+    const askDen = d.denExpFromUnits > 0;
+    const target = askDen ? d.denExpFromUnits : d.numExpFromUnits;
+    const side = askDen ? 'BOTTOM (denominator)' : 'TOP (numerator)';
+    const list = askDen ? d.denPow10List : d.numPow10List;
+    const multTrap = list.length > 1 ? list.reduce((a, b) => a * b, 1) : -999;
+    const misconceptions = {};
+    if (multTrap !== target && multTrap !== -999) {
+      misconceptions[String(multTrap)] = `Careful! When multiplying powers of 10 (like 10² × 10² × 10²), we ADD the exponents (${list.join(' + ')} = ${target}), never multiply them!`;
+    }
+    return {
+      type: 'number',
+      question: `The conversion factors on the ${side} combine into 10^?. What is that exponent?`,
+      correctValue: target,
+      misconceptions
+    };
+  }
+}
+
+class Step_14_MoveDenomPow10 extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'move_denom_pow10',
+      version: '1.0.0',
+      ruleName: 'Negative Exponent Rule',
+      title: 'Bring the Denominator Power of 10 Up to the Numerator',
+      readOnlyDependencies: ['derived.denExpFromUnits', 'derived.movedDenExp', 'derived.numExpFromUnits']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return ctx.derived.denExpFromUnits > 0
+      ? `Use 1 / 10ⁿ = 10⁻ⁿ to move 10^${ctx.derived.denExpFromUnits} from bottom to top.`
+      : 'Confirm there is no power of 10 in the denominator to flip upward.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const d = ctx.derived;
+    if (d.denExpFromUnits > 0) {
+      return `
+        <div class="note-callout">
+          <span class="note-tag">Negative Exponent Rule</span>
+          <p class="note-text">
+            <code>1 / a<sup>n</sup> = a<sup>−n</sup></code> &nbsp;⇒&nbsp;
+            Moving a power of 10 across the fraction bar <strong>flips the sign of its exponent</strong>!
+          </p>
+        </div>
+        <div class="expr-flow math-big" style="margin-top:10px;">
+          ${ui.frac('1', ui.tokA(`10<sup>${d.denExpFromUnits}</sup>`))}
+          &nbsp;=&nbsp;
+          ${ui.tokSign(`10<sup>${d.movedDenExp}</sup>`)}
+        </div>
+        <div class="sub-arrow">↓ &nbsp; Everything now sits cleanly on one line &nbsp; ↓</div>
+        <div class="math-big">
+          ${ui.tokA(d.givenValHTML)}
+          ${d.numExpFromUnits > 0 ? ' × ' + ui.tokB(`10<sup>${d.numExpFromUnits}</sup>`) : ''}
+          × ${ui.tokSign(`10<sup>${d.movedDenExp}</sup>`)}
+          ${ui.tokAns(d.cgsUnitHTML)}
+        </div>
+      `;
+    }
+    return `
+      <div class="note-callout">
+        <span class="note-tag">Denominator Check</span>
+        <p class="note-text">
+          Our denominator number is just <strong>1</strong> (= <code>10<sup>0</sup></code>). There is no <code>10<sup>n</sup></code> downstairs to move up!
+        </p>
+      </div>
+      <div class="sub-arrow">↓ &nbsp; Everything is already on one clean line &nbsp; ↓</div>
+      <div class="math-big">
+        ${ui.tokA(d.givenValHTML)} × ${ui.tokB(`10<sup>${d.numExpFromUnits}</sup>`)} ${ui.tokAns(d.cgsUnitHTML)}
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    const d = ctx.derived;
+    return d.denExpFromUnits > 0
+      ? `1 / 10^${d.denExpFromUnits} = 10^${d.movedDenExp}`
+      : 'No denominator power of 10 (10^0 = 1)';
+  }
+
+  buildWhyItWorks(ctx) {
+    return 'Dividing by 10⁶ (one million) is the exact same action as multiplying by 10⁻⁶. Putting all powers of 10 on one flat line lets us combine them with simple addition!';
+  }
+
+  buildHints(ctx) {
+    const d = ctx.derived;
+    if (d.denExpFromUnits > 0) {
+      return [
+        {
+          tag: 'Spot Bottom Exponent',
+          q: `In Step ${ctx.getDisplayNumber('convert_factors_to_pow10')}, what power of 10 sat in the denominator?`,
+          a: `10^${d.denExpFromUnits} sat in the denominator.`
+        },
+        {
+          tag: 'Recall Flip Rule',
+          q: 'When 1 / 10ⁿ moves up to the numerator, what happens to the sign of the exponent n?',
+          a: 'The sign flips from positive (+) to negative (−), giving 10^(−n).'
+        },
+        {
+          tag: 'Apply to Our Number',
+          q: `So when 1 / 10^${d.denExpFromUnits} moves up to the numerator, what exponent does it get?`,
+          a: `It becomes 10^${d.movedDenExp}, so the exponent is ${d.movedDenExp}!`
+        }
+      ];
+    }
+    return [
+      {
+        tag: 'Inspect Denominator',
+        q: `In Step ${ctx.getDisplayNumber('convert_factors_to_pow10')}, was there any 100 or 1000 sitting in the denominator?`,
+        a: 'No—the denominator number was simply 1.'
+      },
+      {
+        tag: 'Write 1 as Power of 10',
+        q: 'Any non-zero number to the power 0 equals 1, so 1 equals 10 to what power?',
+        a: '1 = 10^0.'
+      },
+      {
+        tag: 'Final Value',
+        q: 'So what exponent comes up from the denominator?',
+        a: '0 (no negative exponent is needed here)!'
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    const d = ctx.derived;
+    const misconceptions = {};
+    if (d.denExpFromUnits > 0) {
+      misconceptions[String(d.denExpFromUnits)] = `Almost! You kept it positive (${d.denExpFromUnits}). Moving 10^${d.denExpFromUnits} from BOTTOM to TOP flips its sign to ${d.movedDenExp}!`;
+    }
+    return {
+      type: 'number',
+      question: d.denExpFromUnits > 0
+        ? `When 1 / 10^${d.denExpFromUnits} moves up to the numerator, it becomes 10^?. Type the exponent (with its minus sign):`
+        : 'Since our denominator number is 1 (= 10^0), what exponent moves up from the denominator?',
+      correctValue: d.movedDenExp,
+      misconceptions
+    };
+  }
+}
+
+class Step_15_CombineUnitExponents extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'combine_unit_exponents',
+      version: '1.0.0',
+      ruleName: 'Signed Exponent Addition',
+      title: 'Combine All Powers of 10 Together',
+      readOnlyDependencies: ['params.givenCoeff', 'params.givenExp10', 'derived.numExpFromUnits', 'derived.movedDenExp', 'derived.rawExp10']
+    });
+  }
+
+  _getExponentParts(ctx) {
+    const parts = [];
+    if (ctx.params.givenExp10 !== 0) parts.push({ label: 'starting power', val: ctx.params.givenExp10 });
+    if (ctx.derived.numExpFromUnits !== 0) parts.push({ label: 'top units', val: ctx.derived.numExpFromUnits });
+    if (ctx.derived.movedDenExp !== 0) parts.push({ label: 'bottom units', val: ctx.derived.movedDenExp });
+    return parts;
+  }
+
+  buildWhatWeDo(ctx) {
+    return 'Add every power-of-10 exponent carefully—paying close attention to + and − signs.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const p = ctx.params;
+    const d = ctx.derived;
+    const parts = this._getExponentParts(ctx);
+    const exprTerms = parts.map((pt, idx) => {
+      if (idx === 0) return `${pt.val}`;
+      return pt.val < 0 ? ` − ${Math.abs(pt.val)}` : ` + ${pt.val}`;
+    }).join('');
+    const powChain = parts.map((pt) => `10<sup>${pt.val}</sup>`).join(' × ');
+    const checkCaption = parts.length > 1
+      ? `Exponent check: <strong>${exprTerms} = ${d.rawExp10}</strong>`
+      : `Only one power of 10 here: <strong>10<sup>${d.rawExp10}</sup></strong>`;
+
+    return `
+      <div class="math-big">
+        ${ui.tokA(String(p.givenCoeff))} × ${powChain}
+      </div>
+      <div class="sub-arrow">↓ &nbsp; ${parts.length > 1 ? `Add exponents carefully: <code>${exprTerms}</code>` : 'Keep this single power of 10'} &nbsp; ↓</div>
+      <div class="math-big">
+        ${ui.tokA(String(p.givenCoeff))} × ${ui.tokSign(`10<sup>${d.rawExp10}</sup>`)} ${ui.tokAns(d.cgsUnitHTML)}
+      </div>
+      <div style="font-size:0.93rem; color:var(--text-muted); margin-top:8px;">
+        ${checkCaption}
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `${ctx.params.givenCoeff} × 10^${ctx.derived.rawExp10} ${ctx.derived.cgsUnitPlain}`;
+  }
+
+  buildWhyItWorks(ctx) {
+    return 'Multiplying powers of 10 always adds their exponents (10ᵃ × 10ᵇ = 10ᵃ⁺ᵇ). Think of positive exponents as steps RIGHT on a number line and negative exponents as steps LEFT!';
+  }
+
+  buildHints(ctx) {
+    const d = ctx.derived;
+    const parts = this._getExponentParts(ctx);
+    const hints = [
+      {
+        tag: 'Collect All Exponents',
+        q: 'Which power-of-10 exponents are we combining on this line?',
+        a: parts.map((pt) => `${pt.val} (${pt.label})`).join(' and ') + '.'
+      }
+    ];
+    if (parts.length === 1) {
+      hints.push({
+        tag: 'Single Exponent',
+        q: 'Are there any other powers of 10 to add to it?',
+        a: `No—there is just one power of 10 here: ${parts[0].val}.`
+      });
+      hints.push({
+        tag: 'Confirm Result',
+        q: 'So what is our combined power of 10?',
+        a: `It is 10^${d.rawExp10}, so the exponent is ${d.rawExp10}!`
+      });
+      return hints;
+    }
+
+    let running = parts[0].val;
+    for (let i = 1; i < parts.length; i++) {
+      const addVal = parts[i].val;
+      const next = running + addVal;
+      const dir = addVal >= 0
+        ? `move ${addVal} steps RIGHT (+)`
+        : `move ${Math.abs(addVal)} steps LEFT (−)`;
+      hints.push({
+        tag: `Combine Step ${i}`,
+        q: `Start at ${running} on the number line and ${dir}: where do you land?`,
+        a: `${running} ${addVal >= 0 ? '+' : '−'} ${Math.abs(addVal)} = ${next}.`
+      });
+      running = next;
+    }
+    hints.push({
+      tag: 'Final Combined Exponent',
+      q: 'So all powers of 10 combine into 10 to what exact exponent?',
+      a: `10^${d.rawExp10}, so type ${d.rawExp10}!`
+    });
+    return hints;
+  }
+
+  buildCheckpoint(ctx) {
+    const p = ctx.params;
+    const d = ctx.derived;
+    const misconceptions = {};
+    const addedInstead = p.givenExp10 + d.numExpFromUnits + d.denExpFromUnits;
+    if (addedInstead !== d.rawExp10) {
+      misconceptions[String(addedInstead)] = `Careful! The bottom power of 10 became NEGATIVE (${d.movedDenExp}) in Step ${ctx.getDisplayNumber('move_denom_pow10')}. Subtract ${d.denExpFromUnits} instead of adding it!`;
+    }
+    if (-d.rawExp10 !== d.rawExp10) {
+      misconceptions[String(-d.rawExp10)] = `Check the sign! You got the opposite sign (${-d.rawExp10}). Trace the plus/minus steps carefully to get ${d.rawExp10}.`;
+    }
+    if (p.givenExp10 !== 0 && d.netUnitExp !== d.rawExp10) {
+      misconceptions[String(d.netUnitExp)] = `Don't forget the starting power 10^${p.givenExp10} that came with the original number! Combine ${p.givenExp10} with ${MathToolkit.formatSignedInt(d.netUnitExp)}.`;
+    }
+    if (p.givenExp10 < 0 && d.netUnitExp > 0) {
+      const magAdd = -(Math.abs(p.givenExp10) + d.netUnitExp);
+      if (magAdd !== d.rawExp10) {
+        misconceptions[String(magAdd)] = `Watch out for negative addition! Starting at ${p.givenExp10} and adding +${d.netUnitExp} moves RIGHT toward zero (giving ${d.rawExp10}), not further left to ${magAdd}.`;
+      }
+    }
+    return {
+      type: 'number',
+      question: `When we combine all powers of 10 with ${p.givenCoeff}, we get ${p.givenCoeff} × 10^?. What is the exponent?`,
+      correctValue: d.rawExp10,
+      misconceptions
+    };
+  }
+}
+
+class Step_16_NormalizeStandardForm extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'normalize_standard_form',
+      version: '1.0.0',
+      ruleName: 'Standard Form & The See-Saw Rule',
+      title: 'Put the Answer into Clean Standard Form (1 ≤ M < 10)',
+      readOnlyDependencies: ['params.givenCoeff', 'derived.rawExp10', 'derived.stdCoeffStr', 'derived.shiftExp', 'derived.finalExp10']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    const s = ctx.derived.shiftExp;
+    if (s === 0) return `Check that ${ctx.params.givenCoeff} is already between 1 and 10—no decimal shift needed!`;
+    if (s > 0) return `Shift the decimal ${s} place${s > 1 ? 's' : ''} LEFT (smaller front) and ADD ${s} to the power of 10.`;
+    return `Shift the decimal ${Math.abs(s)} place${Math.abs(s) > 1 ? 's' : ''} RIGHT (bigger front) and SUBTRACT ${Math.abs(s)} from the power of 10.`;
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const p = ctx.params;
+    const d = ctx.derived;
+    const s = d.shiftExp;
+    let bodyHTML = '';
+
+    if (s === 0) {
+      bodyHTML = `
+        <div class="note-callout">
+          <span class="note-tag">Standard Form Check: 1 ≤ Front Number &lt; 10</span>
+          <p class="note-text">
+            Is <strong>${p.givenCoeff}</strong> at least 1 and less than 10? <strong>YES!</strong> So 0 decimal shifts are needed.
+          </p>
+        </div>
+        <div class="math-big" style="margin-top:10px;">
+          Stays cleanly as: ${ui.tokAns(`${d.stdCoeffStr} × 10<sup>${d.finalExp10}</sup>`)}
+        </div>
+      `;
+    } else if (s > 0) {
+      bodyHTML = `
+        <div class="note-callout">
+          <span class="note-tag">See-Saw Rule (Front Number ≥ 10)</span>
+          <p class="note-text">
+            <strong>${p.givenCoeff}</strong> is 10 or bigger, so shift the decimal <strong>${s} place${s > 1 ? 's' : ''} LEFT (backward)</strong> to make <strong>${d.stdCoeffStr}</strong>.<br>
+            Because the front number got <em>smaller</em>, the power of 10 must go <strong>UP by +${s}</strong> to stay balanced!
+          </p>
+        </div>
+        <div class="math-big" style="margin-top:10px;">
+          ${ui.tokA(String(p.givenCoeff))} × 10<sup>${d.rawExp10}</sup>
+          = (${ui.tokA(d.stdCoeffStr)} × 10<sup>+${s}</sup>) × 10<sup>${d.rawExp10}</sup>
+          = ${ui.tokAns(`${d.stdCoeffStr} × 10<sup>${d.rawExp10} + ${s}</sup>`)}
+          = ${ui.tokAns(`${d.stdCoeffStr} × 10<sup>${d.finalExp10}</sup>`)}
+        </div>
+      `;
+    } else {
+      const absS = Math.abs(s);
+      bodyHTML = `
+        <div class="note-callout">
+          <span class="note-tag">See-Saw Rule (Front Number &lt; 1)</span>
+          <p class="note-text">
+            <strong>${p.givenCoeff}</strong> is smaller than 1, so shift the decimal <strong>${absS} place${absS > 1 ? 's' : ''} RIGHT (forward)</strong> to make <strong>${d.stdCoeffStr}</strong>.<br>
+            Because the front number got <em>bigger</em>, the power of 10 must go <strong>DOWN by −${absS}</strong> to stay balanced!
+          </p>
+        </div>
+        <div class="math-big" style="margin-top:10px;">
+          ${ui.tokA(String(p.givenCoeff))} × 10<sup>${d.rawExp10}</sup>
+          = (${ui.tokA(d.stdCoeffStr)} × 10<sup>−${absS}</sup>) × 10<sup>${d.rawExp10}</sup>
+          = ${ui.tokAns(`${d.stdCoeffStr} × 10<sup>${d.rawExp10} − ${absS}</sup>`)}
+          = ${ui.tokAns(`${d.stdCoeffStr} × 10<sup>${d.finalExp10}</sup>`)}
+        </div>
+      `;
+    }
+
+    const zeroNote = d.finalExp10 === 0
+      ? `<div class="compare-row"><div class="compare-pill compare-clean">Special Rule: 10<sup>0</sup> = 1, so ${d.stdCoeffStr} × 10<sup>0</sup> = <strong>${d.stdCoeffStr}</strong>!</div></div>`
+      : '';
+
+    return bodyHTML + zeroNote;
+  }
+
+  buildSummaryResult(ctx) {
+    const d = ctx.derived;
+    return d.finalExp10 === 0
+      ? `${d.stdCoeffStr} × 10^0 = ${d.stdCoeffStr}`
+      : `${d.stdCoeffStr} × 10^${d.finalExp10}`;
+  }
+
+  buildWhyItWorks(ctx) {
+    return 'Think of a see-saw: if you make the front number 10 times smaller, you MUST make the power of 10 ten times larger (+1) so their product never changes! And whenever the exponent reaches 0, remember 10⁰ = 1 (never 0).';
+  }
+
+  buildHints(ctx) {
+    const p = ctx.params;
+    const d = ctx.derived;
+    const s = d.shiftExp;
+    if (s === 0) {
+      return [
+        {
+          tag: 'Check Lower Bound',
+          q: `Is the front number ${p.givenCoeff} greater than or equal to 1?`,
+          a: `Yes, ${p.givenCoeff} ≥ 1.`
+        },
+        {
+          tag: 'Check Upper Bound',
+          q: `Is ${p.givenCoeff} strictly less than 10?`,
+          a: `Yes, ${p.givenCoeff} < 10.`
+        },
+        {
+          tag: 'Conclude Shift',
+          q: 'Because it is already in standard form (1 ≤ M < 10), does the exponent change?',
+          a: `No! It stays cleanly as ${d.stdCoeffStr} × 10^${d.finalExp10}.`
+        }
+      ];
+    }
+    const dirWord = s > 0 ? 'LEFT (backward)' : 'RIGHT (forward)';
+    const absS = Math.abs(s);
+    const changeWord = s > 0 ? `ADD +${absS}` : `SUBTRACT −${absS}`;
+    return [
+      {
+        tag: 'Test Standard Form',
+        q: `Does ${p.givenCoeff} sit between 1 and 10 right now?`,
+        a: `No! ${p.givenCoeff} is ${s > 0 ? '10 or larger' : 'smaller than 1'}.`
+      },
+      {
+        tag: 'Count Decimal Hops',
+        q: `How many places must the decimal hop ${dirWord} to turn ${p.givenCoeff} into ${d.stdCoeffStr}?`,
+        a: `Exactly ${absS} place${absS > 1 ? 's' : ''} ${dirWord}.`
+      },
+      {
+        tag: 'Apply See-Saw Balance',
+        q: `Since the front number became ${s > 0 ? 'smaller' : 'larger'}, do we ADD or SUBTRACT ${absS} on the exponent?`,
+        a: `To keep the see-saw balanced, we ${changeWord}.`
+      },
+      {
+        tag: 'Compute Final Exponent',
+        q: `Start from ${d.rawExp10} (Step ${ctx.getDisplayNumber('combine_unit_exponents')}) and ${changeWord}: what do you get?`,
+        a: `${d.rawExp10} ${s > 0 ? '+' : '−'} ${absS} = ${d.finalExp10}!`
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    const p = ctx.params;
+    const d = ctx.derived;
+    if (d.shiftExp === 0) {
+      return {
+        type: 'choice',
+        question: `Is ${p.givenCoeff} already in proper standard form (1 ≤ M < 10)?`,
+        options: [
+          { label: `Yes — stays ${d.stdCoeffStr} × 10^${d.finalExp10}`, value: 'yes' },
+          { label: `No — shift exponent to ${d.finalExp10 + 1}`, value: 'plus1' },
+          { label: `No — shift exponent to ${d.finalExp10 - 1}`, value: 'minus1' }
+        ],
+        correctValue: 'yes',
+        misconceptions: {
+          plus1: `Check! ${p.givenCoeff} is already at least 1 and less than 10, so zero decimal shift is needed.`,
+          minus1: `Check! ${p.givenCoeff} is already between 1 and 10, so keep the exponent at ${d.finalExp10}.`
+        }
+      };
+    }
+    const wrongDir = d.rawExp10 - d.shiftExp;
+    const misconceptions = {
+      [String(wrongDir)]: `Watch the See-Saw Rule! You shifted the exponent in the opposite direction (${wrongDir}). Because the front number got ${d.shiftExp > 0 ? 'smaller' : 'bigger'}, the exponent goes ${d.shiftExp > 0 ? 'UP (+' + d.shiftExp + ')' : 'DOWN (' + d.shiftExp + ')'} to ${d.finalExp10}.`,
+      [String(d.rawExp10)]: `Don't forget to balance the exponent after moving the decimal point ${Math.abs(d.shiftExp)} place(s)!`
+    };
+    return {
+      type: 'number',
+      question: `In clean standard form (${d.stdCoeffStr} × 10^?), what is the final exponent of 10?`,
+      correctValue: d.finalExp10,
+      misconceptions
+    };
+  }
+}
+
+class Step_17_PhysicalSanityCheck extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'physical_sanity_check',
+      version: '1.0.0',
+      ruleName: 'Real-World Reasonableness Check',
+      title: 'Pause & Check: Does the Size Make Physical Sense?',
+      readOnlyDependencies: ['params.sanityCue', 'derived.netUnitExp', 'derived.givenValHTML', 'derived.finalStandardHTML', 'derived.finalPlainNumber']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return 'Check whether the CGS number grew larger or smaller and confirm it matches real-world physics.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const p = ctx.params;
+    const d = ctx.derived;
+    const grewLarger = d.netUnitExp > 0;
+    const absNet = Math.abs(d.netUnitExp);
+    const plainExtra = (d.finalPlainNumber && d.finalExp10 !== 0)
+      ? `<div style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">(Plain number: <strong>${d.finalPlainNumber}</strong> ${d.cgsUnitHTML})</div>`
+      : '';
+
+    return `
+      <div class="compare-row">
+        <div class="compare-pill" style="background:var(--num1-bg);color:var(--num1-text);border-color:var(--num1-border);">
+          SI Start: ${d.givenValHTML} ${d.shownSIUnitHTML}
+        </div>
+        <div class="compare-pill" style="background:var(--ans-bg);color:var(--ans-text);border-color:var(--ans-border);">
+          CGS Result: ${d.finalStandardHTML}
+        </div>
+      </div>
+      ${plainExtra}
+      <div class="sub-arrow">↓ &nbsp; Net conversion factor: ${grewLarger ? `× 10<sup>${absNet}</sup> (LARGER number)` : `÷ 10<sup>${absNet}</sup> (SMALLER number)`} &nbsp; ↓</div>
+      <div class="note-callout">
+        <span class="note-tag">Real-World Physics Check</span>
+        <p class="note-text">${p.sanityCue}</p>
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    const n = ctx.derived.netUnitExp;
+    return n > 0
+      ? `Sanity check passed: CGS number is 10^${n}× larger`
+      : `Sanity check passed: CGS number is 10^${Math.abs(n)}× smaller`;
+  }
+
+  buildWhyItWorks(ctx) {
+    return 'Real scientists NEVER trust a calculation blindly! Asking "should this number get bigger or smaller?" catches upside-down unit factors and wrong exponent signs in two seconds.';
+  }
+
+  buildHints(ctx) {
+    const p = ctx.params;
+    const d = ctx.derived;
+    const grewLarger = d.netUnitExp > 0;
+    const absNet = Math.abs(d.netUnitExp);
+    return [
+      {
+        tag: 'Compare Top & Bottom Powers',
+        q: `In Step ${ctx.getDisplayNumber('convert_factors_to_pow10')}, our unit factors gave 10^${d.numExpFromUnits} on TOP and 10^${d.denExpFromUnits} on BOTTOM. Which side had the larger exponent?`,
+        a: grewLarger
+          ? `The TOP had the larger exponent (${d.numExpFromUnits} > ${d.denExpFromUnits}).`
+          : `The BOTTOM had the larger exponent (${d.denExpFromUnits} > ${d.numExpFromUnits}).`
+      },
+      {
+        tag: 'Find Net Effect',
+        q: `What is the net unit conversion power (${d.numExpFromUnits} − ${d.denExpFromUnits})?`,
+        a: `${d.numExpFromUnits} − ${d.denExpFromUnits} = ${MathToolkit.formatSignedInt(d.netUnitExp)}, meaning we ${grewLarger ? `multiply by 10^${absNet}` : `divide by 10^${absNet}`}.`
+      },
+      {
+        tag: 'Link to Real Life',
+        q: 'Read the green Real-World Physics Check box: does physical reality agree?',
+        a: p.sanityCue
+      },
+      {
+        tag: 'Final Sanity Verdict',
+        q: 'So when converting from SI to CGS here, does the numerical value become LARGER or SMALLER?',
+        a: grewLarger
+          ? 'The CGS number becomes LARGER!'
+          : 'The CGS number becomes SMALLER!'
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    const p = ctx.params;
+    const d = ctx.derived;
+    const grewLarger = d.netUnitExp > 0;
+    const correctVal = grewLarger ? 'larger' : 'smaller';
+    return {
+      type: 'choice',
+      question: `Checking physical sense: when "${p.quantityName}" is converted from SI to CGS, should its numeric value become LARGER or SMALLER?`,
+      options: [
+        { label: 'Larger (bigger numeric value in CGS)', value: 'larger' },
+        { label: 'Smaller (smaller numeric value in CGS)', value: 'smaller' },
+        { label: 'Exactly the same number', value: 'same' }
+      ],
+      correctValue: correctVal,
+      misconceptions: {
+        [grewLarger ? 'smaller' : 'larger']: grewLarger
+          ? `Check the net factor! Top powers (10^${d.numExpFromUnits}) beat bottom powers (10^${d.denExpFromUnits}), multiplying the number by 10^${d.netUnitExp}—so the CGS number is LARGER.`
+          : `Check the net factor! Bottom powers (10^${d.denExpFromUnits}) beat top powers (10^${d.numExpFromUnits}), dividing the number by 10^${Math.abs(d.netUnitExp)}—so the CGS number is SMALLER.`,
+        same: `The physical reality stays the same, but because we changed kg and/or m into smaller CGS units, the number changes by 10^${MathToolkit.formatSignedInt(d.netUnitExp)}!`
+      }
+    };
+  }
+}
+
+class Step_18_FinalBoxedAnswer extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'final_boxed_answer',
+      version: '1.0.0',
+      ruleName: 'Clean Boxed Equation & Workbook Sentence',
+      title: 'Write Your Final Boxed CGS Answer',
+      readOnlyDependencies: ['params.quantityName', 'params.namedCGSUnit', 'derived.finalStandardHTML', 'derived.finalStandardPlain', 'derived.finalPlainNumber']
+    });
+  }
+
+  buildWhatWeDo(ctx) {
+    return 'Verify both the final standard number and the CGS unit, then lock in your workbook answer.';
+  }
+
+  buildVisualHTML(ctx, ui) {
+    const p = ctx.params;
+    const d = ctx.derived;
+    const namedPartHTML = d.hasNamedCGS
+      ? `<div style="margin-top:8px; font-size:1.05rem; font-weight:800; color:var(--ans-text);">Also written with named CGS unit: <span class="tok tok-ans">${MathToolkit.formatSciHTML(d.stdCoeffStr, d.finalExp10)} ${p.namedCGSUnit}</span></div>`
+      : '';
+    const plainPartHTML = (d.finalPlainNumber && d.finalExp10 !== 0)
+      ? `<div style="margin-top:8px; font-size:0.98rem; font-weight:700; color:var(--text-muted);">Equivalent plain decimal form: <strong>${d.finalPlainNumber} ${d.cgsUnitHTML}</strong></div>`
+      : '';
+    const zeroExpNote = d.finalExp10 === 0
+      ? `<div style="margin-top:8px; font-size:0.95rem; font-weight:700; color:var(--sign-text);">Standard scientific check: <code>${d.stdCoeffStr} × 10<sup>0</sup> = ${d.stdCoeffStr}</code></div>`
+      : '';
+
+    return `
+      <div class="math-big">
+        ${ui.tokA(d.givenValHTML)} ${ui.tokB(d.shownSIUnitHTML)}
+        &nbsp;=&nbsp;
+        <span class="boxed-answer">${d.finalStandardHTML}</span>
+      </div>
+      ${namedPartHTML}
+      ${plainPartHTML}
+      ${zeroExpNote}
+      <div class="final-sentence-box">
+        <strong>Ans:</strong> ${p.quantityName} in the CGS system is
+        ${ui.tokAns(d.finalStandardHTML)}${d.hasNamedCGS ? ` (or ${ui.tokAns(`${MathToolkit.formatSciHTML(d.stdCoeffStr, d.finalExp10)} ${p.namedCGSUnit}`)})` : ''}.
+      </div>
+    `;
+  }
+
+  buildSummaryResult(ctx) {
+    return `Ans: ${ctx.derived.finalStandardPlain}`;
+  }
+
+  buildWhyItWorks(ctx) {
+    return 'Always box both the final number AND its new CGS unit together in one clear sentence. A physics answer without its unit is only half finished!';
+  }
+
+  buildHints(ctx) {
+    const d = ctx.derived;
+    return [
+      {
+        tag: 'Verify Final Number',
+        q: `From Step ${ctx.getDisplayNumber('normalize_standard_form')}, what is our exact final number in clean standard form?`,
+        a: d.finalExp10 === 0
+          ? `${d.stdCoeffStr} (since ${d.stdCoeffStr} × 10^0 = ${d.stdCoeffStr}).`
+          : `${d.stdCoeffStr} × 10^${d.finalExp10}.`
+      },
+      {
+        tag: 'Verify Final CGS Unit',
+        q: `From Step ${ctx.getDisplayNumber('recombine_cgs_units')}, what is our exact CGS unit (with no old SI letters left)?`,
+        a: `Our exact CGS unit is ${d.cgsUnitPlain}.`
+      },
+      {
+        tag: 'Combine & Cross-Check',
+        q: `Putting the verified number and CGS unit together (and confirming Step ${ctx.getDisplayNumber('physical_sanity_check')}), which complete boxed answer matches?`,
+        a: `The complete verified answer is ${d.finalStandardPlain}!`
+      }
+    ];
+  }
+
+  buildCheckpoint(ctx) {
+    const d = ctx.derived;
+    const rightLabel = d.finalStandardPlain;
+    const wrongExp = d.finalExp10 !== 0 ? -d.finalExp10 : 3;
+    const wrongExpLabel = `${MathToolkit.formatSciPlain(d.stdCoeffStr, wrongExp)} ${d.cgsUnitPlain}`;
+    const wrongUnitLabel = `${MathToolkit.formatSciPlain(d.stdCoeffStr, d.finalExp10)} ${d.shownSIUnitPlain}`;
+
+    return {
+      type: 'choice',
+      question: 'Final verification: which option has BOTH the exact CGS value AND the exact CGS unit?',
+      options: [
+        { label: wrongExpLabel, value: 'wrongExp' },
+        { label: rightLabel, value: 'right' },
+        { label: wrongUnitLabel, value: 'wrongUnit' }
+      ],
+      correctValue: 'right',
+      misconceptions: {
+        wrongExp: `Check the exponent from Step ${ctx.getDisplayNumber('normalize_standard_form')} and our sanity check in Step ${ctx.getDisplayNumber('physical_sanity_check')}! The exact power is 10^${d.finalExp10}, giving ${rightLabel}.`,
+        wrongUnit: `Your number is right, but look at the unit! "${d.shownSIUnitPlain}" is still the old SI unit—replace it with our CGS unit "${d.cgsUnitPlain}".`
+      }
+    };
+  }
+}
+
+/* ================= [MODULE: StepRegistry] ================= */
+class StepRegistry {
+  constructor(stepInstances) {
+    this._steps = Object.freeze([...stepInstances]);
+    this._indexByKey = new Map();
+    this._steps.forEach((step, idx) => {
+      if (this._indexByKey.has(step.stepKey)) {
+        throw new Error(`Duplicate stepKey registered: ${step.stepKey}`);
+      }
+      this._indexByKey.set(step.stepKey, idx);
+    });
+  }
+
+  getTotalSteps() {
+    return this._steps.length;
+  }
+
+  getStepAt(index) {
+    return this._steps[index] || null;
+  }
+
+  getAllSteps() {
+    return this._steps;
+  }
+
+  getDisplayNumber(stepKey) {
+    const idx = this._indexByKey.get(stepKey);
+    if (idx === undefined) {
+      throw new Error(`Unknown stepKey in getDisplayNumber: ${stepKey}`);
+    }
+    return idx + 1;
+  }
+
+  runSelfTests(ctx, ui) {
+    this._steps.forEach((step) => step.selfTest(ctx, ui));
+    return true;
+  }
+}
+
+/* ================= [MODULE: HintEngine] ================= */
+const HintEngine = Object.freeze({
+  renderTrailHTML(hints, revealedCount) {
+    const total = hints.length;
+    const count = Math.min(revealedCount, total);
+    if (count <= 0) return '';
+
+    const items = [];
+    for (let i = 0; i < count; i++) {
+      const h = hints[i];
+      const isLatest = i === count - 1;
+      items.push(`
+        <div class="ibq-item ${isLatest ? 'ibq-latest' : ''}">
+          <div class="ibq-meta">Hint ${i + 1} of ${total} · ${h.tag}</div>
+          <p class="ibq-q">Q: ${h.q}</p>
+          <p class="ibq-a">A: ${h.a}</p>
+        </div>
+      `);
+    }
+    return `<div class="hint-panel" data-region="hint-panel">${items.join('')}</div>`;
+  }
+});
+
+/* ================= [MODULE: StorageService] ================= */
+const StorageService = Object.freeze({
+  loadStats() {
+    try {
+      const raw = localStorage.getItem(CONFIG.storageKey);
+      if (!raw) return { completed: 0, streak: 0 };
+      const parsed = JSON.parse(raw);
+      return {
+        completed: Number(parsed.completed) || 0,
+        streak: Number(parsed.streak) || 0
+      };
+    } catch (e) {
+      return { completed: 0, streak: 0 };
+    }
+  },
+
+  saveStats(stats) {
+    try {
+      localStorage.setItem(CONFIG.storageKey, JSON.stringify({
+        completed: Number(stats.completed) || 0,
+        streak: Number(stats.streak) || 0
+      }));
+    } catch (e) {
+      // Safe offline fallback if localStorage is blocked
+    }
+  }
+});
+
+/* ================= [MODULE: StateManager] ================= */
+class StateManager {
+  constructor(initialMode, initialStats) {
+    this.ctx = null;
+    this.currentIndex = 0;
+    this.mode = initialMode;
+    this.completedProblem = false;
+    this.solvedKeys = new Set();
+    this.hintTierByKey = {};
+    this.whyOpenByKey = {};
+    this.feedbackByKey = {};
+    this.lastChoiceByKey = {};
+    this.lastInputByKey = {};
+    this.stats = { ...initialStats };
+  }
+
+  startNewProblem(ctx) {
+    this.ctx = ctx;
+    this.currentIndex = 0;
+    this.completedProblem = false;
+    this.solvedKeys = new Set();
+    this.hintTierByKey = {};
+    this.whyOpenByKey = {};
+    this.feedbackByKey = {};
+    this.lastChoiceByKey = {};
+    this.lastInputByKey = {};
+  }
+
+  setMode(newMode) {
+    this.mode = newMode;
+  }
+
+  isSolved(stepKey) {
+    return this.solvedKeys.has(stepKey);
+  }
+
+  markSolved(stepKey) {
+    this.solvedKeys.add(stepKey);
+  }
+
+  getHintTier(stepKey) {
+    return this.hintTierByKey[stepKey] || 0;
+  }
+
+  advanceHint(stepKey, totalHints) {
+    const nextTier = Math.min(this.getHintTier(stepKey) + 1, totalHints);
+    this.hintTierByKey[stepKey] = nextTier;
+    if (nextTier >= totalHints) {
+      this.markSolved(stepKey);
+      this.feedbackByKey[stepKey] = {
+        ok: true,
+        message: 'You unlocked the full guided bridge! Click Next Step when you are ready.'
+      };
+    }
+    return nextTier;
+  }
+
+  toggleWhy(stepKey) {
+    this.whyOpenByKey[stepKey] = !this.whyOpenByKey[stepKey];
+    return this.whyOpenByKey[stepKey];
+  }
+
+  isWhyOpen(stepKey) {
+    return Boolean(this.whyOpenByKey[stepKey]);
+  }
+
+  setFeedback(stepKey, ok, message) {
+    this.feedbackByKey[stepKey] = { ok, message };
+  }
+
+  getFeedback(stepKey) {
+    return this.feedbackByKey[stepKey] || null;
+  }
+
+  goNext(totalSteps) {
+    if (this.currentIndex < totalSteps - 1) {
+      this.currentIndex += 1;
+      return false;
+    }
+    if (!this.completedProblem) {
+      this.completedProblem = true;
+      this.stats.completed += 1;
+      this.stats.streak += 1;
+    }
+    return true;
+  }
+
+  goPrev() {
+    if (this.currentIndex > 0) {
+      this.currentIndex -= 1;
+    }
+  }
+
+  reviewFromStart() {
+    this.completedProblem = false;
+    this.currentIndex = 0;
+  }
+}
+
+/* ================= [MODULE: UIRenderer] ================= */
+const UIRenderer = Object.freeze({
+  renderStats(stats) {
+    document.getElementById('stat-completed').textContent = `Completed: ${stats.completed}`;
+    document.getElementById('stat-streak').textContent = `Streak: ${stats.streak}`;
+  },
+
+  renderModeButtons(mode) {
+    document.getElementById('btn-mode-guided').classList.toggle('active', mode === 'guided');
+    document.getElementById('btn-mode-practice').classList.toggle('active', mode === 'practice');
+  },
+
+  renderBanner(ctx) {
+    const banner = document.getElementById('problem-banner');
+    banner.setAttribute('data-problem-id', ctx.problemId);
+    const p = ctx.params;
+    const d = ctx.derived;
+    document.getElementById('problem-statement').innerHTML =
+      `Convert <strong>${p.quantityName}</strong> = ${MathNotationRenderer.tokA(d.givenValHTML)} ${MathNotationRenderer.tokB(d.shownSIUnitHTML)} into the <strong>CGS</strong> system.`;
+  },
+
+  renderProgress(state, totalSteps) {
+    const shownNum = state.completedProblem ? totalSteps : state.currentIndex + 1;
+    const pct = Math.round((shownNum / totalSteps) * 100);
+    document.getElementById('progress-text').textContent = state.completedProblem
+      ? `All ${totalSteps} Steps Completed!`
+      : `Step ${shownNum} of ${totalSteps}`;
+    document.getElementById('progress-pct').textContent = `${pct}%`;
+    document.getElementById('progress-fill').style.width = `${pct}%`;
+  },
+
+  renderAuditTrail(registry, state) {
+    const auditTrail = document.getElementById('audit-trail');
+    const auditList = document.getElementById('audit-list');
+    const completedCount = state.completedProblem ? registry.getTotalSteps() : state.currentIndex;
+
+    if (completedCount <= 0) {
+      auditTrail.classList.add('hidden');
+      auditList.innerHTML = '';
+      return;
+    }
+
+    auditTrail.classList.remove('hidden');
+    const rows = [];
+    for (let i = 0; i < completedCount; i++) {
+      const step = registry.getStepAt(i);
+      let summaryText = '';
+      try {
+        summaryText = step.buildSummaryResult(state.ctx);
+      } catch (err) {
+        summaryText = '(Summary unavailable)';
+      }
+      rows.push(`
+        <div class="completed-step" data-step-key="${step.stepKey}">
+          <span class="completed-step-title">✓ Step ${i + 1}: ${step.title}</span>
+          <span class="completed-step-result">${summaryText}</span>
+        </div>
+      `);
+    }
+    auditList.innerHTML = rows.join('');
+  },
+
+  renderActiveStep(vm, stepNum, totalSteps, state) {
+    const isFirst = stepNum === 1;
+    const isLast = stepNum === totalSteps;
+    const isSolved = state.isSolved(vm.stepKey);
+    const needPracticeUnlock = state.mode === 'practice' && !isSolved;
+    const hintTier = state.getHintTier(vm.stepKey);
+    const totalHints = vm.checkpoint.hints.length;
+    const whyOpen = state.isWhyOpen(vm.stepKey);
+    const feedback = state.getFeedback(vm.stepKey);
+    const lastChoice = state.lastChoiceByKey[vm.stepKey];
+    const lastInput = state.lastInputByKey[vm.stepKey] !== undefined ? state.lastInputByKey[vm.stepKey] : '';
+
+    let checkpointHTML = '';
+    if (state.mode === 'practice') {
+      const cp = vm.checkpoint;
+      let controls = '';
+      if (cp.type === 'choice') {
+        controls = `<div class="choice-row">` + cp.options.map((opt) => {
+          let cls = 'choice-btn';
+          if (lastChoice !== undefined && String(lastChoice) === String(opt.value)) {
+            cls += String(opt.value) === String(cp.correctValue) ? ' correct' : ' wrong';
+          }
+          return `<button type="button" class="${cls}" data-choice-val="${String(opt.value).replace(/"/g, '&quot;')}">${opt.label}</button>`;
+        }).join('') + `</div>`;
+      } else {
+        controls = `
+          <div class="input-row">
+            <input type="text" inputmode="decimal" class="ans-input" id="practice-input" value="${String(lastInput).replace(/"/g, '&quot;')}" placeholder="?" aria-label="Your answer">
+            <button type="button" class="btn-primary" id="btn-check-num">Check</button>
+          </div>
+        `;
+      }
+
+      const fbHTML = feedback
+        ? `<div class="feedback-msg ${feedback.ok ? 'feedback-ok' : 'feedback-hint'}">${feedback.message}</div>`
+        : '';
+
+      checkpointHTML = `
+        <div class="checkpoint-box" data-region="checkpoint">
+          <p class="checkpoint-q">Your turn: ${cp.question}</p>
+          ${controls}
+          <div id="feedback-slot" data-region="feedback">${fbHTML}</div>
+        </div>
+      `;
+    }
+
+    const hintBtnLabel = hintTier === 0
+      ? `Need a Hint? (0/${totalHints})`
+      : (hintTier < totalHints ? `Show Next Hint (${hintTier}/${totalHints})` : `All Hints Shown (${totalHints}/${totalHints})`);
+
+    const area = document.getElementById('active-step-area');
+    area.innerHTML = `
+      <article class="step-card step--${vm.stepKey}"
+        data-region="step-card"
+        data-step-key="${vm.stepKey}"
+        data-step-num="${stepNum}"
+        data-step-total="${totalSteps}"
+        data-step-version="${vm.version}">
+        <div class="step-badge-row" data-region="badge-row">
+          <span class="step-badge">Step ${stepNum} of ${totalSteps}</span>
+          <span class="rule-chip">${vm.ruleName}</span>
+        </div>
+        <h2 class="step-title" data-region="title">${vm.title}</h2>
+        <p class="what-we-do" data-region="what-we-do">${vm.whatWeDo}</p>
+
+        <div class="math-stage" data-region="math-stage">
+          ${vm.visualHTML}
+        </div>
+
+        ${checkpointHTML}
+
+        <div class="helper-row">
+          <button type="button" class="btn-sm" id="btn-why">${whyOpen ? 'Hide Why' : 'Why does this work?'}</button>
+          ${state.mode === 'practice' ? `<button type="button" class="btn-sm" id="btn-hint" ${hintTier >= totalHints ? 'disabled' : ''}>${hintBtnLabel}</button>` : ''}
+        </div>
+
+        ${whyOpen ? `<div class="info-panel" data-region="why-panel"><strong>Why:</strong> ${vm.whyItWorks}</div>` : ''}
+        ${hintTier > 0 ? HintEngine.renderTrailHTML(vm.checkpoint.hints, hintTier) : ''}
+
+        <div class="nav-footer" data-region="nav-footer">
+          <button type="button" id="btn-prev" ${isFirst ? 'disabled' : ''}>← Previous Step</button>
+          <button type="button" id="btn-next" class="btn-primary" ${needPracticeUnlock ? 'disabled' : ''}>
+            ${isLast ? 'Finish Problem ✓' : 'Next Step →'}
+          </button>
+        </div>
+      </article>
+    `;
+  },
+
+  renderErrorBoundary(step, stepNum, totalSteps, ctx, err) {
+    const isFirst = stepNum === 1;
+    const isLast = stepNum === totalSteps;
+    const area = document.getElementById('active-step-area');
+    area.innerHTML = `
+      <article class="error-boundary-card" data-region="step-card" data-step-key="${step ? step.stepKey : 'unknown'}">
+        <h2 style="margin:0 0 8px 0;">Step Isolation Guard Triggered</h2>
+        <p style="margin:0 0 8px 0;">
+          This single step ran into an unexpected error, so all other steps remain protected.
+        </p>
+        <p style="margin:0 0 12px 0; font-family:var(--font-math); font-size:0.88rem;">
+          <strong>stepKey:</strong> ${step ? step.stepKey : 'unknown'} |
+          <strong>step:</strong> ${stepNum}/${totalSteps} |
+          <strong>version:</strong> ${step ? step.version : 'n/a'} |
+          <strong>problemId:</strong> ${ctx ? ctx.problemId : 'n/a'}<br>
+          <strong>detail:</strong> ${err && err.message ? err.message : String(err)}
+        </p>
+        <div class="nav-footer">
+          <button type="button" id="btn-prev" ${isFirst ? 'disabled' : ''}>← Previous Step</button>
+          <button type="button" id="btn-next" class="btn-primary">${isLast ? 'Finish Problem ✓' : 'Skip to Next Step →'}</button>
+        </div>
+      </article>
+    `;
+  },
+
+  renderSummary(ctx, totalSteps) {
+    const p = ctx.params;
+    const d = ctx.derived;
+    const namedRow = d.hasNamedCGS
+      ? `<tr><th>Famous CGS Name</th><td>${MathToolkit.formatSciHTML(d.stdCoeffStr, d.finalExp10)} ${p.namedCGSUnit}</td></tr>`
+      : '';
+    const plainRow = (d.finalPlainNumber && d.finalExp10 !== 0)
+      ? `<tr><th>Plain Decimal Form</th><td>${d.finalPlainNumber} ${d.cgsUnitHTML}</td></tr>`
+      : '';
+
+    const summary = document.getElementById('summary-area');
+    summary.innerHTML = `
+      <div class="summary-card">
+        <h2>Well Done! You Completed All ${totalSteps} Steps</h2>
+        <p style="margin:0; color:var(--text-muted);">Every unit factor, exponent, standard-form shift, and physical sanity check is now cleanly verified.</p>
+
+        <table class="summary-table">
+          <tr><th>Physical Quantity</th><td>${p.quantityName}</td></tr>
+          <tr><th>Starting SI Value</th><td>${d.givenValHTML} ${d.shownSIUnitHTML}</td></tr>
+          <tr><th>Base SI Units</th><td>${d.givenValHTML} ${d.baseSIUnitHTML}</td></tr>
+          <tr><th>Unit Factors Used</th><td>${d.totalConvertibleCopies} factor(s) → Top 10<sup>${d.numExpFromUnits}</sup> / Bottom 10<sup>${d.denExpFromUnits}</sup></td></tr>
+          <tr><th>Net Conversion Power</th><td>× 10<sup>${MathToolkit.formatSignedInt(d.netUnitExp)}</sup> (${d.netUnitExp > 0 ? 'Larger' : 'Smaller'} numeric value)</td></tr>
+          <tr><th>Final Boxed CGS Answer</th><td><strong>${d.finalStandardHTML}</strong></td></tr>
+          ${namedRow}
+          ${plainRow}
+        </table>
+
+        <div class="btn-group" style="justify-content:center; margin-top:16px;">
+          <button type="button" class="btn-primary" id="btn-summary-new">Practice Another Quantity</button>
+          <button type="button" id="btn-summary-review">Review Steps Again</button>
+        </div>
+      </div>
+    `;
+  }
+});
+
+/* ================= [MODULE: GameController] ================= */
+class GameController {
+  constructor() {
+    this.registry = new StepRegistry([
+      new Step_01_ReadQuestion(),
+      new Step_02_SIvsCGS(),
+      new Step_03_UnpackBaseUnits(),
+      new Step_04_WriteAsFraction(),
+      new Step_05_ExpandUnitPowers(),
+      new Step_06_RecallBaseLinks(),
+      new Step_07_WhyUnitFactorIsOne(),
+      new Step_08_OrientUnitFactors(),
+      new Step_09_MultiplyAllUnitFactors(),
+      new Step_10_CancelOldUnits(),
+      new Step_11_SeparateNumbersAndUnits(),
+      new Step_12_RecombineCGSUnits(),
+      new Step_13_ConvertFactorsToPow10(),
+      new Step_14_MoveDenomPow10(),
+      new Step_15_CombineUnitExponents(),
+      new Step_16_NormalizeStandardForm(),
+      new Step_17_PhysicalSanityCheck(),
+      new Step_18_FinalBoxedAnswer()
+    ]);
+
+    this.state = new StateManager(CONFIG.defaultMode, StorageService.loadStats());
+    this.lastQuantityId = null;
+  }
+
+  init() {
+    this._populateQuantityPicker();
+    this._bindGlobalControls();
+    UIRenderer.renderStats(this.state.stats);
+    UIRenderer.renderModeButtons(this.state.mode);
+    this.loadQuantity(MathToolkit.pickRandomQuantity(null));
+  }
+
+  _populateQuantityPicker() {
+    const sel = document.getElementById('quantity-picker');
+    sel.innerHTML = CONFIG.quantities.map((q) => {
+      const unitStr = q.namedSIUnit || MathToolkit.formatCompoundUnitPlain(q.kgPow, q.mPow, q.sPow, 'SI');
+      const valStr = MathToolkit.formatSciPlain(String(q.givenCoeff), q.givenExp10);
+      return `<option value="${q.id}">${q.category}: ${q.quantityName} (${valStr} ${unitStr})</option>`;
+    }).join('');
+  }
+
+  loadQuantity(quantitySpec) {
+    this.lastQuantityId = quantitySpec.id;
+    const ctx = new ProblemContext(quantitySpec, this.registry);
+    this.state.startNewProblem(ctx);
+
+    const sel = document.getElementById('quantity-picker');
+    if (sel) sel.value = quantitySpec.id;
+
+    this.renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  renderAll() {
+    const total = this.registry.getTotalSteps();
+    UIRenderer.renderBanner(this.state.ctx);
+    UIRenderer.renderProgress(this.state, total);
+    UIRenderer.renderAuditTrail(this.registry, this.state);
+
+    const activeArea = document.getElementById('active-step-area');
+    const summaryArea = document.getElementById('summary-area');
+
+    if (this.state.completedProblem) {
+      activeArea.classList.add('hidden');
+      summaryArea.classList.remove('hidden');
+      UIRenderer.renderSummary(this.state.ctx, total);
+      this._bindSummaryButtons();
+      return;
+    }
+
+    summaryArea.classList.add('hidden');
+    activeArea.classList.remove('hidden');
+    this.renderCurrentStep();
+  }
+
+  renderCurrentStep() {
+    const total = this.registry.getTotalSteps();
+    const stepNum = this.state.currentIndex + 1;
+    const step = this.registry.getStepAt(this.state.currentIndex);
+
+    try {
+      const vm = step.buildViewModel(this.state.ctx, MathNotationRenderer);
+      UIRenderer.renderActiveStep(vm, stepNum, total, this.state);
+      this._bindActiveStepControls(step, vm);
+    } catch (err) {
+      UIRenderer.renderErrorBoundary(step, stepNum, total, this.state.ctx, err);
+      this._bindNavOnlyControls();
+    }
+  }
+
+  _bindNavOnlyControls() {
+    const prevBtn = document.getElementById('btn-prev');
+    const nextBtn = document.getElementById('btn-next');
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        this.state.goPrev();
+        this.renderAll();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        const finished = this.state.goNext(this.registry.getTotalSteps());
+        if (finished) {
+          StorageService.saveStats(this.state.stats);
+          UIRenderer.renderStats(this.state.stats);
+        }
+        this.renderAll();
+      });
+    }
+  }
+
+  _bindActiveStepControls(step, vm) {
+    this._bindNavOnlyControls();
+
+    const whyBtn = document.getElementById('btn-why');
+    if (whyBtn) {
+      whyBtn.addEventListener('click', () => {
+        this.state.toggleWhy(vm.stepKey);
+        this.renderCurrentStep();
+      });
+    }
+
+    const hintBtn = document.getElementById('btn-hint');
+    if (hintBtn) {
+      hintBtn.addEventListener('click', () => {
+        this.state.advanceHint(vm.stepKey, vm.checkpoint.hints.length);
+        this.renderCurrentStep();
+      });
+    }
+
+    if (this.state.mode === 'practice') {
+      const area = document.getElementById('active-step-area');
+      if (vm.checkpoint.type === 'choice') {
+        area.querySelectorAll('.choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const val = btn.getAttribute('data-choice-val');
+            this.state.lastChoiceByKey[vm.stepKey] = val;
+            try {
+              const result = step.evaluate(val, this.state.ctx);
+              this.state.setFeedback(vm.stepKey, result.ok, result.feedbackMessage);
+              if (result.ok) {
+                this.state.markSolved(vm.stepKey);
+              }
+            } catch (err) {
+              this.state.setFeedback(vm.stepKey, false, 'Could not evaluate answer: ' + err.message);
+            }
+            this.renderCurrentStep();
+          });
+        });
+      } else {
+        const submitNumeric = () => {
+          const inp = document.getElementById('practice-input');
+          const raw = inp ? inp.value : '';
+          this.state.lastInputByKey[vm.stepKey] = raw;
+          try {
+            const result = step.evaluate(raw, this.state.ctx);
+            this.state.setFeedback(vm.stepKey, result.ok, result.feedbackMessage);
+            if (result.ok) {
+              this.state.markSolved(vm.stepKey);
+            }
+          } catch (err) {
+            this.state.setFeedback(vm.stepKey, false, 'Could not evaluate answer: ' + err.message);
+          }
+          this.renderCurrentStep();
+        };
+
+        const checkBtn = document.getElementById('btn-check-num');
+        const inp = document.getElementById('practice-input');
+        if (checkBtn) checkBtn.addEventListener('click', submitNumeric);
+        if (inp) {
+          inp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              submitNumeric();
+            }
+          });
+        }
+      }
+    }
+  }
+
+  _bindSummaryButtons() {
+    const newBtn = document.getElementById('btn-summary-new');
+    const revBtn = document.getElementById('btn-summary-review');
+    if (newBtn) {
+      newBtn.addEventListener('click', () => {
+        this.loadQuantity(MathToolkit.pickRandomQuantity(this.lastQuantityId));
+      });
+    }
+    if (revBtn) {
+      revBtn.addEventListener('click', () => {
+        this.state.reviewFromStart();
+        this.renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+  }
+
+  _bindGlobalControls() {
+    document.getElementById('btn-mode-guided').addEventListener('click', () => {
+      this.state.setMode('guided');
+      UIRenderer.renderModeButtons('guided');
+      this.renderAll();
+    });
+
+    document.getElementById('btn-mode-practice').addEventListener('click', () => {
+      this.state.setMode('practice');
+      UIRenderer.renderModeButtons('practice');
+      this.renderAll();
+    });
+
+    document.getElementById('btn-new-top').addEventListener('click', () => {
+      this.loadQuantity(MathToolkit.pickRandomQuantity(this.lastQuantityId));
+    });
+
+    document.getElementById('btn-settings-toggle').addEventListener('click', () => {
+      document.getElementById('settings-drawer').classList.toggle('hidden');
+    });
+
+    document.getElementById('btn-load-selected').addEventListener('click', () => {
+      const selId = document.getElementById('quantity-picker').value;
+      const found = CONFIG.quantities.find((q) => q.id === selId);
+      if (found) this.loadQuantity(found);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const tag = e.target.tagName;
+      if (tag === 'INPUT' || tag === 'SELECT' || this.state.completedProblem) return;
+      if (e.key === 'ArrowRight' || (e.key === 'Enter' && tag !== 'BUTTON')) {
+        const nextBtn = document.getElementById('btn-next');
+        if (nextBtn && !nextBtn.disabled) nextBtn.click();
+      } else if (e.key === 'ArrowLeft') {
+        const prevBtn = document.getElementById('btn-prev');
+        if (prevBtn && !prevBtn.disabled) prevBtn.click();
+      }
+    });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const controller = new GameController();
+  controller.init();
+});
+</script>
+</body>
+</html>
