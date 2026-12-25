@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hop &amp; Bond — Number Bonds &amp; Counting-On</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & MONTESSORI PASTEL PALETTE
+       ========================================================================== */
+    :root {
+      --bg-cream: #fdfbf7;
+      --bg-card: #ffffff;
+      --bg-soft: #f5f0e6;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+
+      --teal: #0d9488;
+      --teal-light: #ccfbf1;
+      --teal-mid: #5eead4;
+
+      --coral: #f97316;
+      --coral-light: #ffedd5;
+      --coral-mid: #fdba74;
+
+      --gold: #eab308;
+      --gold-light: #fef9c3;
+      --gold-dark: #a16207;
+
+      --sage: #10b981;
+      --sage-light: #d1fae5;
+
+      --lavender: #8b5cf6;
+      --lavender-light: #ede9fe;
+
+      --border-soft: #e2e8f0;
+      --shadow-sm: 0 2px 6px rgba(30, 41, 59, 0.06);
+      --shadow-md: 0 6px 18px rgba(30, 41, 59, 0.09);
+      --shadow-lg: 0 12px 28px rgba(30, 41, 59, 0.14);
+
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+
+      --font-rounded: 'Nunito', 'Quicksand', 'Segoe UI Rounded', 'Hiragino Maru Gothic ProN', ui-rounded, system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-rounded);
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      line-height: 1.4;
+    }
+
+    /* ==========================================================================
+       HEADER & STAGE TABS
+       ========================================================================== */
+    header {
+      background: var(--bg-card);
+      border-bottom: 2px solid var(--bg-soft);
+      padding: 12px 16px;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--teal-light);
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      box-shadow: inset 0 -3px 0 rgba(13, 148, 136, 0.2);
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Star Progress Pill */
+    .star-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-light);
+      border: 2px solid #fde047;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+      color: var(--gold-dark);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .star-pill:hover { transform: scale(1.04); }
+
+    .btn-icon {
+      background: var(--bg-soft);
+      border: 2px solid transparent;
+      color: var(--text-main);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn-icon:hover {
+      background: #ebe4d5;
+    }
+
+    /* Stage Navigation Tabs */
+    .stage-tabs {
+      max-width: 1040px;
+      margin: 12px auto 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 0 16px;
+      width: 100%;
+    }
+
+    .stage-tab {
+      background: var(--bg-card);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-family: inherit;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stage-tab .tab-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .stage-tab .tab-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .stage-tab:hover {
+      transform: translateY(-2px);
+      border-color: var(--teal-mid);
+    }
+
+    .stage-tab.active[data-stage="1"] {
+      background: var(--teal-light);
+      border-color: var(--teal);
+      box-shadow: 0 4px 0 var(--teal);
+      transform: translateY(-2px);
+    }
+    .stage-tab.active[data-stage="2"] {
+      background: var(--coral-light);
+      border-color: var(--coral);
+      box-shadow: 0 4px 0 var(--coral);
+      transform: translateY(-2px);
+    }
+    .stage-tab.active[data-stage="3"] {
+      background: var(--gold-light);
+      border-color: var(--gold);
+      box-shadow: 0 4px 0 var(--gold);
+      transform: translateY(-2px);
+    }
+    .stage-tab.active[data-stage="4"] {
+      background: var(--lavender-light);
+      border-color: var(--lavender);
+      box-shadow: 0 4px 0 var(--lavender);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       MAIN PLAYGROUND LAYOUT
+       ========================================================================== */
+    main {
+      max-width: 1040px;
+      width: 100%;
+      margin: 14px auto 28px;
+      padding: 0 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Prompt Banner */
+    .prompt-banner {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid var(--bg-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .prompt-text {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .prompt-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--teal-light);
+      color: var(--teal);
+    }
+    .prompt-badge.step2 {
+      background: var(--coral-light);
+      color: #c2410c;
+    }
+    .prompt-badge.gold {
+      background: var(--gold-light);
+      color: var(--gold-dark);
+    }
+
+    .equation-pill {
+      font-size: 1.25rem;
+      font-weight: 900;
+      background: var(--bg-soft);
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      color: var(--text-main);
+      letter-spacing: 0.03em;
+    }
+
+    /* Main Workspace Grid (Bond Diagram + Keypad) */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-md);
+      border: 2px solid var(--bg-soft);
+      position: relative;
+    }
+
+    /* ==========================================================================
+       SVG NUMBER BOND DIAGRAM
+       ========================================================================== */
+    .bond-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+    }
+
+    #bond-svg {
+      width: 100%;
+      max-width: 540px;
+      height: auto;
+      overflow: visible;
+      user-select: none;
+    }
+
+    .bond-node {
+      cursor: default;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .bond-node.clickable {
+      cursor: pointer;
+    }
+    .bond-node.clickable:hover .node-circle {
+      filter: brightness(0.96);
+    }
+    .bond-node.selected .node-circle {
+      stroke-width: 5;
+      filter: drop-shadow(0 0 8px rgba(234, 179, 8, 0.6));
+    }
+
+    .dot-item {
+      transition: all 0.2s ease;
+    }
+    .dot-item.clickable-dot {
+      cursor: pointer;
+    }
+    .dot-item.clickable-dot:hover {
+      transform: scale(1.2);
+    }
+
+    .pulse-ring {
+      animation: pulseRing 1.6s infinite ease-in-out;
+      transform-origin: center;
+    }
+    @keyframes pulseRing {
+      0%, 100% { opacity: 0.35; stroke-width: 4; }
+      50% { opacity: 0.9; stroke-width: 7; }
+    }
+
+    /* ==========================================================================
+       KEYPAD & FEEDBACK PANEL
+       ========================================================================== */
+    .control-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .answer-display-wrap {
+      text-align: center;
+    }
+
+    .answer-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .answer-box {
+      background: var(--bg-cream);
+      border: 3px solid var(--teal);
+      border-radius: var(--radius-md);
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--text-main);
+      letter-spacing: 0.05em;
+      transition: all 0.2s ease;
+    }
+    .answer-box.step2-border { border-color: var(--coral); }
+    .answer-box.shake {
+      animation: shake 0.4s ease;
+      border-color: var(--coral);
+      background: var(--coral-light);
+    }
+    .answer-box.success {
+      border-color: var(--sage);
+      background: var(--sage-light);
+      color: #065f46;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    .feedback-msg {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: var(--bg-soft);
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+    .feedback-msg.nudge {
+      background: var(--coral-light);
+      color: #9a3412;
+    }
+    .feedback-msg.good {
+      background: var(--sage-light);
+      color: #065f46;
+    }
+
+    /* Chunky Tactile Keypad */
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .key-btn {
+      font-family: inherit;
+      font-size: 1.35rem;
+      font-weight: 800;
+      height: 52px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--border-soft);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .key-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 var(--border-soft);
+    }
+
+    .key-btn:hover {
+      background: var(--bg-cream);
+    }
+
+    .key-btn.key-back {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #991b1b;
+      box-shadow: 0 3px 0 #fca5a5;
+      font-size: 1.15rem;
+    }
+
+    .key-btn.key-check {
+      background: var(--sage);
+      border-color: #059669;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #059669;
+      font-size: 1.05rem;
+    }
+    .key-btn.key-check:hover { background: #059669; }
+
+    .btn-next {
+      width: 100%;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: var(--teal);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #0f766e;
+      transition: transform 0.1s ease;
+      display: none;
+    }
+    .btn-next.visible { display: block; animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .btn-next:active { transform: translateY(3px); box-shadow: 0 1px 0 #0f766e; }
+
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* ==========================================================================
+       INTERACTIVE NUMBER LINE & HOPPER CARD
+       ========================================================================== */
+    .numberline-card {
+      padding: 16px 20px;
+    }
+
+    .nl-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .nl-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nl-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-hop {
+      background: var(--teal);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 10px 22px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #0f766e;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.1s ease, background 0.2s;
+    }
+    .btn-hop.step2 {
+      background: var(--coral);
+      box-shadow: 0 4px 0 #c2410c;
+    }
+    .btn-hop:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.2);
+    }
+    .btn-hop:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .btn-hop.highlight-nudge {
+      animation: hopPulse 0.9s infinite ease-in-out;
+    }
+    @keyframes hopPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); box-shadow: 0 0 0 6px rgba(13, 148, 136, 0.25); }
+    }
+
+    .btn-reset-hops {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-reset-hops:hover { background: #e5ddd0; }
+
+    #nl-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+      user-select: none;
+    }
+
+    .nl-hint-cover {
+      text-align: center;
+      padding: 18px;
+      background: var(--bg-soft);
+      border-radius: var(--radius-md);
+    }
+
+    /* ==========================================================================
+       MODALS (PARENT SETTINGS & STICKER COLLECTION)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      animation: popIn 0.25s ease;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    .btn-close {
+      background: var(--bg-soft);
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      font-weight: 900;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--bg-soft);
+      gap: 12px;
+    }
+    .setting-row:last-child { border-bottom: none; }
+
+    .setting-label {
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .setting-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-soft);
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      gap: 2px;
+    }
+    .segmented button {
+      border: none;
+      background: transparent;
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .segmented button.active {
+      background: var(--bg-card);
+      color: var(--teal);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Sticker Grid */
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .sticker-slot {
+      aspect-ratio: 1;
+      background: var(--bg-soft);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      border: 2px dashed #cbd5e1;
+      opacity: 0.45;
+    }
+    .sticker-slot.unlocked {
+      background: var(--gold-light);
+      border: 2px solid var(--gold);
+      opacity: 1;
+      box-shadow: var(--shadow-sm);
+    }
+    .sticker-name {
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+       ========================================================================== */
+    @media (max-width: 820px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .stage-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .bond-card {
+        min-height: 230px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .brand h1 { font-size: 1.15rem; }
+      .prompt-text { font-size: 0.98rem; }
+      .equation-pill { font-size: 1.05rem; }
+      .key-btn { height: 48px; font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🐸</div>
+        <div>
+          <h1>Hop &amp; Bond</h1>
+          <span>Number Bonds &amp; Counting-On</span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button class="star-pill" id="btn-stickers" title="View Sticker Badges">
+          <span>⭐</span>
+          <span id="star-count">0 / 5</span>
+        </button>
+        <button class="btn-icon" id="btn-settings" title="Parent Settings">
+          <span>⚙️</span>
+          <span>Parents</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 4-STAGE PROGRESSIVE TABS -->
+  <nav class="stage-tabs" aria-label="Learning Stages">
+    <button class="stage-tab active" data-stage="1">
+      <span class="tab-num">Stage 1</span>
+      <span class="tab-title">2 Numbers (Count On)</span>
+    </button>
+    <button class="stage-tab" data-stage="2">
+      <span class="tab-num">Stage 2</span>
+      <span class="tab-title">3 Numbers (2-Step Bridge)</span>
+    </button>
+    <button class="stage-tab" data-stage="3">
+      <span class="tab-num">Stage 3</span>
+      <span class="tab-title">Make 10 Magic</span>
+    </button>
+    <button class="stage-tab" data-stage="4">
+      <span class="tab-num">Stage 4</span>
+      <span class="tab-title">3 Numbers (Free Bond)</span>
+    </button>
+  </nav>
+
+  <!-- MAIN GAME AREA -->
+  <main>
+    <!-- Prompt & Equation Banner -->
+    <section class="prompt-banner">
+      <div class="prompt-text">
+        <span class="prompt-badge" id="step-badge">Step 1</span>
+        <span id="prompt-instruction">Start at 5 and hop 3 more!</span>
+      </div>
+      <div class="equation-pill" id="equation-display">5 + 3 = ?</div>
+    </section>
+
+    <!-- Workspace: Number Bond SVG + Keypad -->
+    <section class="workspace">
+      <!-- Number Bond Diagram -->
+      <div class="card bond-card">
+        <svg id="bond-svg" viewBox="0 0 520 270" role="img" aria-label="Number Bond Diagram"></svg>
+      </div>
+
+      <!-- Answer Input & Keypad -->
+      <div class="card control-card">
+        <div class="answer-display-wrap">
+          <div class="answer-label" id="answer-label">Your Answer</div>
+          <div class="answer-box" id="answer-box">?</div>
+        </div>
+
+        <div class="feedback-msg" id="feedback-msg">
+          Tap "Hop +1" below or type your answer!
+        </div>
+
+        <div class="keypad" id="keypad">
+          <button class="key-btn" data-key="1">1</button>
+          <button class="key-btn" data-key="2">2</button>
+          <button class="key-btn" data-key="3">3</button>
+          <button class="key-btn" data-key="4">4</button>
+          <button class="key-btn" data-key="5">5</button>
+          <button class="key-btn" data-key="6">6</button>
+          <button class="key-btn" data-key="7">7</button>
+          <button class="key-btn" data-key="8">8</button>
+          <button class="key-btn" data-key="9">9</button>
+          <button class="key-btn key-back" data-key="back" aria-label="Backspace">⌫</button>
+          <button class="key-btn" data-key="0">0</button>
+          <button class="key-btn key-check" data-key="check">Check ✓</button>
+        </div>
+
+        <button class="btn-next" id="btn-next">Next Problem →</button>
+      </div>
+    </section>
+
+    <!-- Interactive Tap-to-Count-On Number Line -->
+    <section class="card numberline-card" id="nl-section">
+      <div class="nl-header">
+        <div class="nl-title">
+          <span>🐸</span>
+          <span id="nl-caption">Counting-On Number Line</span>
+        </div>
+        <div class="nl-actions" id="nl-actions">
+          <button class="btn-reset-hops" id="btn-reset-hops" title="Reset Frog">↺ Reset</button>
+          <button class="btn-hop" id="btn-hop">
+            <span>🐸</span>
+            <span id="btn-hop-label">Hop +1</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="nl-container">
+        <svg id="nl-svg" viewBox="0 0 860 135" role="img" aria-label="Interactive Number Line"></svg>
+      </div>
+
+      <div class="nl-hint-cover" id="nl-hint-cover" style="display:none;">
+        <button class="btn-icon" id="btn-show-hint-nl">👀 Show Number Line Helper</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- PARENT SETTINGS MODAL -->
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-header">
+        <h2 id="settings-title">⚙️ Parent Settings</h2>
+        <button class="btn-close" id="close-settings" aria-label="Close">✕</button>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Number Size</div>
+          <div class="setting-sub">Smaller numbers build early confidence</div>
+        </div>
+        <div class="segmented" data-setting="range">
+          <button data-val="starter">1–5</button>
+          <button data-val="standard" class="active">1–9</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Number Line</div>
+          <div class="setting-sub">Visual counting-on scaffold</div>
+        </div>
+        <div class="segmented" data-setting="numberLine">
+          <button data-val="show" class="active">Show</button>
+          <button data-val="hint">Hint</button>
+          <button data-val="hide">Hide</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Counting Dots</div>
+          <div class="setting-sub">Dice-style dots inside bubbles</div>
+        </div>
+        <div class="segmented" data-setting="dots">
+          <button data-val="on" class="active">On</button>
+          <button data-val="off">Off</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Sound Effects</div>
+          <div class="setting-sub">Gentle musical chimes</div>
+        </div>
+        <div class="segmented" data-setting="sound">
+          <button data-val="on" class="active">On</button>
+          <button data-val="off">Off</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Voice Counting</div>
+          <div class="setting-sub">Speaks numbers aloud as frog hops</div>
+        </div>
+        <div class="segmented" data-setting="voice">
+          <button data-val="on" class="active">On</button>
+          <button data-val="off">Off</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKER BADGES MODAL -->
+  <div class="modal-backdrop" id="stickers-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="stickers-title">
+      <div class="modal-header">
+        <h2 id="stickers-title">🏆 Sticker Collection</h2>
+        <button class="btn-close" id="close-stickers" aria-label="Close">✕</button>
+      </div>
+      <p style="font-size:0.9rem; color:var(--text-muted); font-weight:700;">
+        Solve 5 problems to unlock each new animal friend!
+      </p>
+      <div class="sticker-grid" id="sticker-grid"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       HOP & BOND — CORE APPLICATION LOGIC
+       ========================================================================== */
+    (function () {
+      'use strict';
+
+      // --- Sticker Rewards ---
+      const STICKERS = [
+        { emoji: '🐸', name: 'Hoppy Frog' },
+        { emoji: '🦊', name: 'Clever Fox' },
+        { emoji: '🦉', name: 'Wise Owl' },
+        { emoji: '🐼', name: 'Cozy Panda' },
+        { emoji: '🦁', name: 'Brave Lion' },
+        { emoji: '🐢', name: 'Steady Turtle' },
+        { emoji: '🦄', name: 'Magic Unicorn' },
+        { emoji: '🐝', name: 'Busy Bee' }
+      ];
+
+      // --- Settings State ---
+      const settings = {
+        range: 'standard',    // 'starter' (1-5) | 'standard' (1-9)
+        numberLine: 'show',   // 'show' | 'hint' | 'hide'
+        dots: 'on',           // 'on' | 'off'
+        sound: 'on',          // 'on' | 'off'
+        voice: 'on'           // 'on' | 'off'
+      };
+
+      // --- Game State ---
+      const state = {
+        stage: 1,             // 1, 2, 3, 4
+        nums: [5, 3],         // Array of 2 or 3 numbers
+        phase: 'solve',       // Stage 1: 'solve'
+                              // Stage 2: 'step1' -> 'step2' -> 'done'
+                              // Stage 3: 'pick10' -> 'step2' -> 'done'
+                              // Stage 4: 'free' (or 'step1' -> 'step2') -> 'done'
+        selectedIndices: [],  // Used in Stage 3 & Stage 4 to pick 2 numbers to bond
+        pairIndices: [0, 1],  // Which 2 indices form the checkpoint bond
+        remainingIdx: 2,      // Index of the 3rd number
+        checkpointVal: null,  // Sum of the first bonded pair
+        inputVal: '',         // Current typed answer string
+
+        // Number Line Hopping State
+        nlStart: 0,           // Starting number for current hopping step
+        nlTargetAdd: 0,       // How many hops to take in current step
+        nlHopsDone: 0,        // Hops taken so far in current step
+        nlStep1Arcs: [],      // Saved arcs from step 1: { from, to }
+        nlStep2Arcs: [],      // Arcs from step 2: { from, to }
+        nlCheckpointFlag: null,
+        nlHintRevealed: false,
+
+        // Progress
+        totalSolved: 0,
+        starsInCycle: 0
+      };
+
+      // --- Web Audio API Synthesizer (Zero external files) ---
+      let audioCtx = null;
+      function getAudioCtx() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      }
+
+      // Gentle pentatonic ascending chime for each hop
+      const SCALE_FREQS = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00];
+      function playHopChime(stepIndex) {
+        if (settings.sound !== 'on') return;
+        try {
+          const ctx = getAudioCtx();
+          if (!ctx) return;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const freq = SCALE_FREQS[stepIndex % SCALE_FREQS.length];
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          gain.gain.setValueAtTime(0.16, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.3);
+        } catch (e) { /* Ignore audio errors */ }
+      }
+
+      function playSuccessChime() {
+        if (settings.sound !== 'on') return;
+        try {
+          const ctx = getAudioCtx();
+          if (!ctx) return;
+          const notes = [523.25, 659.25, 783.99, 1046.50];
+          notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            const t = ctx.currentTime + i * 0.09;
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.15, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.35);
+          });
+        } catch (e) {}
+      }
+
+      function playSoftNudge() {
+        if (settings.sound !== 'on') return;
+        try {
+          const ctx = getAudioCtx();
+          if (!ctx) return;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.linearRampToValueAtTime(196, ctx.currentTime + 0.18);
+          gain.gain.setValueAtTime(0.1, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.24);
+        } catch (e) {}
+      }
+
+      // --- Web Speech API for Voice Counting ---
+      function speakText(text) {
+        if (settings.voice !== 'on' || !('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(String(text));
+          utter.rate = 1.05;
+          utter.pitch = 1.15;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {}
+      }
+
+      // --- DOM References ---
+      const els = {
+        stageTabs: document.querySelectorAll('.stage-tab'),
+        stepBadge: document.getElementById('step-badge'),
+        promptInstruction: document.getElementById('prompt-instruction'),
+        equationDisplay: document.getElementById('equation-display'),
+        bondSvg: document.getElementById('bond-svg'),
+        answerLabel: document.getElementById('answer-label'),
+        answerBox: document.getElementById('answer-box'),
+        feedbackMsg: document.getElementById('feedback-msg'),
+        keypad: document.getElementById('keypad'),
+        btnNext: document.getElementById('btn-next'),
+        nlSection: document.getElementById('nl-section'),
+        nlCaption: document.getElementById('nl-caption'),
+        nlActions: document.getElementById('nl-actions'),
+        nlContainer: document.getElementById('nl-container'),
+        nlHintCover: document.getElementById('nl-hint-cover'),
+        btnShowHintNl: document.getElementById('btn-show-hint-nl'),
+        nlSvg: document.getElementById('nl-svg'),
+        btnHop: document.getElementById('btn-hop'),
+        btnHopLabel: document.getElementById('btn-hop-label'),
+        btnResetHops: document.getElementById('btn-reset-hops'),
+        starCount: document.getElementById('star-count'),
+        btnSettings: document.getElementById('btn-settings'),
+        settingsModal: document.getElementById('settings-modal'),
+        closeSettings: document.getElementById('close-settings'),
+        btnStickers: document.getElementById('btn-stickers'),
+        stickersModal: document.getElementById('stickers-modal'),
+        closeStickers: document.getElementById('close-stickers'),
+        stickerGrid: document.getElementById('sticker-grid')
+      };
+
+      // --- Utility ---
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      // ==========================================================================
+      // PROBLEM GENERATION
+      // ==========================================================================
+      function generateProblem() {
+        const maxNum = settings.range === 'starter' ? 5 : 9;
+        state.inputVal = '';
+        state.selectedIndices = [];
+        state.checkpointVal = null;
+        state.nlStep1Arcs = [];
+        state.nlStep2Arcs = [];
+        state.nlCheckpointFlag = null;
+        state.nlHintRevealed = false;
+
+        if (state.stage === 1) {
+          // Stage 1: 2 Numbers (Count On)
+          const a = randInt(2, maxNum);
+          const b = randInt(1, maxNum);
+          state.nums = [a, b];
+          state.phase = 'solve';
+          state.nlStart = a;
+          state.nlTargetAdd = b;
+          state.nlHopsDone = 0;
+        } else if (state.stage === 2) {
+          // Stage 2: 3 Numbers (2-Step Bridge)
+          const a = randInt(2, maxNum);
+          const b = randInt(1, maxNum);
+          const c = randInt(1, maxNum);
+          state.nums = [a, b, c];
+          state.pairIndices = [0, 1];
+          state.remainingIdx = 2;
+          state.phase = 'step1';
+          state.nlStart = a;
+          state.nlTargetAdd = b;
+          state.nlHopsDone = 0;
+        } else if (state.stage === 3) {
+          // Stage 3: Make 10 Magic (3 Numbers)
+          const p1 = randInt(1, 9);
+          const p2 = 10 - p1;
+          const p3 = randInt(1, maxNum);
+          const arr = [p1, p2, p3];
+          // Shuffle so the 10-pair isn't always in the same positions
+          for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+          }
+          state.nums = arr;
+          state.phase = 'pick10';
+          state.nlStart = 0;
+          state.nlTargetAdd = 0;
+          state.nlHopsDone = 0;
+        } else {
+          // Stage 4: 3 Numbers (Free Bond)
+          const a = randInt(2, maxNum);
+          const b = randInt(1, maxNum);
+          const c = randInt(1, maxNum);
+          state.nums = [a, b, c];
+          state.phase = 'free';
+          state.pairIndices = [0, 1];
+          state.remainingIdx = 2;
+          // Default number line ready to count on from first number
+          state.nlStart = a;
+          state.nlTargetAdd = b + c;
+          state.nlHopsDone = 0;
+        }
+
+        els.btnNext.classList.remove('visible');
+        els.keypad.style.display = 'grid';
+        els.answerBox.className = 'answer-box';
+        els.btnHop.classList.remove('highlight-nudge');
+
+        setFeedback(getDefaultFeedback(), 'neutral');
+        renderAll();
+      }
+
+      function getDefaultFeedback() {
+        if (state.stage === 1) {
+          return `Start at ${state.nums[0]}, then tap "Hop +1" ${state.nums[1]} times!`;
+        }
+        if (state.stage === 2) {
+          if (state.phase === 'step1') {
+            return `First, find ${state.nums[0]} + ${state.nums[1]} to reach the checkpoint!`;
+          }
+          return `Awesome! Now hop ${state.nums[2]} more from ${state.checkpointVal}!`;
+        }
+        if (state.stage === 3) {
+          if (state.phase === 'pick10') {
+            return 'Tap the two number bubbles that add up to 10!';
+          }
+          return `Magic 10! Now count on ${state.nums[state.remainingIdx]} more from 10!`;
+        }
+        if (state.stage === 4) {
+          if (state.phase === 'free') {
+            return 'Type the total, OR tap any 2 bubbles to bond them first!';
+          }
+          if (state.phase === 'step1') {
+            const a = state.nums[state.pairIndices[0]];
+            const b = state.nums[state.pairIndices[1]];
+            return `Solve your helper bond: ${a} + ${b} = ?`;
+          }
+          return `Great! Now add ${state.nums[state.remainingIdx]} to ${state.checkpointVal}!`;
+        }
+        return '';
+      }
+
+      function setFeedback(msg, type = 'neutral') {
+        els.feedbackMsg.textContent = msg;
+        els.feedbackMsg.className = 'feedback-msg';
+        if (type === 'nudge') els.feedbackMsg.classList.add('nudge');
+        if (type === 'good') els.feedbackMsg.classList.add('good');
+      }
+
+      // ==========================================================================
+      // RENDERING ORCHESTRATOR
+      // ==========================================================================
+      function renderAll() {
+        renderPromptAndEquation();
+        renderAnswerBox();
+        renderBondDiagram();
+        renderNumberLine();
+        updateStarUI();
+      }
+
+      function renderPromptAndEquation() {
+        const n = state.nums;
+        els.stepBadge.className = 'prompt-badge';
+
+        if (state.stage === 1) {
+          els.stepBadge.textContent = 'Count On';
+          els.promptInstruction.textContent = `Start at ${n[0]} and hop ${n[1]} more!`;
+          const ans = state.phase === 'done' ? n[0] + n[1] : '?';
+          els.equationDisplay.textContent = `${n[0]} + ${n[1]} = ${ans}`;
+        } else if (state.stage === 2) {
+          if (state.phase === 'step1') {
+            els.stepBadge.textContent = 'Step 1 of 2';
+            els.promptInstruction.textContent = `First bond ${n[0]} + ${n[1]} into the checkpoint!`;
+            els.equationDisplay.textContent = `(${n[0]} + ${n[1]}) + ${n[2]} = ?`;
+          } else if (state.phase === 'step2') {
+            els.stepBadge.textContent = 'Step 2 of 2';
+            els.stepBadge.classList.add('step2');
+            els.promptInstruction.textContent = `Now start at ${state.checkpointVal} and hop ${n[2]} more!`;
+            els.equationDisplay.textContent = `${state.checkpointVal} + ${n[2]} = ?`;
+          } else {
+            els.stepBadge.textContent = 'Solved!';
+            els.promptInstruction.textContent = `You bridged all 3 numbers!`;
+            els.equationDisplay.textContent = `${n[0]} + ${n[1]} + ${n[2]} = ${n[0] + n[1] + n[2]}`;
+          }
+        } else if (state.stage === 3) {
+          if (state.phase === 'pick10') {
+            els.stepBadge.textContent = 'Find 10';
+            els.stepBadge.classList.add('gold');
+            els.promptInstruction.textContent = 'Tap the 2 numbers that make 10!';
+            els.equationDisplay.textContent = `${n[0]} + ${n[1]} + ${n[2]} = ?`;
+          } else if (state.phase === 'step2') {
+            els.stepBadge.textContent = 'Add to 10';
+            els.stepBadge.classList.add('step2');
+            const rem = n[state.remainingIdx];
+            els.promptInstruction.textContent = `Now add ${rem} to your magic 10!`;
+            els.equationDisplay.textContent = `10 + ${rem} = ?`;
+          } else {
+            els.stepBadge.textContent = 'Magic 10!';
+            els.stepBadge.classList.add('gold');
+            els.promptInstruction.textContent = `Making 10 made it super easy!`;
+            els.equationDisplay.textContent = `${n[0]} + ${n[1]} + ${n[2]} = ${n[0] + n[1] + n[2]}`;
+          }
+        } else {
+          // Stage 4
+          if (state.phase === 'free') {
+            els.stepBadge.textContent = 'Free Bond';
+            els.promptInstruction.textContent = 'Answer directly, or tap 2 bubbles to bond first!';
+            els.equationDisplay.textContent = `${n[0]} + ${n[1]} + ${n[2]} = ?`;
+          } else if (state.phase === 'step1') {
+            const a = n[state.pairIndices[0]];
+            const b = n[state.pairIndices[1]];
+            els.stepBadge.textContent = 'Helper Bond';
+            els.promptInstruction.textContent = `First find ${a} + ${b}!`;
+            els.equationDisplay.textContent = `${a} + ${b} = ?`;
+          } else if (state.phase === 'step2') {
+            const rem = n[state.remainingIdx];
+            els.stepBadge.textContent = 'Final Step';
+            els.stepBadge.classList.add('step2');
+            els.promptInstruction.textContent = `Now add ${rem} to ${state.checkpointVal}!`;
+            els.equationDisplay.textContent = `${state.checkpointVal} + ${rem} = ?`;
+          } else {
+            els.stepBadge.textContent = 'Solved!';
+            els.promptInstruction.textContent = 'Awesome 3-number addition!';
+            els.equationDisplay.textContent = `${n[0]} + ${n[1]} + ${n[2]} = ${n[0] + n[1] + n[2]}`;
+          }
+        }
+      }
+
+      function renderAnswerBox() {
+        const isStep2 = state.phase === 'step2';
+        els.answerBox.classList.toggle('step2-border', isStep2);
+
+        if (state.phase === 'pick10') {
+          els.answerLabel.textContent = 'Tap 2 Bubbles Above';
+          els.answerBox.textContent = state.selectedIndices.length === 1
+            ? `${state.nums[state.selectedIndices[0]]} + ? = 10`
+            : '? + ? = 10';
+          return;
+        }
+
+        if (state.phase === 'step1') {
+          els.answerLabel.textContent = 'Checkpoint Subtotal';
+        } else {
+          els.answerLabel.textContent = 'Final Total';
+        }
+
+        els.answerBox.textContent = state.inputVal === '' ? '?' : state.inputVal;
+      }
+
+      // ==========================================================================
+      // SVG NUMBER BOND DIAGRAM RENDERER
+      // ==========================================================================
+      // Dice-style dot patterns (normalized -1 to 1)
+      const DOT_PATTERNS = {
+        1: [[0, 0]],
+        2: [[-0.5, -0.45], [0.5, 0.45]],
+        3: [[-0.55, -0.5], [0, 0], [0.55, 0.5]],
+        4: [[-0.5, -0.45], [0.5, -0.45], [-0.5, 0.45], [0.5, 0.45]],
+        5: [[-0.55, -0.5], [0.55, -0.5], [0, 0], [-0.55, 0.5], [0.55, 0.5]],
+        6: [[-0.55, -0.55], [0.55, -0.55], [-0.55, 0], [0.55, 0], [-0.55, 0.55], [0.55, 0.55]],
+        7: [[-0.6, -0.55], [0.6, -0.55], [-0.6, 0], [0, 0], [0.6, 0], [-0.6, 0.55], [0.6, 0.55]],
+        8: [[-0.6, -0.6], [0, -0.6], [0.6, -0.6], [-0.6, 0], [0.6, 0], [-0.6, 0.6], [0, 0.6], [0.6, 0.6]],
+        9: [[-0.6, -0.6], [0, -0.6], [0.6, -0.6], [-0.6, 0], [0, 0], [0.6, 0], [-0.6, 0.6], [0, 0.6], [0.6, 0.6]]
+      };
+
+      function createSvgEl(tag, attrs = {}) {
+        const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, v);
+        }
+        return el;
+      }
+
+      function renderDots(parent, cx, cy, count, activeCount, color, clickable) {
+        if (settings.dots !== 'on' || !DOT_PATTERNS[count]) return;
+        const pts = DOT_PATTERNS[count];
+        const g = createSvgEl('g');
+        const spreadX = 18;
+        const spreadY = 12;
+
+        pts.forEach(([dx, dy], idx) => {
+          const isCounted = idx < activeCount;
+          const dot = createSvgEl('circle', {
+            cx: cx + dx * spreadX,
+            cy: cy + dy * spreadY,
+            r: 4.3,
+            fill: isCounted ? color : '#cbd5e1',
+            stroke: isCounted ? '#ffffff' : 'none',
+            'stroke-width': isCounted ? 1.2 : 0,
+            class: clickable && !isCounted ? 'dot-item clickable-dot' : 'dot-item'
+          });
+          if (clickable && !isCounted) {
+            dot.addEventListener('click', (e) => {
+              e.stopPropagation();
+              performHop();
+            });
+          }
+          g.appendChild(dot);
+        });
+        parent.appendChild(g);
+      }
+
+      function renderBondDiagram() {
+        const svg = els.bondSvg;
+        svg.innerHTML = '';
+
+        if (state.stage === 1) {
+          renderStage1Bond(svg);
+        } else {
+          render3NumberBond(svg);
+        }
+      }
+
+      function renderStage1Bond(svg) {
+        const [a, b] = state.nums;
+        const total = a + b;
+        const wholePos = { x: 260, y: 66 };
+        const p1 = { x: 145, y: 190 };
+        const p2 = { x: 375, y: 190 };
+
+        // Curved connecting lines
+        svg.appendChild(createSvgEl('path', {
+          d: `M ${p1.x} ${p1.y - 38} Q ${p1.x} 110 ${wholePos.x - 24} ${wholePos.y + 34}`,
+          fill: 'none', stroke: '#99f6e4', 'stroke-width': 7, 'stroke-linecap': 'round'
+        }));
+        svg.appendChild(createSvgEl('path', {
+          d: `M ${p2.x} ${p2.y - 38} Q ${p2.x} 110 ${wholePos.x + 24} ${wholePos.y + 34}`,
+          fill: 'none', stroke: '#99f6e4', 'stroke-width': 7, 'stroke-linecap': 'round'
+        }));
+
+        // Whole Circle
+        const wholeFill = state.phase === 'done' ? '#d1fae5' : '#ffffff';
+        const wholeStroke = state.phase === 'done' ? '#10b981' : '#0d9488';
+        drawBubble(svg, wholePos.x, wholePos.y, 44, wholeFill, wholeStroke,
+          state.phase === 'done' ? total : (state.inputVal || '?'),
+          state.phase !== 'done', 30);
+
+        // Part 1 (Start number - locked)
+        drawBubble(svg, p1.x, p1.y, 38, '#ccfbf1', '#0d9488', a, false, 26);
+        const startTag = createSvgEl('text', {
+          x: p1.x, y: p1.y - 46, 'text-anchor': 'middle',
+          fill: '#0d9488', 'font-size': 12, 'font-weight': 800
+        });
+        startTag.textContent = 'START HERE';
+        svg.appendChild(startTag);
+
+        // Part 2 (Count-on number with clickable dots)
+        drawBubble(svg, p2.x, p2.y, 38, '#ffffff', '#0d9488', b, false, 26);
+        renderDots(svg, p2.x, p2.y + 54, b, state.nlHopsDone, '#0d9488', state.phase === 'solve');
+      }
+
+      function render3NumberBond(svg) {
+        const n = state.nums;
+        const total = n[0] + n[1] + n[2];
+
+        const wholePos = { x: 260, y: 48 };
+        const partPos = [
+          { x: 95, y: 205 },
+          { x: 260, y: 205 },
+          { x: 425, y: 205 }
+        ];
+
+        const hasCheckpoint = (state.stage === 2) ||
+          (state.stage === 3 && state.phase !== 'pick10') ||
+          (state.stage === 4 && state.phase !== 'free');
+
+        // Calculate checkpoint circle position midway between the two bonded parts
+        let cpPos = { x: 178, y: 126 };
+        if (hasCheckpoint) {
+          const i1 = state.pairIndices[0];
+          const i2 = state.pairIndices[1];
+          cpPos = {
+            x: (partPos[i1].x + partPos[i2].x) / 2,
+            y: 126
+          };
+          // Keep it slightly offset from center if pair is 0 and 2 so it doesn't overlap middle bubble
+          if (i1 === 0 && i2 === 2) {
+            cpPos = { x: 260, y: 126 };
+          }
+        }
+
+        // Draw connecting curves
+        if (!hasCheckpoint) {
+          // Direct lines from all 3 parts to whole
+          partPos.forEach((p) => {
+            svg.appendChild(createSvgEl('path', {
+              d: `M ${p.x} ${p.y - 34} Q ${p.x} 115 ${wholePos.x} ${wholePos.y + 38}`,
+              fill: 'none', stroke: '#e2e8f0', 'stroke-width': 6, 'stroke-linecap': 'round'
+            }));
+          });
+        } else {
+          const [i1, i2] = state.pairIndices;
+          const rem = state.remainingIdx;
+          const cpColor = state.stage === 3 ? '#fde047' : '#99f6e4';
+          const step2Color = '#fdba74';
+
+          // Pair -> Checkpoint
+          [i1, i2].forEach((idx) => {
+            const p = partPos[idx];
+            svg.appendChild(createSvgEl('path', {
+              d: `M ${p.x} ${p.y - 34} Q ${p.x} 150 ${cpPos.x} ${cpPos.y + 24}`,
+              fill: 'none', stroke: cpColor, 'stroke-width': 6, 'stroke-linecap': 'round'
+            }));
+          });
+
+          // Checkpoint -> Whole
+          svg.appendChild(createSvgEl('path', {
+            d: `M ${cpPos.x} ${cpPos.y - 26} Q ${cpPos.x} 76 ${wholePos.x - 16} ${wholePos.y + 36}`,
+            fill: 'none', stroke: step2Color, 'stroke-width': 6, 'stroke-linecap': 'round'
+          }));
+
+          // Remaining part -> Whole
+          const pRem = partPos[rem];
+          svg.appendChild(createSvgEl('path', {
+            d: `M ${pRem.x} ${pRem.y - 34} Q ${pRem.x} 105 ${wholePos.x + 20} ${wholePos.y + 36}`,
+            fill: 'none', stroke: step2Color, 'stroke-width': 6, 'stroke-linecap': 'round'
+          }));
+        }
+
+        // Whole Bubble
+        const isWholeActive = state.phase === 'step2' || state.phase === 'free';
+        const wholeFill = state.phase === 'done' ? '#d1fae5' : '#ffffff';
+        const wholeStroke = state.phase === 'done' ? '#10b981' : (state.phase === 'step2' ? '#f97316' : '#8b5cf6');
+        const wholeText = state.phase === 'done' ? total : (isWholeActive && state.inputVal ? state.inputVal : '?');
+        drawBubble(svg, wholePos.x, wholePos.y, 38, wholeFill, wholeStroke, wholeText, isWholeActive, 26);
+
+        // Checkpoint Bubble (if active)
+        if (hasCheckpoint) {
+          const isCpActive = state.phase === 'step1';
+          const cpFill = state.stage === 3 ? '#fef9c3' : (state.checkpointVal !== null ? '#ccfbf1' : '#ffffff');
+          const cpStroke = state.stage === 3 ? '#eab308' : '#0d9488';
+          const cpText = state.checkpointVal !== null ? state.checkpointVal : (isCpActive && state.inputVal ? state.inputVal : '?');
+          drawBubble(svg, cpPos.x, cpPos.y, 28, cpFill, cpStroke, cpText, isCpActive, 22);
+        }
+
+        // 3 Part Bubbles
+        partPos.forEach((p, idx) => {
+          const val = n[idx];
+          const isSelectable = (state.stage === 3 && state.phase === 'pick10') ||
+                               (state.stage === 4 && state.phase === 'free');
+          const isSelected = state.selectedIndices.includes(idx);
+
+          let fill = '#ffffff';
+          let stroke = '#94a3b8';
+
+          if (isSelected) {
+            fill = '#fef9c3';
+            stroke = '#eab308';
+          } else if (hasCheckpoint) {
+            if (state.pairIndices.includes(idx)) {
+              fill = state.stage === 3 ? '#fef9c3' : '#ccfbf1';
+              stroke = state.stage === 3 ? '#eab308' : '#0d9488';
+            } else {
+              fill = '#ffedd5';
+              stroke = '#f97316';
+            }
+          }
+
+          const node = drawBubble(svg, p.x, p.y, 34, fill, stroke, val, false, 24, isSelectable, isSelected);
+          if (isSelectable) {
+            node.addEventListener('click', () => handlePartClick(idx));
+          }
+
+          // Determine if dots should be shown & clickable on this part
+          let showClickableDots = false;
+          let activeDots = 0;
+          let dotColor = '#0d9488';
+
+          if (state.phase === 'step1' && idx === state.pairIndices[1]) {
+            showClickableDots = true;
+            activeDots = state.nlHopsDone;
+            dotColor = '#0d9488';
+          } else if (state.phase === 'step2' && idx === state.remainingIdx) {
+            showClickableDots = true;
+            activeDots = state.nlHopsDone;
+            dotColor = '#f97316';
+          }
+
+          if (settings.dots === 'on') {
+            renderDots(svg, p.x, p.y + 49, val, activeDots, dotColor, showClickableDots);
+          }
+        });
+      }
+
+      function drawBubble(svg, x, y, r, fill, stroke, text, pulse, fontSize, clickable = false, selected = false) {
+        const g = createSvgEl('g', {
+          class: `bond-node ${clickable ? 'clickable' : ''} ${selected ? 'selected' : ''}`
+        });
+
+        if (pulse) {
+          g.appendChild(createSvgEl('circle', {
+            cx: x, cy: y, r: r + 5,
+            fill: 'none', stroke: stroke, class: 'pulse-ring'
+          }));
+        }
+
+        g.appendChild(createSvgEl('circle', {
+          cx: x, cy: y, r: r,
+          fill: fill, stroke: stroke, 'stroke-width': 3.5,
+          class: 'node-circle'
+        }));
+
+        const txt = createSvgEl('text', {
+          x: x, y: y + (fontSize * 0.35),
+          'text-anchor': 'middle',
+          fill: '#1e293b',
+          'font-size': fontSize,
+          'font-weight': 900
+        });
+        txt.textContent = text;
+        g.appendChild(txt);
+
+        svg.appendChild(g);
+        return g;
+      }
+
+      // ==========================================================================
+      // INTERACTIVE NUMBER LINE RENDERER
+      // ==========================================================================
+      function renderNumberLine() {
+        // Respect Parent Settings for Number Line
+        if (settings.numberLine === 'hide') {
+          els.nlSection.style.display = 'none';
+          return;
+        }
+        els.nlSection.style.display = 'block';
+
+        if (settings.numberLine === 'hint' && !state.nlHintRevealed) {
+          els.nlContainer.style.display = 'none';
+          els.nlActions.style.display = 'none';
+          els.nlHintCover.style.display = 'block';
+          return;
+        }
+
+        els.nlContainer.style.display = 'block';
+        els.nlActions.style.display = 'flex';
+        els.nlHintCover.style.display = 'none';
+
+        const svg = els.nlSvg;
+        svg.innerHTML = '';
+
+        // Dynamic zoom range
+        const total = state.nums.reduce((a, b) => a + b, 0);
+        const maxTick = Math.max(12, Math.min(27, total + 2));
+        const padX = 36;
+        const width = 860;
+        const lineY = 92;
+        const stepX = (width - padX * 2) / maxTick;
+
+        const getX = (num) => padX + num * stepX;
+
+        // Main horizontal track
+        svg.appendChild(createSvgEl('line', {
+          x1: padX - 10, y1: lineY, x2: width - padX + 10, y2: lineY,
+          stroke: '#cbd5e1', 'stroke-width': 6, 'stroke-linecap': 'round'
+        }));
+
+        // Current frog position
+        const frogPos = state.nlStart + state.nlHopsDone;
+        const isFinishedHops = state.nlTargetAdd > 0 && state.nlHopsDone === state.nlTargetAdd;
+        const isStep2 = state.phase === 'step2';
+
+        // Draw saved Step 1 arcs (Teal)
+        state.nlStep1Arcs.forEach((arc) => {
+          drawHopArc(svg, getX(arc.from), getX(arc.to), lineY, '#0d9488');
+        });
+
+        // Draw Step 2 arcs (Coral)
+        state.nlStep2Arcs.forEach((arc) => {
+          drawHopArc(svg, getX(arc.from), getX(arc.to), lineY, '#f97316');
+        });
+
+        // Draw Ticks & Numbers
+        for (let i = 0; i <= maxTick; i++) {
+          const x = getX(i);
+          const isLanding = isFinishedHops && i === frogPos && state.phase !== 'done' && state.phase !== 'pick10';
+          const isCheckpoint = state.nlCheckpointFlag === i;
+
+          svg.appendChild(createSvgEl('line', {
+            x1: x, y1: lineY - 7, x2: x, y2: lineY + 7,
+            stroke: isLanding ? (isStep2 ? '#f97316' : '#0d9488') : '#94a3b8',
+            'stroke-width': isLanding ? 4 : 2.5,
+            'stroke-linecap': 'round'
+          }));
+
+          // Clickable landing pill when hops are complete
+          if (isLanding) {
+            const pill = createSvgEl('circle', {
+              cx: x, cy: lineY + 24, r: 16,
+              fill: isStep2 ? '#ffedd5' : '#ccfbf1',
+              stroke: isStep2 ? '#f97316' : '#0d9488',
+              'stroke-width': 2.5,
+              style: 'cursor:pointer;'
+            });
+            pill.addEventListener('click', () => {
+              state.inputVal = String(i);
+              checkAnswer();
+            });
+            svg.appendChild(pill);
+          }
+
+          const lbl = createSvgEl('text', {
+            x: x, y: lineY + 29,
+            'text-anchor': 'middle',
+            fill: isLanding ? (isStep2 ? '#c2410c' : '#0f766e') : (i % 5 === 0 ? '#1e293b' : '#64748b'),
+            'font-size': isLanding ? 16 : (maxTick > 20 ? 12 : 14),
+            'font-weight': (isLanding || i % 5 === 0) ? 900 : 700,
+            style: isLanding ? 'cursor:pointer;' : ''
+          });
+          lbl.textContent = i;
+          if (isLanding) {
+            lbl.addEventListener('click', () => {
+              state.inputVal = String(i);
+              checkAnswer();
+            });
+          }
+          svg.appendChild(lbl);
+
+          // Checkpoint Flag
+          if (isCheckpoint) {
+            const flagG = createSvgEl('g');
+            flagG.appendChild(createSvgEl('line', {
+              x1: x, y1: lineY - 8, x2: x, y2: lineY - 46,
+              stroke: '#0d9488', 'stroke-width': 3
+            }));
+            flagG.appendChild(createSvgEl('path', {
+              d: `M ${x} ${lineY - 46} L ${x + 22} ${lineY - 38} L ${x} ${lineY - 30} Z`,
+              fill: state.stage === 3 ? '#eab308' : '#0d9488'
+            }));
+            svg.appendChild(flagG);
+          }
+        }
+
+        // Draw Frog Character (if not in pick10 phase)
+        if (state.phase !== 'pick10') {
+          const fx = getX(frogPos);
+          const fy = lineY - 26;
+
+          // Speech bubble above frog
+          const bubbleText = state.nlHopsDone === 0
+            ? `Start at ${state.nlStart}`
+            : `${frogPos}!`;
+
+          const bWidth = state.nlHopsDone === 0 ? 84 : 44;
+          svg.appendChild(createSvgEl('rect', {
+            x: fx - bWidth / 2, y: fy - 48,
+            width: bWidth, height: 24, rx: 12,
+            fill: isStep2 ? '#ffedd5' : '#ccfbf1',
+            stroke: isStep2 ? '#f97316' : '#0d9488',
+            'stroke-width': 2
+          }));
+
+          const bTxt = createSvgEl('text', {
+            x: fx, y: fy - 32,
+            'text-anchor': 'middle',
+            fill: isStep2 ? '#9a3412' : '#0f766e',
+            'font-size': 12, 'font-weight': 900
+          });
+          bTxt.textContent = bubbleText;
+          svg.appendChild(bTxt);
+
+          // Friendly SVG Frog
+          const frog = createSvgEl('text', {
+            x: fx, y: fy + 8,
+            'text-anchor': 'middle',
+            'font-size': 28
+          });
+          frog.textContent = '🐸';
+          svg.appendChild(frog);
+        }
+
+        // Update Hop Button State
+        const canHop = state.phase !== 'done' && state.phase !== 'pick10' && state.nlHopsDone < state.nlTargetAdd;
+        els.btnHop.disabled = !canHop;
+        els.btnHop.classList.toggle('step2', isStep2);
+        const remainingHops = Math.max(0, state.nlTargetAdd - state.nlHopsDone);
+        els.btnHopLabel.textContent = canHop
+          ? `Hop +1 (${remainingHops} left)`
+          : (state.phase === 'pick10' ? 'Pick 10 First' : 'All Hops Done!');
+      }
+
+      function drawHopArc(svg, x1, x2, y, color) {
+        const midX = (x1 + x2) / 2;
+        const arcH = Math.min(34, Math.max(20, (x2 - x1) * 0.65));
+        svg.appendChild(createSvgEl('path', {
+          d: `M ${x1} ${y - 6} Q ${midX} ${y - 6 - arcH} ${x2} ${y - 6}`,
+          fill: 'none', stroke: color, 'stroke-width': 3.5, 'stroke-linecap': 'round'
+        }));
+      }
+
+      // ==========================================================================
+      // GAMEPLAY INTERACTIONS
+      // ==========================================================================
+      function performHop() {
+        if (state.phase === 'done' || state.phase === 'pick10') return;
+        if (state.nlHopsDone >= state.nlTargetAdd) return;
+
+        const from = state.nlStart + state.nlHopsDone;
+        state.nlHopsDone += 1;
+        const to = state.nlStart + state.nlHopsDone;
+
+        if (state.phase === 'step2') {
+          state.nlStep2Arcs.push({ from, to });
+        } else {
+          state.nlStep1Arcs.push({ from, to });
+        }
+
+        els.btnHop.classList.remove('highlight-nudge');
+        playHopChime(state.nlHopsDone - 1);
+        speakText(to);
+
+        if (state.nlHopsDone === state.nlTargetAdd) {
+          setFeedback(`You landed on ${to}! Tap ${to} on the line or type it in!`, 'good');
+        }
+
+        renderBondDiagram();
+        renderNumberLine();
+      }
+
+      function resetHops() {
+        if (state.phase === 'done' || state.phase === 'pick10') return;
+        state.nlHopsDone = 0;
+        if (state.phase === 'step2') {
+          state.nlStep2Arcs = [];
+        } else {
+          state.nlStep1Arcs = [];
+        }
+        renderBondDiagram();
+        renderNumberLine();
+      }
+
+      function handlePartClick(idx) {
+        if (state.selectedIndices.includes(idx)) {
+          state.selectedIndices = state.selectedIndices.filter((i) => i !== idx);
+          renderAll();
+          return;
+        }
+
+        state.selectedIndices.push(idx);
+        playHopChime(state.selectedIndices.length);
+
+        if (state.selectedIndices.length === 2) {
+          const [i1, i2] = state.selectedIndices.sort((a, b) => a - b);
+          const a = state.nums[i1];
+          const b = state.nums[i2];
+          const remIdx = [0, 1, 2].find((i) => i !== i1 && i !== i2);
+
+          if (state.stage === 3 && state.phase === 'pick10') {
+            if (a + b === 10) {
+              // Magic 10 found!
+              state.pairIndices = [i1, i2];
+              state.remainingIdx = remIdx;
+              state.checkpointVal = 10;
+              state.phase = 'step2';
+              state.selectedIndices = [];
+              state.nlStart = 10;
+              state.nlTargetAdd = state.nums[remIdx];
+              state.nlHopsDone = 0;
+              state.nlCheckpointFlag = 10;
+              playSuccessChime();
+              speakText(`10! Now count on ${state.nums[remIdx]} more.`);
+              setFeedback(`Magic 10! ${a} + ${b} = 10. Now add ${state.nums[remIdx]}!`, 'good');
+            } else {
+              playSoftNudge();
+              setFeedback(`${a} + ${b} is ${a + b}. Try finding two numbers that make 10!`, 'nudge');
+              state.selectedIndices = [];
+            }
+          } else if (state.stage === 4 && state.phase === 'free') {
+            // Free bond helper!
+            state.pairIndices = [i1, i2];
+            state.remainingIdx = remIdx;
+            state.phase = 'step1';
+            state.selectedIndices = [];
+            state.inputVal = '';
+            state.nlStart = a;
+            state.nlTargetAdd = b;
+            state.nlHopsDone = 0;
+            state.nlStep1Arcs = [];
+            setFeedback(`Nice choice! First solve ${a} + ${b} = ?`, 'neutral');
+          }
+        }
+        renderAll();
+      }
+
+      function handleKeyInput(key) {
+        if (state.phase === 'done' || state.phase === 'pick10') return;
+
+        if (key === 'back') {
+          state.inputVal = state.inputVal.slice(0, -1);
+          renderAll();
+          return;
+        }
+        if (key === 'check') {
+          checkAnswer();
+          return;
+        }
+        if (/^[0-9]$/.test(key) && state.inputVal.length < 2) {
+          state.inputVal += key;
+          renderAll();
+        }
+      }
+
+      function checkAnswer() {
+        if (state.phase === 'done' || state.phase === 'pick10') return;
+        if (state.inputVal === '') {
+          setFeedback('Type a number first, or tap "Hop +1" to count on!', 'nudge');
+          return;
+        }
+
+        const guess = parseInt(state.inputVal, 10);
+        let expected = 0;
+
+        if (state.stage === 1) {
+          expected = state.nums[0] + state.nums[1];
+        } else if (state.phase === 'step1') {
+          expected = state.nums[state.pairIndices[0]] + state.nums[state.pairIndices[1]];
+        } else {
+          expected = state.nums[0] + state.nums[1] + state.nums[2];
+        }
+
+        if (guess === expected) {
+          if (state.phase === 'step1') {
+            // Checkpoint reached! Transition to Step 2
+            state.checkpointVal = expected;
+            state.nlCheckpointFlag = expected;
+            state.phase = 'step2';
+            state.inputVal = '';
+            state.nlStart = expected;
+            state.nlTargetAdd = state.nums[state.remainingIdx];
+            state.nlHopsDone = 0;
+            playSuccessChime();
+            speakText(`${expected}! Now hop ${state.nums[state.remainingIdx]} more.`);
+            setFeedback(`Checkpoint ${expected} reached! Now count on ${state.nums[state.remainingIdx]} more!`, 'good');
+            renderAll();
+          } else {
+            // Whole problem solved!
+            state.phase = 'done';
+            els.answerBox.classList.add('success');
+            els.keypad.style.display = 'none';
+            els.btnNext.classList.add('visible');
+            playSuccessChime();
+            speakText(`Awesome! ${expected}!`);
+            launchConfetti();
+
+            state.totalSolved += 1;
+            state.starsInCycle = state.totalSolved % 5;
+            if (state.starsInCycle === 0) {
+              const badgeIdx = Math.min(STICKERS.length - 1, Math.floor(state.totalSolved / 5) - 1);
+              setFeedback(`🎉 Amazing! You unlocked ${STICKERS[badgeIdx].emoji} ${STICKERS[badgeIdx].name}!`, 'good');
+            } else {
+              setFeedback(`🎉 Fantastic job! The total is ${expected}!`, 'good');
+            }
+            renderAll();
+          }
+        } else {
+          // Gentle supportive nudge
+          playSoftNudge();
+          els.answerBox.classList.remove('shake');
+          void els.answerBox.offsetWidth; // trigger reflow
+          els.answerBox.classList.add('shake');
+          els.btnHop.classList.add('highlight-nudge');
+          setFeedback(`Almost! Try tapping "Hop +1" to count on from ${state.nlStart}.`, 'nudge');
+          state.inputVal = '';
+          renderAnswerBox();
+        }
+      }
+
+      // ==========================================================================
+      // REWARDS & SETTINGS UI
+      // ==========================================================================
+      function updateStarUI() {
+        const displayStars = state.totalSolved > 0 && state.totalSolved % 5 === 0 ? 5 : (state.totalSolved % 5);
+        els.starCount.textContent = `${displayStars} / 5`;
+      }
+
+      function renderStickersModal() {
+        const unlockedCount = Math.floor(state.totalSolved / 5);
+        els.stickerGrid.innerHTML = '';
+        STICKERS.forEach((s, idx) => {
+          const slot = document.createElement('div');
+          slot.className = `sticker-slot ${idx < unlockedCount ? 'unlocked' : ''}`;
+          slot.innerHTML = `<div>${idx < unlockedCount ? s.emoji : '🔒'}</div>
+                            <div class="sticker-name">${idx < unlockedCount ? s.name : `${(idx + 1) * 5} solved`}</div>`;
+          els.stickerGrid.appendChild(slot);
+        });
+      }
+
+      // ==========================================================================
+      // LIGHTWEIGHT CONFETTI CELEBRATION
+      // ==========================================================================
+      const confettiCanvas = document.getElementById('confetti-canvas');
+      const confettiCtx = confettiCanvas.getContext('2d');
+      let confettiPieces = [];
+      let confettiAnimId = null;
+
+      function launchConfetti() {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+        const colors = ['#0d9488', '#f97316', '#eab308', '#10b981', '#8b5cf6', '#ec4899'];
+        confettiPieces = Array.from({ length: 65 }, () => ({
+          x: window.innerWidth / 2 + (Math.random() - 0.5) * 200,
+          y: window.innerHeight * 0.45,
+          vx: (Math.random() - 0.5) * 12,
+          vy: -Math.random() * 12 - 4,
+          size: Math.random() * 8 + 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 12
+        }));
+
+        if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+        animateConfetti();
+      }
+
+      function animateConfetti() {
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        let active = false;
+        confettiPieces.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.35; // gravity
+          p.rot += p.vrot;
+          if (p.y < confettiCanvas.height + 20) active = true;
+
+          confettiCtx.save();
+          confettiCtx.translate(p.x, p.y);
+          confettiCtx.rotate((p.rot * Math.PI) / 180);
+          confettiCtx.fillStyle = p.color;
+          confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          confettiCtx.restore();
+        });
+
+        if (active) {
+          confettiAnimId = requestAnimationFrame(animateConfetti);
+        } else {
+          confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        }
+      }
+
+      // ==========================================================================
+      // EVENT LISTENERS
+      // ==========================================================================
+      els.stageTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          els.stageTabs.forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          state.stage = parseInt(tab.dataset.stage, 10);
+          generateProblem();
+        });
+      });
+
+      els.keypad.addEventListener('click', (e) => {
+        const btn = e.target.closest('.key-btn');
+        if (!btn) return;
+        handleKeyInput(btn.dataset.key);
+      });
+
+      els.btnNext.addEventListener('click', generateProblem);
+      els.btnHop.addEventListener('click', performHop);
+      els.btnResetHops.addEventListener('click', resetHops);
+
+      els.btnShowHintNl.addEventListener('click', () => {
+        state.nlHintRevealed = true;
+        renderNumberLine();
+      });
+
+      // Modals
+      els.btnSettings.addEventListener('click', () => els.settingsModal.classList.add('open'));
+      els.closeSettings.addEventListener('click', () => els.settingsModal.classList.remove('open'));
+      els.settingsModal.addEventListener('click', (e) => {
+        if (e.target === els.settingsModal) els.settingsModal.classList.remove('open');
+      });
+
+      els.btnStickers.addEventListener('click', () => {
+        renderStickersModal();
+        els.stickersModal.classList.add('open');
+      });
+      els.closeStickers.addEventListener('click', () => els.stickersModal.classList.remove('open'));
+      els.stickersModal.addEventListener('click', (e) => {
+        if (e.target === els.stickersModal) els.stickersModal.classList.remove('open');
+      });
+
+      // Segmented Controls in Settings
+      document.querySelectorAll('.segmented').forEach((group) => {
+        const settingKey = group.dataset.setting;
+        group.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            group.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            settings[settingKey] = btn.dataset.val;
+            if (settingKey === 'range') {
+              generateProblem();
+            } else {
+              renderAll();
+            }
+          });
+        });
+      });
+
+      // Keyboard Support (0-9, Backspace, Enter, Spacebar to Hop)
+      document.addEventListener('keydown', (e) => {
+        if (els.settingsModal.classList.contains('open') || els.stickersModal.classList.contains('open')) {
+          if (e.key === 'Escape') {
+            els.settingsModal.classList.remove('open');
+            els.stickersModal.classList.remove('open');
+          }
+          return;
+        }
+
+        if (e.key >= '0' && e.key <= '9') {
+          handleKeyInput(e.key);
+        } else if (e.key === 'Backspace') {
+          handleKeyInput('back');
+        } else if (e.key === 'Enter') {
+          if (state.phase === 'done') {
+            generateProblem();
+          } else {
+            checkAnswer();
+          }
+        } else if (e.code === 'Space') {
+          e.preventDefault();
+          performHop();
+        }
+      });
+
+      // Initialize Game
+      window.onload = function () {
+        generateProblem();
+      };
+    })();
+  </script>
+</body>
+</html>

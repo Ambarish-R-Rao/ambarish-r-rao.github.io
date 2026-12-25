@@ -1,0 +1,3477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quadratic Zeros, AC-Method & Coefficient Verification Trainer</title>
+<style>
+  :root {
+    --bg: #FAF9F6;
+    --surface: #FFFFFF;
+    --text: #1E293B;
+    --text-muted: #475569;
+    --border: #CBD5E1;
+    --primary: #1D4ED8;
+    --primary-hover: #1E40AF;
+    --primary-soft: #EFF6FF;
+    --num1-bg: #DBEAFE;
+    --num1-text: #1E3A8A;
+    --num1-border: #93C5FD;
+    --num2-bg: #FEF3C7;
+    --num2-text: #78350F;
+    --num2-border: #FCD34D;
+    --sign-bg: #ECFDF5;
+    --sign-text: #065F46;
+    --sign-border: #6EE7B7;
+    --ans-bg: #F3E8FF;
+    --ans-text: #581C87;
+    --ans-border: #C4B5FD;
+    --danger-soft: #FFF1F2;
+    --danger-text: #881337;
+    --danger-border: #FECDD3;
+    --radius: 14px;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-math: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app-shell {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px 16px 52px 16px;
+  }
+
+  /* Header */
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .brand p {
+    margin: 2px 0 0 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .stats-pill-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Controls Strip */
+  .controls-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  button {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    min-height: 48px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  button:hover:not(:disabled) { background: #F1F5F9; }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  button.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #FFFFFF;
+  }
+
+  button.btn-primary:hover:not(:disabled) {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+  }
+
+  button.btn-sm {
+    min-height: 40px;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+  }
+
+  button.btn-toggle.active {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  /* Teacher Settings Drawer */
+  .settings-drawer {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    font-size: 0.92rem;
+  }
+
+  .settings-drawer h3 {
+    margin: 0 0 8px 0;
+    font-size: 1rem;
+  }
+
+  .variant-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 10px 0;
+  }
+
+  .variant-select {
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    font-weight: 700;
+    padding: 8px 10px;
+    min-height: 40px;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+    background: #FFFFFF;
+    color: var(--text);
+  }
+
+  /* Progress Rail */
+  .progress-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  /* Problem Banner */
+  .problem-banner {
+    background: var(--surface);
+    border: 2px solid var(--text);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+
+  .problem-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .problem-statement {
+    font-size: 1.38rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .variant-pill {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid #BFDBFE;
+  }
+
+  /* Color-Coded Tokens */
+  .tok {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-family: var(--font-math);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    border: 2px solid transparent;
+    line-height: 1.3;
+    vertical-align: middle;
+  }
+
+  .tok-a { background: var(--num1-bg); color: var(--num1-text); border-color: var(--num1-border); }
+  .tok-b { background: var(--num2-bg); color: var(--num2-text); border-color: var(--num2-border); }
+  .tok-sign { background: var(--sign-bg); color: var(--sign-text); border-color: var(--sign-border); }
+  .tok-ans { background: var(--ans-bg); color: var(--ans-text); border-color: var(--ans-border); }
+  .tok-op { background: #F1F5F9; color: #0F172A; border-color: #CBD5E1; }
+
+  /* Stacked Offline Fractions */
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 3px;
+    line-height: 1.15;
+    font-family: var(--font-math);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .frac-n {
+    padding: 0 5px 2px 5px;
+    border-bottom: 2px solid currentColor;
+    width: 100%;
+    text-align: center;
+  }
+
+  .frac-d {
+    padding: 2px 5px 0 5px;
+    text-align: center;
+  }
+
+  /* Audit Trail */
+  .audit-trail {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .audit-heading {
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin: 4px 0 2px 2px;
+  }
+
+  .completed-step {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-left: 5px solid #94A3B8;
+    border-radius: 10px;
+    padding: 9px 14px;
+    opacity: 0.9;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.93rem;
+  }
+
+  .completed-step-title { font-weight: 700; color: var(--text-muted); }
+
+  .completed-step-result {
+    font-family: var(--font-math);
+    font-weight: 800;
+    color: var(--text);
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 8px;
+  }
+
+  /* Active Step Card */
+  .step-card {
+    background: var(--surface);
+    border: 2px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    animation: gentleIn 0.2s ease;
+  }
+
+  @keyframes gentleIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .step-badge {
+    display: inline-block;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid #BFDBFE;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rule-chip {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #334155;
+    background: #F1F5F9;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .step-title {
+    margin: 4px 0 8px 0;
+    font-size: 1.32rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .what-we-do {
+    margin: 0 0 16px 0;
+    font-size: 1.03rem;
+    color: var(--text);
+    font-weight: 600;
+    background: #F8FAFC;
+    border-left: 4px solid var(--primary);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+  }
+
+  /* Math Stage */
+  .math-stage {
+    background: #F8FAFC;
+    border: 2px dashed #CBD5E1;
+    border-radius: 12px;
+    padding: 18px 14px;
+    margin-bottom: 16px;
+    text-align: center;
+    overflow-x: auto;
+  }
+
+  .math-big {
+    font-family: var(--font-math);
+    font-size: 1.32rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  .math-sub {
+    font-size: 0.96rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-top: 6px;
+  }
+
+  .sub-arrow {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    margin: 8px 0;
+    font-weight: 800;
+  }
+
+  .note-callout {
+    background: #FFFFFF;
+    border: 2px solid var(--sign-border);
+    border-radius: 12px;
+    padding: 12px 15px;
+    margin: 8px auto;
+    max-width: 600px;
+    text-align: left;
+  }
+
+  .note-tag {
+    display: inline-block;
+    background: var(--sign-bg);
+    color: var(--sign-text);
+    border: 1px solid var(--sign-border);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+
+  .note-text {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* Prime Ladder */
+  .prime-ladder {
+    display: inline-table;
+    border-collapse: collapse;
+    margin: 6px auto;
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    font-family: var(--font-math);
+    font-size: 1.2rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .prime-ladder td {
+    padding: 6px 16px;
+    border-bottom: 1px solid #E2E8F0;
+  }
+
+  .prime-ladder tr:last-child td { border-bottom: none; }
+
+  .prime-ladder .pl-div {
+    border-right: 3px solid var(--primary);
+    color: var(--primary);
+    background: var(--primary-soft);
+    text-align: right;
+  }
+
+  .prime-ladder .pl-num {
+    text-align: left;
+    color: var(--text);
+  }
+
+  /* Group Split Table & Verification Grid */
+  .stage-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 0.94rem;
+    margin-top: 8px;
+  }
+
+  .stage-table th, .stage-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stage-table th {
+    background: #F1F5F9;
+    color: var(--text-muted);
+    font-weight: 800;
+    font-size: 0.84rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .stage-table tr:last-child td { border-bottom: none; }
+
+  .stage-table tr.row-winner {
+    background: var(--sign-bg);
+    color: var(--sign-text);
+    font-weight: 800;
+  }
+
+  .verify-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 8px auto;
+    text-align: center;
+  }
+
+  .verify-col {
+    background: #FFFFFF;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 10px;
+  }
+
+  .verify-col-head {
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .verify-line {
+    font-family: var(--font-math);
+    font-size: 1.08rem;
+    font-weight: 800;
+    margin: 6px 0;
+    line-height: 1.5;
+  }
+
+  .boxed-answer {
+    display: inline-block;
+    border: 3px solid var(--text);
+    background: var(--ans-bg);
+    color: var(--ans-text);
+    font-family: var(--font-math);
+    font-size: 1.45rem;
+    font-weight: 900;
+    padding: 5px 16px;
+    border-radius: 8px;
+    margin: 2px 4px;
+    vertical-align: middle;
+  }
+
+  /* Active Recall Checkpoint */
+  .checkpoint-box {
+    background: #FFFBEB;
+    border: 2px solid #FCD34D;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+
+  .checkpoint-q {
+    font-weight: 800;
+    margin: 0 0 10px 0;
+    color: #78350F;
+    font-size: 1rem;
+  }
+
+  .choice-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .choice-btn {
+    flex: 1 1 180px;
+    background: #FFFFFF;
+    border: 2px solid #CBD5E1;
+    color: var(--text);
+    font-family: var(--font-math);
+    font-weight: 800;
+    font-size: 0.96rem;
+    text-align: center;
+    line-height: 1.35;
+  }
+
+  .choice-btn.correct {
+    background: var(--sign-bg);
+    border-color: #10B981;
+    color: var(--sign-text);
+  }
+
+  .choice-btn.wrong {
+    background: var(--danger-soft);
+    border-color: var(--danger-border);
+    color: var(--danger-text);
+  }
+
+  .input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .ans-input {
+    width: 170px;
+    min-height: 48px;
+    font-family: var(--font-math);
+    font-size: 1.2rem;
+    font-weight: 800;
+    padding: 8px 12px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    text-align: center;
+    background: #FFFFFF;
+    color: var(--text);
+  }
+
+  .ans-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #BFDBFE;
+  }
+
+  .feedback-msg {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .feedback-ok {
+    background: var(--sign-bg);
+    color: var(--sign-text);
+    border: 1px solid var(--sign-border);
+  }
+
+  .feedback-hint {
+    background: var(--danger-soft);
+    color: var(--danger-text);
+    border: 1px solid var(--danger-border);
+  }
+
+  /* Collapsible Why & Cumulative IBQ Hint Trail */
+  .helper-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .info-panel {
+    background: #F1F5F9;
+    border-left: 4px solid #64748B;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .hint-panel {
+    background: #FEF3C7;
+    border-left: 4px solid #D97706;
+    border-radius: 0 10px 10px 0;
+    padding: 12px 14px;
+    font-size: 0.95rem;
+    color: #78350F;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hint-item {
+    background: #FFFBEB;
+    border: 1px solid #FCD34D;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+
+  .hint-item.is-latest {
+    background: #FFFFFF;
+    border: 2px solid #D97706;
+  }
+
+  .hint-meta {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #B45309;
+    margin-bottom: 4px;
+  }
+
+  .hint-q {
+    font-weight: 800;
+    color: var(--text);
+    margin: 0 0 4px 0;
+  }
+
+  .hint-a {
+    margin: 0;
+    padding-left: 12px;
+    border-left: 3px solid #F59E0B;
+    color: #334155;
+    font-weight: 600;
+  }
+
+  /* Navigation Footer */
+  .nav-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .nav-footer button { min-width: 140px; }
+
+  /* Summary Card */
+  .summary-card {
+    background: var(--surface);
+    border: 2px solid #10B981;
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    text-align: center;
+    margin-top: 12px;
+    animation: gentleIn 0.25s ease;
+  }
+
+  .summary-card h2 {
+    margin: 0 0 6px 0;
+    color: #065F46;
+    font-size: 1.45rem;
+  }
+
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    text-align: left;
+    font-size: 0.94rem;
+  }
+
+  .summary-table th, .summary-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .summary-table th {
+    background: #F8FAFC;
+    color: var(--text-muted);
+    font-weight: 800;
+    width: 34%;
+  }
+
+  .summary-table td {
+    font-family: var(--font-math);
+    font-weight: 700;
+  }
+
+  .error-boundary-card {
+    background: var(--danger-soft);
+    border: 2px solid var(--danger-border);
+    border-radius: var(--radius);
+    padding: 18px;
+    color: var(--danger-text);
+  }
+
+  .hidden { display: none !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .app-shell { padding: 12px 10px 44px 10px; }
+    .step-card { padding: 14px; }
+    .problem-statement { font-size: 1.18rem; }
+    .math-big { font-size: 1.12rem; }
+    .verify-grid { grid-template-columns: 1fr; }
+    .nav-footer button { flex: 1 1 45%; min-width: 0; }
+    .choice-btn { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <header class="top-bar">
+    <div class="brand">
+      <h1>Quadratic Zeros &amp; AC-Method Trainer</h1>
+      <p>All quadratic variants. Zero-gap grouping &amp; verification. No timers.</p>
+    </div>
+    <div class="stats-pill-row">
+      <div class="stat-pill" id="stat-completed">Completed: 0</div>
+      <div class="stat-pill" id="stat-streak">Streak: 0</div>
+    </div>
+  </header>
+
+  <div class="controls-strip">
+    <div class="btn-group">
+      <button type="button" id="btn-mode-guided" class="btn-sm btn-toggle active">Guided Walkthrough</button>
+      <button type="button" id="btn-mode-practice" class="btn-sm btn-toggle">Active Recall</button>
+    </div>
+    <div class="btn-group">
+      <button type="button" id="btn-settings-toggle" class="btn-sm">Teacher Info</button>
+      <button type="button" id="btn-new-top" class="btn-sm btn-primary">New Numbers</button>
+    </div>
+  </div>
+
+  <div id="settings-drawer" class="settings-drawer hidden">
+    <h3>Active Problem Rules &amp; Variant Controls (Editable in CONFIG)</h3>
+    <p style="margin:0 0 8px 0;">
+      <strong>Scope:</strong> Factorable quadratics with composite <code>|ac|</code> (<code>4 &le; |ac| &le; 36</code>), distinct rational zeros, and <code>gcd(a, b, c) = 1</code>.<br>
+      <strong>All 6 Variants:</strong> Standard Polynomial, Shuffled LHS, Constant on RHS, Linear Term on RHS, Mixed Both Sides, Negative Leading <code>x&sup2;</code>.<br>
+      <strong>Architecture:</strong> 20 isolated OOP micro-step classes with dynamic step numbering, seeded shuffled choices, and cumulative Zero-Gap IBQ hints.
+    </p>
+    <div class="variant-row">
+      <label for="variant-select" style="font-weight:800;">Variant Mode:</label>
+      <select id="variant-select" class="variant-select">
+        <option value="random">All Variants (Random)</option>
+        <option value="standard_poly">1. Standard Polynomial (ax² + bx + c)</option>
+        <option value="shuffled_lhs">2. Shuffled Terms on Left Side</option>
+        <option value="rhs_const">3. Constant on Right Side (= −c)</option>
+        <option value="rhs_linear">4. x-Term on Right Side (= −bx)</option>
+        <option value="rhs_mixed">5. Mixed Terms on Both Sides</option>
+        <option value="neg_leading">6. Negative Leading x² Term</option>
+      </select>
+      <button type="button" id="btn-load-pdf" class="btn-sm">Load Classic (x² + 3x − 10)</button>
+    </div>
+  </div>
+
+  <div class="progress-card">
+    <div class="progress-meta">
+      <span id="progress-text">Step 1 of 20</span>
+      <span id="progress-pct">5%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <section class="problem-banner" id="problem-banner" aria-label="Current Problem" data-problem-id="">
+    <div class="problem-label">Your Question</div>
+    <div class="problem-statement" id="problem-statement">Loading...</div>
+    <div id="problem-variant-badge"></div>
+  </section>
+
+  <section id="audit-trail" class="audit-trail hidden" data-region="audit-trail" aria-label="Completed steps so far">
+    <div class="audit-heading">Solved So Far (Keep Checking Your Path)</div>
+    <div id="audit-list"></div>
+  </section>
+
+  <main id="active-step-area"></main>
+
+  <section id="summary-area" class="hidden" data-region="summary-card"></section>
+</div>
+
+<script>
+'use strict';
+
+/* =====================================================================
+ * STEP MANIFEST (1 Class = 1 Atomic Micro-Step | Keyed by stepKey)
+ * ---------------------------------------------------------------------
+ * 01 | read_problem         | Step_01_ReadProblem        | reads: params, derived.variantInfo
+ * 02 | move_to_one_side     | Step_02_MoveToOneSide      | reads: params, derived.movedTerms
+ * 03 | standard_order       | Step_03_StandardOrder      | reads: derived.a, derived.b, derived.c
+ * 04 | extract_a            | Step_04_ExtractA           | reads: derived.a
+ * 05 | extract_b            | Step_05_ExtractB           | reads: derived.b
+ * 06 | extract_c            | Step_06_ExtractC           | reads: derived.c
+ * 07 | compute_ac           | Step_07_ComputeAC          | reads: derived.a, derived.c, derived.ac
+ * 08 | ac_sign_rule         | Step_08_ACSignRule         | reads: derived.ac, derived.b
+ * 09 | prime_factorize      | Step_09_PrimeFactorize     | reads: derived.absAC, derived.primes, derived.ladder
+ * 10 | form_groups_split    | Step_10_FormGroupsSplit    | reads: derived.splits, derived.m, derived.n
+ * 11 | split_middle_term    | Step_11_SplitMiddleTerm    | reads: derived.a, derived.m, derived.n, derived.c
+ * 12 | factor_first_pair    | Step_12_FactorFirstPair    | reads: derived.p1, derived.p2, derived.q2, derived.a, derived.m
+ * 13 | factor_second_pair   | Step_13_FactorSecondPair   | reads: derived.q1, derived.p2, derived.q2, derived.n, derived.c
+ * 14 | common_binomial      | Step_14_CommonBinomial     | reads: derived.p1, derived.q1, derived.p2, derived.q2
+ * 15 | zero_product_split   | Step_15_ZeroProductSplit   | reads: derived.factor1, derived.factor2
+ * 16 | solve_alpha          | Step_16_SolveAlpha         | reads: derived.p1, derived.q1, derived.alpha
+ * 17 | solve_beta           | Step_17_SolveBeta          | reads: derived.p2, derived.q2, derived.beta
+ * 18 | verify_sum_relation  | Step_18_VerifySumRelation  | reads: derived.alpha, derived.beta, derived.a, derived.b, derived.sumFrac
+ * 19 | verify_prod_relation | Step_19_VerifyProdRelation | reads: derived.alpha, derived.beta, derived.a, derived.c, derived.prodFrac
+ * 20 | final_conclusion     | Step_20_FinalConclusion    | reads: derived.alpha, derived.beta, derived.sumFrac, derived.prodFrac
+ * ===================================================================== */
+
+/* ================= [MODULE: CONFIG] ================= */
+function deepFreeze(obj) {
+  if (obj && typeof obj === 'object' && !Object.isFrozen(obj)) {
+    Object.freeze(obj);
+    Object.keys(obj).forEach((k) => deepFreeze(obj[k]));
+  }
+  return obj;
+}
+
+const CONFIG = deepFreeze({
+  topic: 'Quadratic Zeros, AC-Method & Coefficient Verification',
+  pPool: [1, 1, 2, 3],
+  qMin: -6,
+  qMax: 6,
+  maxAbsB: 12,
+  maxAbsC: 15,
+  minAbsAC: 4,
+  maxAbsAC: 36,
+  requireCompositeAC: true,
+  variants: ['standard_poly', 'shuffled_lhs', 'rhs_const', 'rhs_linear', 'rhs_mixed', 'neg_leading'],
+  defaultMode: 'guided',
+  storageKey: 'offline_quad_ac_zeros_trainer_v1',
+  maxSampleAttempts: 600
+});
+
+/* ================= [MODULE: MathToolkit] ================= */
+const MathToolkit = Object.freeze({
+  gcd(a, b) {
+    let x = Math.abs(Math.trunc(a));
+    let y = Math.abs(Math.trunc(b));
+    while (y !== 0) {
+      const t = x % y;
+      x = y;
+      y = t;
+    }
+    return x || 1;
+  },
+
+  lcm(a, b) {
+    if (a === 0 || b === 0) return 0;
+    return Math.abs((a / this.gcd(a, b)) * b);
+  },
+
+  normZero(n) {
+    return Object.is(n, -0) ? 0 : n;
+  },
+
+  makeFrac(num, den = 1) {
+    if (den === 0) throw new Error('Zero denominator in makeFrac');
+    let n = Math.trunc(num);
+    let d = Math.trunc(den);
+    if (d < 0) { n = -n; d = -d; }
+    if (n === 0) return deepFreeze({ n: 0, d: 1 });
+    const g = this.gcd(n, d);
+    return deepFreeze({ n: this.normZero(n / g), d: d / g });
+  },
+
+  addFrac(f1, f2) {
+    return this.makeFrac(f1.n * f2.d + f2.n * f1.d, f1.d * f2.d);
+  },
+
+  mulFrac(f1, f2) {
+    return this.makeFrac(f1.n * f2.n, f1.d * f2.d);
+  },
+
+  negFrac(f) {
+    return this.makeFrac(-f.n, f.d);
+  },
+
+  eqFrac(f1, f2) {
+    return f1.n * f2.d === f2.n * f1.d;
+  },
+
+  fracPlain(f) {
+    if (f.d === 1) return String(f.n);
+    return `${f.n}/${f.d}`;
+  },
+
+  fracPlainBracket(f) {
+    const s = this.fracPlain(f);
+    return f.n < 0 ? `(${s})` : s;
+  },
+
+  parseRational(raw) {
+    const cleaned = String(raw || '').replace(/−/g, '-').replace(/\s+/g, '');
+    if (!cleaned) return null;
+    if (/^[+-]?\d+$/.test(cleaned)) {
+      const n = parseInt(cleaned, 10);
+      return { rawN: n, rawD: 1, reduced: this.makeFrac(n, 1), isReduced: true };
+    }
+    const m = /^([+-]?\d+)\/([+-]?\d+)$/.exec(cleaned);
+    if (!m) return null;
+    const rn = parseInt(m[1], 10);
+    const rd = parseInt(m[2], 10);
+    if (rd === 0) return { zeroDenom: true };
+    const red = this.makeFrac(rn, rd);
+    const isReduced = (rd > 0) && (this.gcd(Math.abs(rn), rd) === 1);
+    return { rawN: rn, rawD: rd, reduced: red, isReduced };
+  },
+
+  wrapIfNeg(n) {
+    return n < 0 ? `(${n})` : `${n}`;
+  },
+
+  signedStr(n) {
+    return n > 0 ? `+${n}` : `${n}`;
+  },
+
+  formatTerm(coeff, varPart, isFirst, explicitOne = false) {
+    if (coeff === 0) return '';
+    const abs = Math.abs(coeff);
+    const sign = isFirst ? (coeff < 0 ? '−' : '') : (coeff < 0 ? ' − ' : ' + ');
+    const num = (varPart && abs === 1 && !explicitOne) ? '' : String(abs);
+    return `${sign}${num}${varPart}`;
+  },
+
+  formatTermList(terms, explicitOne = false) {
+    if (!terms.length) return '0';
+    return terms.map((t, idx) => {
+      const vp = t.power === 2 ? 'x²' : (t.power === 1 ? 'x' : '');
+      return this.formatTerm(t.coeff, vp, idx === 0, explicitOne);
+    }).join('');
+  },
+
+  formatTermListHTML(terms, explicitOne = false) {
+    if (!terms.length) return '0';
+    return terms.map((t, idx) => {
+      const vp = t.power === 2 ? 'x<sup>2</sup>' : (t.power === 1 ? 'x' : '');
+      return this.formatTerm(t.coeff, vp, idx === 0, explicitOne);
+    }).join('');
+  },
+
+  formatLinearPlain(p, q) {
+    const t1 = this.formatTerm(p, 'x', true, false);
+    const t2 = this.formatTerm(q, '', false, false);
+    return `${t1}${t2}`;
+  },
+
+  primeFactorize(n) {
+    let rem = Math.abs(Math.trunc(n));
+    const primes = [];
+    const ladder = [];
+    let d = 2;
+    while (d * d <= rem) {
+      while (rem % d === 0) {
+        ladder.push({ div: d, cur: rem });
+        primes.push(d);
+        rem = rem / d;
+      }
+      d += (d === 2 ? 1 : 2);
+    }
+    if (rem > 1) {
+      ladder.push({ div: rem, cur: rem });
+      primes.push(rem);
+    }
+    ladder.push({ div: '', cur: 1 });
+    return { primes, ladder };
+  },
+
+  primeProductLabel(num) {
+    if (num === 1) return '1 (neutral backup)';
+    const { primes } = this.primeFactorize(num);
+    return primes.length === 1 ? `${primes[0]}` : `${primes.join(' × ')} = ${num}`;
+  },
+
+  buildGroupSplits(ac, b) {
+    const absAC = Math.abs(ac);
+    const splits = [];
+    for (let small = 1; small * small <= absAC; small++) {
+      if (absAC % small === 0) {
+        const big = absAC / small;
+        let g1, g2;
+        if (ac > 0) {
+          if (b > 0) { g1 = big; g2 = small; }
+          else { g1 = -big; g2 = -small; }
+        } else {
+          if (b > 0) { g1 = big; g2 = -small; }
+          else { g1 = -big; g2 = small; }
+        }
+        const sum = g1 + g2;
+        splits.push({
+          big,
+          small,
+          bigPrimes: this.primeProductLabel(big),
+          smallPrimes: this.primeProductLabel(small),
+          g1,
+          g2,
+          prod: g1 * g2,
+          sum,
+          isWinner: sum === b
+        });
+      }
+    }
+    return splits;
+  },
+
+  hashString(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  },
+
+  shuffleOptions(options, seedStr) {
+    const arr = options.map((o) => ({ ...o }));
+    let seed = this.hashString(seedStr);
+    const nextRand = () => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(nextRand() * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  },
+
+  buildVariantPresentation(a, b, c, variantKey) {
+    const std = [
+      { power: 2, coeff: a },
+      { power: 1, coeff: b },
+      { power: 0, coeff: c }
+    ];
+    let lhsTerms = std;
+    let rhsTerms = [];
+    let isEquation = true;
+    let label = 'Standard Equation';
+    let needsMove = false;
+    let needsSignFlipAll = false;
+    let needsReorder = false;
+
+    if (variantKey === 'standard_poly') {
+      isEquation = false;
+      lhsTerms = std;
+      rhsTerms = [];
+      label = 'Variant 1: Standard Polynomial';
+    } else if (variantKey === 'shuffled_lhs') {
+      lhsTerms = [{ power: 1, coeff: b }, { power: 0, coeff: c }, { power: 2, coeff: a }];
+      rhsTerms = [];
+      label = 'Variant 2: Shuffled Terms on LHS';
+      needsReorder = true;
+    } else if (variantKey === 'rhs_const') {
+      lhsTerms = [{ power: 2, coeff: a }, { power: 1, coeff: b }];
+      rhsTerms = [{ power: 0, coeff: -c }];
+      label = 'Variant 3: Constant on Right Side';
+      needsMove = true;
+    } else if (variantKey === 'rhs_linear') {
+      lhsTerms = [{ power: 2, coeff: a }, { power: 0, coeff: c }];
+      rhsTerms = [{ power: 1, coeff: -b }];
+      label = 'Variant 4: x-Term on Right Side';
+      needsMove = true;
+      needsReorder = true;
+    } else if (variantKey === 'rhs_mixed') {
+      lhsTerms = [{ power: 1, coeff: b }];
+      rhsTerms = [{ power: 2, coeff: -a }, { power: 0, coeff: -c }];
+      label = 'Variant 5: Terms Split Across Both Sides';
+      needsMove = true;
+      needsReorder = true;
+    } else if (variantKey === 'neg_leading') {
+      lhsTerms = [{ power: 2, coeff: -a }, { power: 1, coeff: -b }, { power: 0, coeff: -c }];
+      rhsTerms = [];
+      label = 'Variant 6: Negative Leading x² Term';
+      needsSignFlipAll = true;
+    }
+
+    const movedTerms = rhsTerms.length > 0
+      ? [...lhsTerms, ...rhsTerms.map((t) => ({ power: t.power, coeff: -t.coeff }))]
+      : (needsSignFlipAll ? lhsTerms.map((t) => ({ power: t.power, coeff: -t.coeff })) : [...lhsTerms]);
+
+    const promptPlain = isEquation
+      ? `${this.formatTermList(lhsTerms)} = ${this.formatTermList(rhsTerms)}`
+      : this.formatTermList(lhsTerms);
+
+    const promptHTML = isEquation
+      ? `${this.formatTermListHTML(lhsTerms)} = ${this.formatTermListHTML(rhsTerms)}`
+      : this.formatTermListHTML(lhsTerms);
+
+    return {
+      variantKey,
+      label,
+      isEquation,
+      lhsTerms,
+      rhsTerms,
+      movedTerms,
+      needsMove,
+      needsSignFlipAll,
+      needsReorder,
+      promptPlain,
+      promptHTML
+    };
+  },
+
+  generateProblem(forcedVariant = 'random', forcedClassic = false) {
+    if (forcedClassic) {
+      return { p1: 1, q1: -2, p2: 1, q2: 5, variantKey: 'standard_poly' };
+    }
+    const qPool = [];
+    for (let q = CONFIG.qMin; q <= CONFIG.qMax; q++) {
+      if (q !== 0) qPool.push(q);
+    }
+    const vList = CONFIG.variants;
+    const chosenVariant = (forcedVariant && forcedVariant !== 'random' && vList.includes(forcedVariant))
+      ? forcedVariant
+      : vList[Math.floor(Math.random() * vList.length)];
+
+    for (let attempt = 0; attempt < CONFIG.maxSampleAttempts; attempt++) {
+      const p1 = CONFIG.pPool[Math.floor(Math.random() * CONFIG.pPool.length)];
+      const p2 = CONFIG.pPool[Math.floor(Math.random() * CONFIG.pPool.length)];
+      const q1 = qPool[Math.floor(Math.random() * qPool.length)];
+      const q2 = qPool[Math.floor(Math.random() * qPool.length)];
+
+      if (this.gcd(p1, Math.abs(q1)) !== 1) continue;
+      if (this.gcd(p2, Math.abs(q2)) !== 1) continue;
+      if (p1 * q2 === p2 * q1) continue; // distinct roots & distinct split terms
+
+      const a = p1 * p2;
+      const m = p1 * q2;
+      const n = p2 * q1;
+      const b = m + n;
+      const c = q1 * q2;
+      const ac = a * c;
+      const absAC = Math.abs(ac);
+
+      if (b === 0 || c === 0) continue;
+      if (Math.abs(b) > CONFIG.maxAbsB || Math.abs(c) > CONFIG.maxAbsC) continue;
+      if (absAC < CONFIG.minAbsAC || absAC > CONFIG.maxAbsAC) continue;
+      if (Math.abs(m) === Math.abs(n)) continue; // keep bigger vs smaller unambiguous
+
+      const { primes } = this.primeFactorize(absAC);
+      if (CONFIG.requireCompositeAC && primes.length < 2) continue;
+
+      return { p1, q1, p2, q2, variantKey: chosenVariant };
+    }
+    return { p1: 1, q1: -2, p2: 1, q2: 5, variantKey: chosenVariant };
+  }
+});
+
+/* ================= [MODULE: ProblemContext] ================= */
+function createProblemContext(params, registry) {
+  const { p1, q1, p2, q2, variantKey } = params;
+  const a = p1 * p2;
+  const m = p1 * q2;
+  const n = p2 * q1;
+  const b = m + n;
+  const c = q1 * q2;
+  const ac = a * c;
+  const absAC = Math.abs(ac);
+
+  const { primes, ladder } = MathToolkit.primeFactorize(absAC);
+  const splits = MathToolkit.buildGroupSplits(ac, b);
+  const variant = MathToolkit.buildVariantPresentation(a, b, c, variantKey);
+
+  const alpha = MathToolkit.makeFrac(-q1, p1);
+  const beta = MathToolkit.makeFrac(-q2, p2);
+  const sumFrac = MathToolkit.addFrac(alpha, beta);
+  const prodFrac = MathToolkit.mulFrac(alpha, beta);
+  const negBOverA = MathToolkit.makeFrac(-b, a);
+  const cOverA = MathToolkit.makeFrac(c, a);
+
+  const factor1 = MathToolkit.formatLinearPlain(p1, q1);
+  const factor2 = MathToolkit.formatLinearPlain(p2, q2);
+  const stdTerms = [
+    { power: 2, coeff: a },
+    { power: 1, coeff: b },
+    { power: 0, coeff: c }
+  ];
+  const stdPlain = MathToolkit.formatTermList(stdTerms, false);
+  const stdHTML = MathToolkit.formatTermListHTML(stdTerms, false);
+  const stdExplicitHTML = MathToolkit.formatTermListHTML(stdTerms, true);
+
+  const g1Plain = p1 === 1 ? 'x' : `${p1}x`;
+  const g2Plain = q1 > 0 ? `+${q1}` : `−${Math.abs(q1)}`;
+
+  const invariants = {
+    validLeading: a > 0,
+    nonZeroMiddle: b !== 0,
+    nonZeroConst: c !== 0,
+    splitMatchesB: m + n === b,
+    splitMatchesAC: m * n === ac,
+    sumVerified: MathToolkit.eqFrac(sumFrac, negBOverA),
+    prodVerified: MathToolkit.eqFrac(prodFrac, cOverA),
+    hasWinningSplit: splits.some((s) => s.isWinner)
+  };
+
+  const problemId = `p1=${p1}|q1=${q1}|p2=${p2}|q2=${q2}|v=${variantKey}`;
+
+  return deepFreeze({
+    problemId,
+    params: { p1, q1, p2, q2, variantKey },
+    derived: {
+      a, b, c, m, n, ac, absAC,
+      p1, q1, p2, q2,
+      primes, ladder, splits, variant,
+      stdPlain, stdHTML, stdExplicitHTML,
+      factor1, factor2, g1Plain, g2Plain,
+      alpha, beta, sumFrac, prodFrac, negBOverA, cOverA
+    },
+    invariants,
+    getDisplayNumber: (stepKey) => registry.getDisplayNumber(stepKey)
+  });
+}
+
+/* ================= [MODULE: MathNotationRenderer] ================= */
+const MathNotationRenderer = Object.freeze({
+  tok(cls, html) {
+    return `<span class="tok tok-${cls}">${html}</span>`;
+  },
+
+  fracHTML(f, wrapNeg = false) {
+    let inner;
+    if (f.d === 1) {
+      inner = `${f.n < 0 ? '−' : ''}${Math.abs(f.n)}`;
+    } else {
+      const sign = f.n < 0 ? '−' : '';
+      inner = `${sign}<span class="frac"><span class="frac-n">${Math.abs(f.n)}</span><span class="frac-d">${f.d}</span></span>`;
+    }
+    return (wrapNeg && f.n < 0) ? `(${inner})` : inner;
+  },
+
+  rawFracHTML(num, den) {
+    return `<span class="frac"><span class="frac-n">${num}</span><span class="frac-d">${den}</span></span>`;
+  },
+
+  primeLadderHTML(ladder) {
+    const rows = ladder.map((r) => `
+      <tr>
+        <td class="pl-div">${r.div}</td>
+        <td class="pl-num">${r.cur}</td>
+      </tr>
+    `).join('');
+    return `<table class="prime-ladder" aria-label="Prime factorization ladder">${rows}</table>`;
+  },
+
+  splitsTableHTML(splits, targetB, hideWinner = false) {
+    const rows = splits.map((s) => {
+      const winCls = (!hideWinner && s.isWinner) ? 'row-winner' : '';
+      const sumSign = s.sum > 0 ? `+${s.sum}` : `${s.sum}`;
+      const status = hideWinner
+        ? (s.isWinner ? 'Check!' : 'Check!')
+        : (s.isWinner ? `✓ Matches b = ${targetB}` : `≠ ${targetB}`);
+      return `
+        <tr class="${winCls}">
+          <td>${s.bigPrimes}</td>
+          <td>${s.smallPrimes}</td>
+          <td><strong>${MathToolkit.signedStr(s.g1)}</strong> and <strong>${MathToolkit.signedStr(s.g2)}</strong></td>
+          <td>${MathToolkit.signedStr(s.g1)} + (${MathToolkit.signedStr(s.g2)}) = <strong>${sumSign}</strong></td>
+          <td>${status}</td>
+        </tr>
+      `;
+    }).join('');
+    return `
+      <table class="stage-table" aria-label="AC-method factor group combinations">
+        <thead>
+          <tr>
+            <th>Group 1 (Primes &rarr; Product)</th>
+            <th>Group 2 (Primes &rarr; Product)</th>
+            <th>Signed Groups</th>
+            <th>Sum of Groups</th>
+            <th>Target b = ${targetB}</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    `;
+  },
+
+  boxed(html) {
+    return `<span class="boxed-answer">${html}</span>`;
+  }
+});
+
+/* ================= [MODULE: CheckpointValidator] ================= */
+const CheckpointValidator = Object.freeze({
+  evaluate(cp, rawInput) {
+    if (cp.type === 'choice') {
+      const val = String(rawInput);
+      if (val === String(cp.correctValue)) {
+        return { ok: true, normalizedInput: val, feedbackCode: 'OK', feedbackMessage: cp.successMessage || 'Correct! Every piece fits cleanly. Click Next Step when ready.' };
+      }
+      const msg = (cp.misconceptions && cp.misconceptions[val]) || 'Not quite yet. Look closely at the active step above, or open a Hint for a step-by-step clue.';
+      return { ok: false, normalizedInput: val, feedbackCode: 'WRONG_CHOICE', feedbackMessage: msg };
+    }
+
+    if (cp.type === 'integer') {
+      const cleaned = String(rawInput || '').replace(/−/g, '-').trim();
+      if (!/^[+-]?\d+$/.test(cleaned)) {
+        return { ok: false, normalizedInput: cleaned, feedbackCode: 'MALFORMED', feedbackMessage: 'Please type a whole number (use a minus sign like -5 if it is negative).' };
+      }
+      const numVal = MathToolkit.normZero(parseInt(cleaned, 10));
+      if (numVal === cp.correctValue) {
+        return { ok: true, normalizedInput: String(numVal), feedbackCode: 'OK', feedbackMessage: cp.successMessage || `Spot on! ${numVal} is right. Click Next Step to continue.` };
+      }
+      const msg = (cp.misconceptions && cp.misconceptions[String(numVal)]) || 'Good try! Double-check the sign and arithmetic in the box above, or click Need a Hint.';
+      return { ok: false, normalizedInput: String(numVal), feedbackCode: 'WRONG_INT', feedbackMessage: msg };
+    }
+
+    if (cp.type === 'rational') {
+      const parsed = MathToolkit.parseRational(rawInput);
+      if (!parsed) {
+        return { ok: false, normalizedInput: String(rawInput), feedbackCode: 'MALFORMED', feedbackMessage: 'Type a whole number (like -5) or a fraction (like 3/2 or -1/3).' };
+      }
+      if (parsed.zeroDenom) {
+        return { ok: false, normalizedInput: String(rawInput), feedbackCode: 'ZERO_DENOM', feedbackMessage: 'The bottom number (denominator) cannot be 0.' };
+      }
+      const target = cp.correctFrac;
+      if (MathToolkit.eqFrac(parsed.reduced, target)) {
+        if (!parsed.isReduced) {
+          return {
+            ok: false,
+            normalizedInput: `${parsed.rawN}/${parsed.rawD}`,
+            feedbackCode: 'UNREDUCED',
+            feedbackMessage: `Your value is right! Now simplify ${parsed.rawN}/${parsed.rawD} to lowest terms (${MathToolkit.fracPlain(target)}).`
+          };
+        }
+        return { ok: true, normalizedInput: MathToolkit.fracPlain(target), feedbackCode: 'OK', feedbackMessage: cp.successMessage || `Spot on! ${MathToolkit.fracPlain(target)} is exact. Click Next Step to continue.` };
+      }
+      const key = MathToolkit.fracPlain(parsed.reduced);
+      const msg = (cp.misconceptions && cp.misconceptions[key]) || 'Not quite yet. Check the sign and fraction division above, or click Need a Hint.';
+      return { ok: false, normalizedInput: key, feedbackCode: 'WRONG_RAT', feedbackMessage: msg };
+    }
+
+    return { ok: false, normalizedInput: '', feedbackCode: 'UNKNOWN', feedbackMessage: 'Unable to check this input.' };
+  }
+});
+
+/* ================= [MODULE: BaseMathStep] ================= */
+class BaseMathStep {
+  constructor({ stepKey, version = '1.0.0', ruleName, title, readOnlyDependencies = [] }) {
+    this.stepKey = stepKey;
+    this.version = version;
+    this.ruleName = ruleName;
+    this.title = title;
+    this.readOnlyDependencies = Object.freeze([...readOnlyDependencies]);
+  }
+
+  buildWhatWeDo(ctx) { throw new Error(`${this.stepKey}: buildWhatWeDo not implemented`); }
+  buildVisualHTML(ctx, ui) { throw new Error(`${this.stepKey}: buildVisualHTML not implemented`); }
+  buildSummaryResult(ctx) { throw new Error(`${this.stepKey}: buildSummaryResult not implemented`); }
+  buildWhyItWorks(ctx) { throw new Error(`${this.stepKey}: buildWhyItWorks not implemented`); }
+  buildCheckpoint(ctx) { throw new Error(`${this.stepKey}: buildCheckpoint not implemented`); }
+  buildHints(ctx) { throw new Error(`${this.stepKey}: buildHints not implemented`); }
+
+  evaluate(rawInput, ctx) {
+    const cp = this.buildCheckpoint(ctx);
+    return CheckpointValidator.evaluate(cp, rawInput);
+  }
+
+  buildViewModel(ctx, ui) {
+    const checkpoint = this.buildCheckpoint(ctx);
+    const hints = this.buildHints(ctx);
+    if (checkpoint.type === 'choice' && Array.isArray(checkpoint.options)) {
+      checkpoint.options = MathToolkit.shuffleOptions(checkpoint.options, `${ctx.problemId}::${this.stepKey}`);
+    }
+    checkpoint.hints = hints;
+
+    const vm = {
+      stepKey: this.stepKey,
+      version: this.version,
+      ruleName: this.ruleName,
+      title: this.title,
+      whatWeDo: this.buildWhatWeDo(ctx),
+      visualHTML: this.buildVisualHTML(ctx, ui),
+      summaryResult: this.buildSummaryResult(ctx),
+      whyItWorks: this.buildWhyItWorks(ctx),
+      checkpoint
+    };
+    this.assertValidContract(vm);
+    return vm;
+  }
+
+  assertValidContract(vm) {
+    if (!vm.stepKey || !vm.title || !vm.whatWeDo || !vm.visualHTML) {
+      throw new Error(`Contract breach in ${this.stepKey}: missing required field.`);
+    }
+    if (!vm.checkpoint || !Array.isArray(vm.checkpoint.hints) || vm.checkpoint.hints.length < 3) {
+      throw new Error(`Contract breach in ${this.stepKey}: hints must contain at least 3 IBQ items.`);
+    }
+    vm.checkpoint.hints.forEach((h, i) => {
+      if (!h.tag || !h.q || !h.a) {
+        throw new Error(`Contract breach in ${this.stepKey}: hint #${i + 1} missing tag/q/a.`);
+      }
+    });
+    if (vm.checkpoint.type === 'choice') {
+      const vals = new Set(vm.checkpoint.options.map((o) => String(o.value)));
+      if (vals.size !== vm.checkpoint.options.length) {
+        throw new Error(`Contract breach in ${this.stepKey}: duplicate choice option values.`);
+      }
+    }
+  }
+}
+
+/* ================= [MODULE: Isolated Step Classes (01–20)] ================= */
+
+class Step_01_ReadProblem extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'read_problem',
+      ruleName: 'Understanding Zeros & Quadratic Form',
+      title: 'Read the Quadratic & Know What "Zero" Means',
+      readOnlyDependencies: ['variant']
+    });
+  }
+  buildWhatWeDo(ctx) {
+    const v = ctx.derived.variant;
+    return v.isEquation
+      ? 'Spot all three terms in this quadratic equation and notice how they are arranged.'
+      : 'Read the quadratic polynomial and remember that a "zero" makes its value equal to 0.';
+  }
+  buildVisualHTML(ctx, ui) {
+    const v = ctx.derived.variant;
+    return `
+      <div class="math-big">${v.promptHTML}</div>
+      <div class="sub-arrow">↓ &nbsp; Goal: Find the values of x (called <strong>zeros / roots</strong>) &nbsp; ↓</div>
+      <div class="note-callout">
+        <span class="note-tag">${v.label}</span>
+        <p class="note-text">
+          A <strong>zero (or root)</strong> of a quadratic is a number you plug in for <code>x</code> that makes the whole quadratic equal <strong>0</strong>.
+          Before factoring, we must always tidy the quadratic into standard order: ${ui.tok('a', 'ax²')} + ${ui.tok('b', 'bx')} + ${ui.tok('sign', 'c')} = 0.
+        </p>
+      </div>
+    `;
+  }
+  buildSummaryResult(ctx) {
+    return `${ctx.derived.variant.promptPlain} (${ctx.derived.variant.label.replace(/^Variant \d+: /, '')})`;
+  }
+  buildWhyItWorks() {
+    return 'A quadratic always has an x² term (highest power 2), so it can have up to 2 zeros (named α and β). Setting it equal to 0 lets us unlock those exact x-values.';
+  }
+  buildCheckpoint(ctx) {
+    const v = ctx.derived.variant;
+    const target = v.needsMove ? 'has_rhs' : (v.needsSignFlipAll ? 'neg_lead' : (v.needsReorder ? 'shuffled' : 'ready_poly'));
+    return {
+      type: 'choice',
+      question: 'Look closely at our starting quadratic above. What tidy-up job do we notice first?',
+      options: [
+        { label: 'It is a standard polynomial — we just set it equal to 0', value: 'ready_poly' },
+        { label: 'All terms are on the left (= 0), but their order is shuffled', value: 'shuffled' },
+        { label: 'Some term sits on the right side of "=", so we must move it across', value: 'has_rhs' },
+        { label: 'The x² term is negative, so we should flip all signs to make x² positive', value: 'neg_lead' }
+      ],
+      correctValue: target,
+      misconceptions: {
+        ready_poly: v.isEquation ? 'Look closely! This question already has an "=" sign and is not in plain standard polynomial order yet.' : '',
+        shuffled: v.needsMove ? 'Look past the "=" sign! There is a non-zero term sitting on the right side that must cross over first.' : 'Check the order and signs carefully: look at where x², x, and the plain number sit.',
+        has_rhs: !v.needsMove ? 'Check the right side of the expression: there are no non-zero terms sitting on the right side to move.' : '',
+        neg_lead: !v.needsSignFlipAll ? 'Check the sign in front of x²: is x² negative on the left side? No, it is positive (or waiting on the right side).' : ''
+      }
+    };
+  }
+  buildHints(ctx) {
+    const v = ctx.derived.variant;
+    const h = [
+      { tag: 'Spot the Format', q: 'Does our starting question have an equals sign (=) with a non-zero term on the right side?', a: v.needsMove ? `Yes! On the right side of "=" sits ${MathToolkit.formatTermList(v.rhsTerms)}.` : 'No — there is no non-zero term sitting on the right side.' },
+      { tag: 'Check the x² Term', q: 'Where is the x² term, and what sign sits directly in front of it?', a: v.needsSignFlipAll ? `The x² term is on the left with a minus sign (−${ctx.derived.a}x²).` : (v.needsReorder && !v.needsMove ? 'The x² term is positive, but it is NOT sitting in the first spot yet.' : (v.needsMove ? 'We need all terms on the left side so the right side becomes 0.' : 'The x² term is positive and already sits first in a standard polynomial.')) },
+      { tag: 'Match the Job', q: 'Which choice matches the exact starting layout we just inspected?', a: v.needsMove ? 'Some term sits on the right side of "=", so we must move it across.' : (v.needsSignFlipAll ? 'The x² term is negative, so we should flip all signs to make x² positive.' : (v.needsReorder ? 'All terms are on the left (= 0), but their order is shuffled.' : 'It is a standard polynomial — we just set it equal to 0.')) }
+    ];
+    return h;
+  }
+}
+
+class Step_02_MoveToOneSide extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'move_to_one_side',
+      ruleName: 'Zero on RHS & Positive x² Rule',
+      title: 'Gather All Terms on One Side (= 0)',
+      readOnlyDependencies: ['variant']
+    });
+  }
+  buildWhatWeDo(ctx) {
+    const v = ctx.derived.variant;
+    if (v.needsMove) return 'Move every term from the right side across "=" to the left, flipping each moved term\'s sign.';
+    if (v.needsSignFlipAll) return 'Multiply every term by (−1) so the leading x² term becomes positive.';
+    if (!v.isEquation) return 'Set the polynomial equal to 0 so we can solve for its zeros.';
+    return 'Confirm every term is already on the left with 0 on the right — no signs flip here.';
+  }
+  buildVisualHTML(ctx, ui) {
+    const v = ctx.derived.variant;
+    const afterHTML = `${MathToolkit.formatTermListHTML(v.movedTerms)} = 0`;
+    let explanation = '';
+    if (v.needsMove) {
+      const flips = v.rhsTerms.map((t) => {
+        const vp = t.power === 2 ? 'x²' : (t.power === 1 ? 'x' : '');
+        const fromStr = MathToolkit.formatTerm(t.coeff, vp, true);
+        const toStr = MathToolkit.formatTerm(-t.coeff, vp, false).trim();
+        return `${ui.tok('b', fromStr)} crosses "=" &rarr; ${ui.tok('sign', toStr)}`;
+      }).join('<br>');
+      explanation = `
+        <div class="sub-arrow">↓ &nbsp; Crossing the "=" bridge flips + to − and − to + &nbsp; ↓</div>
+        <div class="math-sub" style="margin-bottom:8px;">${flips}</div>
+      `;
+    } else if (v.needsSignFlipAll) {
+      explanation = `
+        <div class="sub-arrow">↓ &nbsp; Multiply every term by (−1) so x² becomes positive &nbsp; ↓</div>
+        <div class="math-sub" style="margin-bottom:8px;">Every + turns into −, and every − turns into +, while 0 × (−1) stays 0.</div>
+      `;
+    } else if (!v.isEquation) {
+      explanation = `<div class="sub-arrow">↓ &nbsp; To find zeros, set polynomial = 0 &nbsp; ↓</div>`;
+    } else {
+      explanation = `<div class="sub-arrow">↓ &nbsp; Right side is already 0, so every term keeps its current sign &nbsp; ↓</div>`;
+    }
+    return `
+      <div class="math-big">${v.promptHTML}</div>
+      ${explanation}
+      <div class="math-big">${ui.tok('ans', afterHTML)}</div>
+    `;
+  }
+  buildSummaryResult(ctx) {
+    return `${MathToolkit.formatTermList(ctx.derived.variant.movedTerms)} = 0`;
+  }
+  buildWhyItWorks(ctx) {
+    const v = ctx.derived.variant;
+    if (v.needsMove) return 'Moving a term across "=" is really adding or subtracting the exact same amount on both sides, which makes it vanish from the right and appear with the opposite sign on the left.';
+    if (v.needsSignFlipAll) return 'Multiplying both sides of an equation equal to 0 by (−1) keeps the exact same zeros, while making a positive so factoring stays clean and mistake-free.';
+    return 'We can only use the Zero Product Property later when the right-hand side is 0.';
+  }
+  buildCheckpoint(ctx) {
+    const v = ctx.derived.variant;
+    const correctEq = `${MathToolkit.formatTermList(v.movedTerms)} = 0`;
+    let opts = [];
+    let misc = {};
+    if (v.needsMove) {
+      const noFlipTerms = [...v.lhsTerms, ...v.rhsTerms];
+      const flipLhsWrong = [...v.lhsTerms.map((t) => ({ ...t, coeff: -t.coeff })), ...v.rhsTerms];
+      opts = [
+        { label: correctEq, value: 'ok' },
+        { label: `${MathToolkit.formatTermList(noFlipTerms)} = 0`, value: 'forgot_flip' },
+        { label: `${MathToolkit.formatTermList(flipLhsWrong)} = 0`, value: 'flipped_wrong' }
+      ];
+      misc = {
+        forgot_flip: 'Careful! When a term crosses the "=" bridge from the right side to the left side, its sign MUST flip (+ becomes −, and − becomes +).',
+        flipped_wrong: 'Terms that stayed on the left side keep their original signs! Only terms crossing from the right side flip signs.'
+      };
+    } else if (v.needsSignFlipAll) {
+      const onlyFirst = [{ power: 2, coeff: ctx.derived.a }, { power: 1, coeff: -ctx.derived.b }, { power: 0, coeff: -ctx.derived.c }];
+      const keepAll = v.lhsTerms;
+      opts = [
+        { label: correctEq, value: 'ok' },
+        { label: `${MathToolkit.formatTermList(onlyFirst)} = 0`, value: 'only_first' },
+        { label: `${MathToolkit.formatTermList(keepAll)} = 0`, value: 'no_change' }
+      ];
+      misc = {
+        only_first: 'When multiplying by (−1), EVERY term must flip its sign—not just the x² term!',
+        no_change: 'Here x² is still negative. Flip the sign of all three terms so the x² term becomes positive.'
+      };
+    } else {
+      const flipAll = v.movedTerms.map((t) => ({ ...t, coeff: -t.coeff }));
+      const setOne = `${MathToolkit.formatTermList(v.movedTerms)} = 1`;
+      opts = [
+        { label: correctEq, value: 'ok' },
+        { label: setOne, value: 'eq_one' },
+        { label: `${MathToolkit.formatTermList(flipAll)} = 0`, value: 'unneeded_flip' }
+      ];
+      misc = {
+        eq_one: 'A "zero" makes the quadratic equal 0—never 1!',
+        unneeded_flip: 'The x² term is already positive and on the left, so we do not flip the signs.'
+      };
+    }
+    return {
+      type: 'choice',
+      question: 'Which equation correctly gathers all terms on the left side with a positive x² term and 0 on the right?',
+      options: opts,
+      correctValue: 'ok',
+      misconceptions: misc
+    };
+  }
+  buildHints(ctx) {
+    const v = ctx.derived.variant;
+    const correctEq = `${MathToolkit.formatTermList(v.movedTerms)} = 0`;
+    if (v.needsMove) {
+      const firstRhs = v.rhsTerms[0];
+      const vp = firstRhs.power === 2 ? 'x²' : (firstRhs.power === 1 ? 'x' : '');
+      const orig = MathToolkit.formatTerm(firstRhs.coeff, vp, true);
+      const flipped = MathToolkit.formatTerm(-firstRhs.coeff, vp, false).trim();
+      return [
+        { tag: 'Spot the RHS', q: 'Which term(s) are currently sitting on the right side of "="?', a: `${MathToolkit.formatTermList(v.rhsTerms)} is on the right side.` },
+        { tag: 'Sign-Flip Bridge', q: `When ${orig} crosses "=" to the left side, what happens to its sign?`, a: `Its sign flips, turning it into ${flipped}.` },
+        { tag: 'Keep LHS Safe', q: 'Do the terms that were ALREADY on the left side change signs?', a: `No! ${MathToolkit.formatTermList(v.lhsTerms)} stays exactly the same.` },
+        { tag: 'Combine on Left', q: 'Putting the untouched left terms together with the flipped right term(s) gives what equation?', a: `The equation becomes ${correctEq}.` }
+      ];
+    }
+    if (v.needsSignFlipAll) {
+      return [
+        { tag: 'Spot the Problem', q: `Why do we adjust ${v.promptPlain}?`, a: `Because the x² term is negative (−${ctx.derived.a}x²), and factoring is cleanest when x² is positive.` },
+        { tag: 'Apply (−1) to All', q: 'When we multiply the whole equation by (−1), how many terms change sign?', a: 'All three terms on the left flip their signs (+ becomes −, and − becomes +).' },
+        { tag: 'Check Result', q: 'After flipping every term\'s sign, what equation do we get?', a: `We get ${correctEq}.` }
+      ];
+    }
+    return [
+      { tag: 'Check Right Side', q: 'To find the zeros of a quadratic, what number must sit alone on the right side of "="?', a: 'Zero (0), because zeros are the x-values that make the quadratic equal 0.' },
+      { tag: 'Check Left Signs', q: 'Did any term cross the "=" bridge or have a negative x²?', a: 'No! Every term stays with its original sign.' },
+      { tag: 'Write Equation', q: 'So what is our equation with 0 on the right?', a: `It is ${correctEq}.` }
+    ];
+  }
+}
+
+class Step_03_StandardOrder extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'standard_order',
+      ruleName: 'Descending Power Order (ax² + bx + c = 0)',
+      title: 'Arrange in Standard Order & Reveal Hidden 1s',
+      readOnlyDependencies: ['a', 'b', 'c', 'variant', 'stdHTML', 'stdExplicitHTML', 'stdPlain']
+    });
+  }
+  buildWhatWeDo(ctx) {
+    return 'Line up the x²-term first, the x-term second, and the plain number last—keeping each term\'s sign attached.';
+  }
+  buildVisualHTML(ctx, ui) {
+    const { a, b, c, variant, stdHTML, stdExplicitHTML } = ctx.derived;
+    const beforeHTML = `${MathToolkit.formatTermListHTML(variant.movedTerms)} = 0`;
+    const hiddenOneNote = (a === 1 || Math.abs(b) === 1)
+      ? `<div class="math-sub">Hidden-1 Spotlight: <strong>x²</strong> means <strong>1x²</strong>, and <strong>±x</strong> means <strong>±1x</strong> &rarr; <code>${stdExplicitHTML} = 0</code></div>`
+      : `<div class="math-sub">All three numbers are already visible in front of their spots!</div>`;
+    return `
+      <div class="math-big">${beforeHTML}</div>
+      <div class="sub-arrow">↓ &nbsp; Sort by power of x: x² first, x second, plain number last &nbsp; ↓</div>
+      <div class="math-big">
+        ${ui.tok('a', MathToolkit.formatTerm(a, 'x<sup>2</sup>', true, true))}
+        ${ui.tok('b', MathToolkit.formatTerm(b, 'x', false, true).trim())}
+        ${ui.tok('sign', MathToolkit.formatTerm(c, '', false, false).trim())}
+        = 0
+      </div>
+      ${hiddenOneNote}
+    `;
+  }
+  buildSummaryResult(ctx) {
+    return `${ctx.derived.stdPlain} = 0`;
+  }
+  buildWhyItWorks() {
+    return 'A term\'s sign is like a backpack worn on its LEFT side. When you reorder terms on the SAME side of "=", each term carries its own backpack with it without flipping signs.';
+  }
+  buildCheckpoint(ctx) {
+    const { a, b, c, stdPlain } = ctx.derived;
+    const swappedBC = MathToolkit.formatTermList([{ power: 2, coeff: a }, { power: 0, coeff: c }, { power: 1, coeff: b }]);
+    const wrongSignB = MathToolkit.formatTermList([{ power: 2, coeff: a }, { power: 1, coeff: -b }, { power: 0, coeff: c }]);
+    const wrongOrder = MathToolkit.formatTermList([{ power: 1, coeff: b }, { power: 2, coeff: a }, { power: 0, coeff: c }]);
+    return {
+      type: 'choice',
+      question: 'Which equation is properly sorted in standard form (ax² + bx + c = 0) with every sign intact?',
+      options: [
+        { label: `${stdPlain} = 0`, value: 'ok' },
+        { label: `${swappedBC} = 0`, value: 'swapped_bc' },
+        { label: `${wrongSignB} = 0`, value: 'flipped_b' },
+        { label: `${wrongOrder} = 0`, value: 'x_first' }
+      ],
+      correctValue: 'ok',
+      misconceptions: {
+        swapped_bc: 'Look at the middle spot! The x-term (bx) must come second, and the plain constant (c) must sit last.',
+        flipped_b: 'Be careful! Reordering terms on the SAME side of "=" never flips their signs.',
+        x_first: 'Standard order starts with the highest power first: x² must sit in spot #1.'
+      }
+    };
+  }
+  buildHints(ctx) {
+    const { a, b, c, stdPlain } = ctx.derived;
+    const prevStep = ctx.getDisplayNumber('move_to_one_side');
+    return [
+      { tag: 'Recall Order Rule', q: 'In standard form ax² + bx + c = 0, which term always goes in position #1?', a: `The x² term (${MathToolkit.formatTerm(a, 'x²', true)}) goes first.` },
+      { tag: 'Middle Term', q: `Looking back at Step ${prevStep}, which term has a plain x (power 1) and goes in position #2?`, a: `${MathToolkit.formatTerm(b, 'x', false).trim()} goes in the middle.` },
+      { tag: 'Constant Last', q: 'Which plain number (with no x) sits in position #3?', a: `${MathToolkit.formatTerm(c, '', false).trim()} goes last, keeping its left-hand sign.` },
+      { tag: 'Assemble Standard Form', q: 'Putting all three terms in order before "= 0" gives what equation?', a: `It gives ${stdPlain} = 0.` }
+    ];
+  }
+}
+
+class Step_04_ExtractA extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'extract_a',
+      ruleName: 'Reading Coefficient a',
+      title: 'Identify Coefficient a (Number with x²)',
+      readOnlyDependencies: ['a', 'stdExplicitHTML']
+    });
+  }
+  buildWhatWeDo() {
+    return 'Read ONLY the number multiplying x²—never include the letter x² inside a.';
+  }
+  buildVisualHTML(ctx, ui) {
+    const { a, b, c } = ctx.derived;
+    return `
+      <div class="math-big">
+        ${ui.tok('a', `${a}`)}x<sup>2</sup>
+        ${MathToolkit.formatTerm(b, 'x', false, true)}
+        ${MathToolkit.formatTerm(c, '', false, false)} = 0
+      </div>
+      <div class="sub-arrow">↓ &nbsp; Peel off ONLY the number in front of x² &nbsp; ↓</div>
+      <div class="math-big">a = ${ui.tok('a', `${a}`)}</div>
+      ${a === 1 ? '<div class="math-sub">Remember: when no number is printed before x², the invisible coefficient is <strong>1</strong> (not 0!).</div>' : ''}
+    `;
+  }
+  buildSummaryResult(ctx) {
+    return `a = ${ctx.derived.a}`;
+  }
+  buildWhyItWorks() {
+    return 'Coefficients (a, b, c) are always pure numbers. If we accidentally wrote a = x², our later formulas like ac and −b/a would break.';
+  }
+  buildCheckpoint(ctx) {
+    const { a, b, c } = ctx.derived;
+    const misc = {
+      '0': 'If a were 0, then 0x² would erase x² completely! Plain x² always has an invisible 1 in front.',
+      [String(-a)]: 'Check the sign in front of x² in our standard form—it is positive!',
+      [String(b)]: `Careful! ${b} is sitting in front of x (that is b). We want a, the number in front of x².`
+    };
+    if (c !== a && c !== b) misc[String(c)] = `Careful! ${c} is the plain constant at the end (that is c).`;
+    return {
+      type: 'integer',
+      question: 'Type the exact number value of coefficient a:',
+      correctValue: a,
+      misconceptions: misc
+    };
+  }
+  buildHints(ctx) {
+    const { a } = ctx.derived;
+    const s3 = ctx.getDisplayNumber('standard_order');
+    return [
+      { tag: 'Locate x²', q: `Look at our standard form from Step ${s3}. What sits right in front of x²?`, a: a === 1 ? 'No digit is printed in front of x², which means there is an invisible 1.' : `The number ${a} sits right in front of x².` },
+      { tag: 'Drop the Letter', q: 'Should we include "x²" when writing the value of a?', a: 'No! a is strictly the number alone, never the variable.' },
+      { tag: 'Lock Value of a', q: 'So what exact integer is a?', a: `a = ${a}.` }
+    ];
+  }
+}
+
+class Step_05_ExtractB extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'extract_b',
+      ruleName: 'Reading Coefficient b (Sign Attached)',
+      title: 'Identify Coefficient b (Number with x)',
+      readOnlyDependencies: ['a', 'b', 'c']
+    });
+  }
+  buildWhatWeDo() {
+    return 'Read the number multiplying x—and keep the sign directly to its left glued onto it.';
+  }
+  buildVisualHTML(ctx, ui) {
+    const { a, b, c } = ctx.derived;
+    const bSign = b < 0 ? 'Negative (−)' : 'Positive (+)';
+    return `
+      <div class="math-big">
+        ${MathToolkit.formatTerm(a, 'x<sup>2</sup>', true, true)}
+        &nbsp;${ui.tok('b', MathToolkit.signedStr(b))}x&nbsp;
+        ${MathToolkit.formatTerm(c, '', false, false)} = 0
+      </div>
+      <div class="sub-arrow">↓ &nbsp; Keep the sign to the left of the x-term glued on &nbsp; ↓</div>
+      <div class="math-big">b = ${ui.tok('b', `${b}`)} &nbsp;<span style="font-size:0.95rem;color:var(--text-muted);">(${bSign})</span></div>
+    `;
+  }
+  buildSummaryResult(ctx) {
+    return `b = ${ctx.derived.b}`;
+  }
+  buildWhyItWorks() {
+    return 'Subtraction like "− 7x" really means "+ (−7)x". Leaving off the minus sign would flip the target sum in the AC-method and ruin both roots.';
+  }
+  buildCheckpoint(ctx) {
+    const { a, b, c } = ctx.derived;
+    const misc = {
+      [String(-b)]: b < 0
+        ? `You spotted the size (${Math.abs(b)}), but left the minus sign behind! The sign on the left stays glued to b: ${b}.`
+        : `Look to the left of the x-term: there is a plus sign (+), so b is positive (${b}).`,
+      [String(a)]: `${a} belongs to x² (that is a). Look at the middle x-term for b.`,
+      [String(c)]: `${c} has no x next to it (that is c). Look at the number attached to x.`
+    };
+    return {
+      type: 'integer',
+      question: 'Type the exact value of b (include the minus sign if b is negative):',
+      correctValue: b,
+      misconceptions: misc
+    };
+  }
+  buildHints(ctx) {
+    const { b } = ctx.derived;
+    const s3 = ctx.getDisplayNumber('standard_order');
+    return [
+      { tag: 'Find the x-Term', q: `In Step ${s3}, what is the entire middle term containing plain x?`, a: `The middle term is ${MathToolkit.formatTerm(b, 'x', false, true).trim()}.` },
+      { tag: 'Check Its Sign', q: 'Is the sign directly in front of that x-term a plus (+) or a minus (−)?', a: b < 0 ? `It is a minus sign (−), so b must be negative.` : `It is a plus sign (+), so b is positive.` },
+      { tag: 'Drop the Letter x', q: 'When we keep the sign and number but drop the letter x, what is b?', a: `b = ${b}.` }
+    ];
+  }
+}
+
+class Step_06_ExtractC extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'extract_c',
+      ruleName: 'Reading Constant c (Sign Attached)',
+      title: 'Identify Constant c (Plain Number)',
+      readOnlyDependencies: ['a', 'b', 'c']
+    });
+  }
+  buildWhatWeDo() {
+    return 'Read the plain constant number at the end—making sure its left-hand sign stays attached.';
+  }
+  buildVisualHTML(ctx, ui) {
+    const { a, b, c } = ctx.derived;
+    const cSign = c < 0 ? 'Negative (−)' : 'Positive (+)';
+    return `
+      <div class="math-big">
+        ${MathToolkit.formatTerm(a, 'x<sup>2</sup>', true, true)}
+        ${MathToolkit.formatTerm(b, 'x', false, true)}
+        &nbsp;${ui.tok('sign', MathToolkit.signedStr(c))} = 0
+      </div>
+      <div class="sub-arrow">↓ &nbsp; Take the standalone number together with its sign &nbsp; ↓</div>
+      <div class="math-big">c = ${ui.tok('sign', `${c}`)} &nbsp;<span style="font-size:0.95rem;color:var(--text-muted);">(${cSign})</span></div>
+    `;
+  }
+  buildSummaryResult(ctx) {
+    return `c = ${ctx.derived.c}`;
+  }
+  buildWhyItWorks() {
+    return 'The sign of c controls whether ac is positive or negative—which decides the entire sign rule for splitting the middle term!';
+  }
+  buildCheckpoint(ctx) {
+    const { a, b, c } = ctx.derived;
+    const misc = {
+      [String(-c)]: c < 0
+        ? `Careful! There is a minus sign right in front of ${Math.abs(c)}. Keeping that sign gives c = ${c}.`
+        : `Look to the left of ${c}: it has a plus sign (+), so c is positive (${c}).`,
+      [String(b)]: `${b} is multiplying x (that is b). c is the plain number with no x attached.`
+    };
+    return {
+      type: 'integer',
+      question: 'Type the exact value of constant c (include the minus sign if negative):',
+      correctValue: c,
+      misconceptions: misc
+    };
+  }
+  buildHints(ctx) {
+    const { c } = ctx.derived;
+    const s3 = ctx.getDisplayNumber('standard_order');
+    return [
+      { tag: 'Spot Plain Number', q: `In Step ${s3}, which term has NO x next to it?`, a: `The constant term at the end is ${MathToolkit.formatTerm(c, '', false).trim()}.` },
+      { tag: 'Check Its Sign', q: 'Does it carry a plus (+) or minus (−) sign on its left?', a: c < 0 ? `It carries a minus sign (−), so c is negative.` : `It carries a plus sign (+), so c is positive.` },
+      { tag: 'Lock Value of c', q: 'What is the exact integer value of c?', a: `c = ${c}.` }
+    ];
+  }
+}
+
+class Step_07_ComputeAC extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'compute_ac',
+      ruleName: 'AC-Method Target Product',
+      title: 'Multiply a × c to Get the Target Product',
+      readOnlyDependencies: ['a', 'c', 'ac']
+    });
+  }
+  buildWhatWeDo(ctx) {
+    return `Multiply a (${ctx.derived.a}) and c (${ctx.derived.c}), wrapping negative c in brackets.`;
+  }
+  buildVisualHTML(ctx, ui) {
+    const { a, c, ac } = ctx.derived;
+    const cWrap = MathToolkit.wrapIfNeg(c);
+    return `
+      <div class="math-big">
+        ac = ${ui.tok('a', `${a}`)} &times; ${ui.tok('sign', cWrap)}
+      </div>
+      <div class="sub-arrow">↓ &nbsp; ${c < 0 ? 'Positive × Negative = Negative (−)' : 'Positive × Positive = Positive (+)'} &nbsp; ↓</div>
+      <div class="math-big">
+        ac = ${ui.tok('ans', `${ac}`)}
+      </div>
+    `;
+  }
+  buildSummaryResult(ctx) {
+    return `ac = ${ctx.derived.a} × ${MathToolkit.wrapIfNeg(ctx.derived.c)} = ${ctx.derived.ac}`;
+  }
+  buildWhyItWorks() {
+    return 'When we expand (p₁x + q₁)(p₂x + q₂), the two middle pieces are (p₁q₂)x and (p₂q₁)x. Notice that multiplying their coefficients gives (p₁q₂)(p₂q₁) = (p₁p₂)(q₁q₂) = a × c! That is why the split numbers MUST multiply to ac.';
+  }
+  buildCheckpoint(ctx) {
+    const { a, c, ac } = ctx.derived;
+    return {
+      type: 'integer',
+      question: `Calculate the exact value of ac = ${a} × ${MathToolkit.wrapIfNeg(c)}:`,
+      correctValue: ac,
+      misconceptions: {
+        [String(-ac)]: c < 0
+          ? `Check the sign! Positive (${a}) × Negative (${c}) must give a Negative answer: ${ac}.`
+          : `Both ${a} and ${c} are positive, so their product stays Positive: ${ac}.`,
+        [String(a + c)]: `Careful! "ac" means MULTIPLY a × c, not add a + c.`
+      }
+    };
+  }
+  buildHints(ctx) {
+    const { a, c, ac } = ctx.derived;
+    const s4 = ctx.getDisplayNumber('extract_a');
+    const s6 = ctx.getDisplayNumber('extract_c');
+    return [
+      { tag: 'Recall Inputs', q: `From Steps ${s4} and ${s6}, what are our exact values of a and c?`, a: `a = ${a} and c = ${c}.` },
+      { tag: 'Check Product Sign', q: `Since a is Positive (+) and c is ${c < 0 ? 'Negative (−)' : 'Positive (+)'}, what sign will a × c have?`, a: c < 0 ? 'Different signs give a Negative (−) product.' : 'Same signs give a Positive (+) product.' },
+      { tag: 'Multiply Sizes', q: `What is the plain multiplication ${a} × ${Math.abs(c)}?`, a: `${a} × ${Math.abs(c)} = ${Math.abs(ac)}.` },
+      { tag: 'Attach Sign', q: 'Combining that sign and size, what is ac?', a: `ac = ${ac}.` }
+    ];
+  }
+}
+
+class Step_08_ACSignRule extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'ac_sign_rule',
+      ruleName: 'Golden Sign Law of the AC-Method',
+      title: 'Decide the Signs of Our Two Groups Using ac and b',
+      readOnlyDependencies: ['ac', 'b']
+    });
+  }
+  buildWhatWeDo(ctx) {
+    return ctx.derived.ac > 0
+      ? 'Because ac is POSITIVE, BOTH groups share the SAME sign—check b to pick both (+) or both (−).'
+      : 'Because ac is NEGATIVE, attach a minus sign (−) to exactly ONE group—and let b tell which group is bigger.';
+  }
+  buildVisualHTML(ctx, ui) {
+    const { ac, b } = ctx.derived;
+    const acPos = ac > 0;
+    const bPos = b > 0;
+    let verdict = '';
+    if (acPos && bPos) verdict = 'BOTH groups get <strong>+</strong> (Example: +big and +small)';
+    else if (acPos && !bPos) verdict = 'BOTH groups get <strong>−</strong> (Example: −big and −small)';
+    else if (!acPos && bPos) verdict = 'ONE group gets <strong>+</strong> (bigger) and ONE group gets <strong>−</strong> (smaller)';
+    else verdict = 'ONE group gets <strong>−</strong> (bigger) and ONE group gets <strong>+</strong> (smaller)';
+
+    return `
+      <div class="math-big">
+        ac = ${ui.tok('ans', `${ac}`)} (${acPos ? 'POSITIVE' : 'NEGATIVE'})
+        &nbsp;|&nbsp;
+        Target sum b = ${ui.tok('b', `${b}`)} (${bPos ? 'POSITIVE' : 'NEGATIVE'})
+      </div>
+      <div class="note-callout">
+        <span class="note-tag">The Two-Rule Sign Law of AC-Method</span>
+        <p class="note-text">
+          <strong>1. If ac is POSITIVE (+):</strong> Both groups MUST have the <strong>SAME sign</strong> — either <em>both positive (+, +)</em> or <em>both negative (−, −)</em>. Look at <code>b</code>: if <code>b &gt; 0</code> both are <strong>+</strong>; if <code>b &lt; 0</code> both are <strong>−</strong>.<br>
+          <strong>2. If ac is NEGATIVE (−):</strong> One group is <strong>+</strong> and ONE group is <strong>−</strong> (a minus sign can be attached to either Group 1 or Group 2 — never both!). Because opposite signs fight, the <strong>BIGGER group</strong> takes the sign of <code>b</code>!
+        </p>
+      </div>
+      <div class="sub-arrow">↓ &nbsp; For OUR problem right now &nbsp; ↓</div>
+      <div class="math-big" style="font-size:1.12rem;">${ui.tok('sign', verdict)}</div>
+    `;
+  }
+  buildSummaryResult(ctx) {
+    const { ac, b } = ctx.derived;
+    if (ac > 0) return b > 0 ? 'ac > 0, b > 0 → Both groups (+)' : 'ac > 0, b < 0 → Both groups (−)';
+    return b > 0 ? 'ac < 0, b > 0 → 1 group (−) [smaller], bigger (+)' : 'ac < 0, b < 0 → 1 group (−) [bigger], smaller (+)';
+  }
+  buildWhyItWorks() {
+    return 'Multiplying (+)(+) or (−)(−) always gives +, so positive ac forces matching signs. Multiplying (+)(−) or (−)(+) always gives −, so negative ac forces exactly one minus sign—and when you add two opposite-sign numbers, the bigger number\'s sign always wins!';
+  }
+  buildCheckpoint(ctx) {
+    const { ac, b } = ctx.derived;
+    const correctVal = ac > 0
+      ? (b > 0 ? 'both_pos' : 'both_neg')
+      : (b > 0 ? 'opp_big_pos' : 'opp_big_neg');
+    return {
+      type: 'choice',
+      question: `With ac = ${ac} and b = ${b}, what signs MUST our two factor groups have?`,
+      options: [
+        { label: 'Both groups POSITIVE (+ and +)', value: 'both_pos' },
+        { label: 'Both groups NEGATIVE (− and −)', value: 'both_neg' },
+        { label: 'One minus (−) on the SMALLER group, plus (+) on the BIGGER group', value: 'opp_big_pos' },
+        { label: 'One minus (−) on the BIGGER group, plus (+) on the SMALLER group', value: 'opp_big_neg' }
+      ],
+      correctValue: correctVal,
+      misconceptions: {
+        both_pos: ac < 0 ? 'Wait! (+)(+) gives a POSITIVE product, but our ac is NEGATIVE. One group must be negative.' : 'Check b! Two positive numbers add to a POSITIVE sum, but our b is negative.',
+        both_neg: ac < 0 ? 'Wait! (−)(−) gives a POSITIVE product, but our ac is NEGATIVE. Only ONE group can be negative.' : 'Check b! Two negative numbers add to a NEGATIVE sum, but our b is positive.',
+        opp_big_pos: ac > 0 ? 'Opposite signs multiply to a NEGATIVE ac, but our ac is POSITIVE—so both groups need the SAME sign.' : 'If the bigger group were positive, the sum would be positive—but our b is negative!',
+        opp_big_neg: ac > 0 ? 'Opposite signs multiply to a NEGATIVE ac, but our ac is POSITIVE—so both groups need the SAME sign.' : 'If the bigger group were negative, the sum would be negative—but our b is positive!'
+      }
+    };
+  }
+  buildHints(ctx) {
+    const { ac, b } = ctx.derived;
+    const s7 = ctx.getDisplayNumber('compute_ac');
+    const s5 = ctx.getDisplayNumber('extract_b');
+    return [
+      { tag: 'Check Sign of ac', q: `From Step ${s7}, is ac = ${ac} positive or negative?`, a: ac > 0 ? `ac = ${ac} is POSITIVE (+).` : `ac = ${ac} is NEGATIVE (−).` },
+      { tag: 'Same or Opposite', q: `To multiply to a ${ac > 0 ? 'POSITIVE' : 'NEGATIVE'} product, must the two groups have the SAME sign or OPPOSITE signs?`, a: ac > 0 ? 'SAME signs — either both (+) or both (−).' : 'OPPOSITE signs — attach a minus sign (−) to exactly ONE of the two groups.' },
+      { tag: 'Check Sign of b', q: `Now look at Step ${s5}: is our target sum b = ${b} positive or negative?`, a: b > 0 ? `b = ${b} is POSITIVE (+).` : `b = ${b} is NEGATIVE (−).` },
+      { tag: 'Lock Sign Rule', q: 'Combining the signs of ac and b, which exact sign pattern must our two groups follow?', a: ac > 0 ? (b > 0 ? 'Both groups must be POSITIVE (+ and +).' : 'Both groups must be NEGATIVE (− and −).') : (b > 0 ? 'Put (+) on the BIGGER group and (−) on the SMALLER group so their sum stays positive.' : 'Put (−) on the BIGGER group and (+) on the SMALLER group so their sum stays negative.') }
+    ];
+  }
+}
+
+class Step_09_PrimeFactorize extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'prime_factorize',
+      ruleName: 'Prime Factorization Ladder of |ac|',
+      title: 'Break |ac| into Its Prime Building Blocks',
+      readOnlyDependencies: ['absAC', 'primes', 'ladder']
+    });
+  }
+  buildWhatWeDo(ctx) {
+    return `Divide |ac| = ${ctx.derived.absAC} step-by-step by small prime numbers (2, 3, 5, 7...) until you reach 1.`;
+  }
+  buildVisualHTML(ctx, ui) {
+    const { absAC, primes, ladder } = ctx.derived;
+    return `
+      <div class="math-big" style="margin-bottom:8px;">Ignore the sign for a moment: |ac| = ${ui.tok('ans', `${absAC}`)}</div>
+      ${ui.primeLadderHTML(ladder)}
+      <div class="sub-arrow">↓ &nbsp; Multiply all prime factors on the left column &nbsp; ↓</div>
+      <div class="math-big">${absAC} = ${ui.tok('a', primes.join(' × '))}</div>
+      <div class="math-sub">Backup Rule: We can also multiply by <strong>1</strong> anytime (<code>${absAC} × 1 = ${absAC}</code>) if one group takes all the primes!</div>
+    `;
+  }
+  buildSummaryResult(ctx) {
+    return `|ac| = ${ctx.derived.absAC} = ${ctx.derived.primes.join(' × ')}`;
+  }
+  buildWhyItWorks() {
+    return 'Prime factors are like LEGO bricks for a number. By listing every prime brick of |ac|, you can split those bricks into 2 bags in every possible way and NEVER miss a hidden factor pair!';
+  }
+  buildCheckpoint(ctx) {
+    const { absAC, primes } = ctx.derived;
+    const correctStr = primes.join(' × ');
+    const wrongSum = primes.join(' + ');
+    const droppedLast = primes.slice(0, -1).concat([primes[primes.length - 1] + 1]).join(' × ');
+    const withOneWrong = primes.slice(0, -1).join(' × ') + ' × 1';
+    return {
+      type: 'choice',
+      question: `Which prime factorization builds |ac| = ${absAC} when multiplied together?`,
+      options: [
+        { label: correctStr, value: 'ok' },
+        { label: wrongSum, value: 'added' },
+        { label: droppedLast, value: 'wrong_prime' },
+        { label: withOneWrong, value: 'missing_last' }
+      ],
+      correctValue: 'ok',
+      misconceptions: {
+        added: 'Prime factorization MULTIPLIES (×) the prime factors—it does not add (+) them!',
+        wrong_prime: `Multiply those numbers out: they do not equal ${absAC}. Check the left column of the ladder above.`,
+        missing_last: `You dropped the last prime factor (${primes[primes.length - 1]})! Keep every prime from the left column of the ladder.`
+      }
+    };
+  }
+  buildHints(ctx) {
+    const { absAC, primes, ladder } = ctx.derived;
+    const hints = [
+      { tag: 'Drop the Sign', q: `Before dividing on the ladder, what is the plain positive size |ac| of ${ctx.derived.ac}?`, a: `|ac| = ${absAC}.` }
+    ];
+    ladder.slice(0, -1).forEach((row, idx) => {
+      const nextVal = row.cur / row.div;
+      hints.push({
+        tag: `Ladder Division ${idx + 1}`,
+        q: `What is the smallest prime number that divides ${row.cur} evenly?`,
+        a: `${row.div} divides ${row.cur} evenly, because ${row.cur} ÷ ${row.div} = ${nextVal}.`
+      });
+    });
+    hints.push({
+      tag: 'Collect All Primes',
+      q: 'Multiplying all the prime divisors from the left column together gives what prime factorization?',
+      a: `${absAC} = ${primes.join(' × ')}.`
+    });
+    return hints;
+  }
+}
+
+class Step_10_FormGroupsSplit extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'form_groups_split',
+      ruleName: 'Grouping Primes, Multiplying Inside, Summing Across',
+      title: 'Form Two Groups & Pick the Winning Pair (m, n)',
+      readOnlyDependencies: ['ac', 'b', 'm', 'n', 'splits', 'primes']
+    });
+  }
+  buildWhatWeDo(ctx) {
+    return `Split the primes into 2 bags, MULTIPLY within each bag, attach Step ${ctx.getDisplayNumber('ac_sign_rule')}'s signs, and find the pair whose SUM equals b = ${ctx.derived.b}.`;
+  }
+  buildVisualHTML(ctx, ui) {
+    const { b, m, n, splits } = ctx.derived;
+    return `
+      <div class="note-callout">
+        <span class="note-tag">How Groups Work (3 Micro-Rules)</span>
+        <p class="note-text">
+          <strong>A. Split bricks into 2 groups:</strong> Every prime goes into Group 1 or Group 2 (an empty bag holds <strong>1</strong>).<br>
+          <strong>B. Multiply WITHIN each group:</strong> Multiply the primes inside Group 1 to get one number, and inside Group 2 to get the second number.<br>
+          <strong>C. Attach signs &amp; SUM the 2 groups:</strong> Apply our Step ${ctx.getDisplayNumber('ac_sign_rule')} sign law, then add Group 1 + Group 2 to see which pair hits <strong>b = ${b}</strong>!
+        </p>
+      </div>
+      ${ui.splitsTableHTML(splits, b, false)}
+      <div class="sub-arrow">↓ &nbsp; Winning Pair (multiplies to ${ctx.derived.ac}, adds to ${b}) &nbsp; ↓</div>
+      <div class="math-big">
+        ${ui.tok('a', MathToolkit.signedStr(m))} and ${ui.tok('b', MathToolkit.signedStr(n))}
+        &nbsp;(${MathToolkit.signedStr(m)} + (${MathToolkit.signedStr(n)}) = ${ui.tok('sign', `${b}`)})
+      </div>
+    `;
+  }
+  buildSummaryResult(ctx) {
+    const { m, n, b } = ctx.derived;
+    return `Winning pair: ${MathToolkit.signedStr(m)} & ${MathToolkit.signedStr(n)} (sum = ${b})`;
+  }
+  buildWhyItWorks() {
+    return 'Because every single prime factor of |ac| is placed in either Group 1 or Group 2 without repeating or skipping, (Group 1) × (Group 2) ALWAYS equals |ac|. Checking every split guarantees we find the one pair whose sum equals b.';
+  }
+  buildCheckpoint(ctx) {
+    const { ac, b, m, n, splits } = ctx.derived;
+    const bigWin = Math.abs(m) >= Math.abs(n) ? m : n;
+    const smallWin = Math.abs(m) >= Math.abs(n) ? n : m;
+    const winLabel = `${MathToolkit.signedStr(bigWin)} and ${MathToolkit.signedStr(smallWin)}`;
+    const flippedLabel = `${MathToolkit.signedStr(-bigWin)} and ${MathToolkit.signedStr(-smallWin)}`;
+    const wrongSignBothLabel = ac < 0
+      ? `${MathToolkit.signedStr(Math.abs(bigWin))} and ${MathToolkit.signedStr(Math.abs(smallWin))}`
+      : `${MathToolkit.signedStr(Math.abs(bigWin))} and ${MathToolkit.signedStr(-Math.abs(smallWin))}`;
+
+    const otherSplit = splits.find((s) => !s.isWinner);
+    const otherLabel = otherSplit
+      ? `${MathToolkit.signedStr(otherSplit.g1)} and ${MathToolkit.signedStr(otherSplit.g2)}`
+      : `${MathToolkit.signedStr(bigWin + 1)} and ${MathToolkit.signedStr(smallWin)}`;
+
+    const options = [
+      { label: winLabel, value: 'ok' },
+      { label: flippedLabel, value: 'flipped' },
+      { label: wrongSignBothLabel, value: 'wrong_prod_sign' },
+      { label: otherLabel, value: 'other_split' }
+    ];
+    return {
+      type: 'choice',
+      question: `Which signed pair multiplies to ac = ${ac} AND adds to b = ${b}?`,
+      options,
+      correctValue: 'ok',
+      misconceptions: {
+        flipped: `Watch the sum! (${MathToolkit.signedStr(-bigWin)}) + (${MathToolkit.signedStr(-smallWin)}) = ${-b}, which has the OPPOSITE sign of b = ${b}.`,
+        wrong_prod_sign: `Check their product! Multiplying that pair gives ${-ac} instead of ac = ${ac}.`,
+        other_split: otherSplit
+          ? `That split multiplies to ${ac}, but its sum is ${otherSplit.sum} instead of b = ${b}!`
+          : `Check both the product (${ac}) and the sum (${b}).`
+      }
+    };
+  }
+  buildHints(ctx) {
+    const { ac, b, splits } = ctx.derived;
+    const s8 = ctx.getDisplayNumber('ac_sign_rule');
+    const win = splits.find((s) => s.isWinner);
+    const hints = [
+      { tag: 'Recall Targets', q: 'What two numbers must our winning pair hit (one by multiplying, one by adding)?', a: `Product must equal ac = ${ac}, and Sum must equal b = ${b}.` },
+      { tag: 'Check Sign Law', q: `From Step ${s8}, how do we assign signs to each split?`, a: ac > 0 ? (b > 0 ? 'Both groups get (+).' : 'Both groups get (−).') : (b > 0 ? 'Bigger group gets (+) and smaller group gets (−).' : 'Bigger group gets (−) and smaller group gets (+).') }
+    ];
+    splits.forEach((s, idx) => {
+      hints.push({
+        tag: `Test Split ${idx + 1}`,
+        q: `Test Group 1 = ${MathToolkit.signedStr(s.g1)} and Group 2 = ${MathToolkit.signedStr(s.g2)}: what is their sum?`,
+        a: `${MathToolkit.signedStr(s.g1)} + (${MathToolkit.signedStr(s.g2)}) = ${s.sum}. ${s.isWinner ? `Bingo! That matches b = ${b}!` : `That is not ${b}, so keep checking.`}`
+      });
+    });
+    hints.push({
+      tag: 'Lock Winning Pair',
+      q: 'Which signed pair won both the product test and the sum test?',
+      a: `${MathToolkit.signedStr(win.g1)} and ${MathToolkit.signedStr(win.g2)} (product = ${ac}, sum = ${b}).`
+    });
+    return hints;
+  }
+}
+
+class Step_11_SplitMiddleTerm extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'split_middle_term',
+      ruleName: 'Splitting bx into mx + nx',
+      title: 'Split the Middle Term into Two x-Terms',
+      readOnlyDependencies: ['a', 'b', 'c', 'm', 'n', 'stdHTML']
+    });
+  }
+  buildWhatWeDo(ctx) {
+    return `Replace ONLY the middle term (${MathToolkit.formatTerm(ctx.derived.b, 'x', false).trim()}) with ${MathToolkit.formatTerm(ctx.derived.m, 'x', false).trim()} and ${MathToolkit.formatTerm(ctx.derived.n, 'x', false).trim()}.`;
+  }
+  buildVisualHTML(ctx, ui) {
+    const { a, b, c, m, n, stdHTML } = ctx.derived;
+    const tA = MathToolkit.formatTerm(a, 'x<sup>2</sup>', true);
+    const tM = MathToolkit.formatTerm(m, 'x', false);
+    const tN = MathToolkit.formatTerm(n, 'x', false);
+    const tC = MathToolkit.formatTerm(c, '', false);
+    return `
+      <div class="math-big">${stdHTML} = 0</div>
+      <div class="sub-arrow">↓ &nbsp; Split ${MathToolkit.formatTerm(b, 'x', false).trim()} into ${tM.trim()} and ${tN.trim()} (keep first &amp; last untouched!) &nbsp; ↓</div>
+      <div class="math-big">
+        ${tA} ${ui.tok('a', tM.trim())} ${ui.tok('b', tN.trim())} ${tC} = 0
+      </div>
+      <div class="math-sub">Quick Sanity Check: ${tM.trim()} ${tN} = <strong>${MathToolkit.formatTerm(b, 'x', true)}</strong> — the value never changed!</div>
+    `;
+  }
+  buildSummaryResult(ctx) {
+    const { a, m, n, c } = ctx.derived;
+    return `${MathToolkit.formatTerm(a, 'x²', true)}${MathToolkit.formatTerm(m, 'x', false)}${MathToolkit.formatTerm(n, 'x', false)}${MathToolkit.formatTerm(c, '', false)} = 0`;
+  }
+  buildWhyItWorks() {
+    return 'Turning 3 terms into 4 carefully chosen terms lets us split them into two matching pairs (2 terms + 2 terms) and pull out common factors!';
+  }
+  buildCheckpoint(ctx) {
+    const { a, b, c, m, n } = ctx.derived;
+    const good = `${MathToolkit.formatTerm(a, 'x²', true)}${MathToolkit.formatTerm(m, 'x', false)}${MathToolkit.formatTerm(n, 'x', false)}${MathToolkit.formatTerm(c, '', false)} = 0`;
+    const forgotX = `${MathToolkit.formatTerm(a, 'x²', true)}${MathToolkit.formatTerm(m, '', false)}${MathToolkit.formatTerm(n, '', false)}${MathToolkit.formatTerm(c, '', false)} = 0`;
+    const keptB = `${MathToolkit.formatTerm(a, 'x²', true)}${MathToolkit.formatTerm(b, 'x', false)}${MathToolkit.formatTerm(m, 'x', false)}${MathToolkit.formatTerm(n, 'x', false)}${MathToolkit.formatTerm(c, '', false)} = 0`;
+    const wrongC = `${MathToolkit.formatTerm(a, 'x²', true)}${MathToolkit.formatTerm(m, 'x', false)}${MathToolkit.formatTerm(n, 'x', false)}${MathToolkit.formatTerm(-c, '', false)} = 0`;
+    return {
+      type: 'choice',
+      question: 'Which 4-term equation correctly splits the middle term?',
+      options: [
+        { label: good, value: 'ok' },
+        { label: forgotX, value: 'no_x' },
+        { label: keptB, value: 'kept_b' },
+        { label: wrongC, value: 'changed_c' }
+      ],
+      correctValue: 'ok',
+      misconceptions: {
+        no_x: 'Careful! We are splitting an x-term (bx), so BOTH new middle pieces MUST keep the letter x attached!',
+        kept_b: 'Do not keep the old middle term! The two new terms REPLACE it.',
+        changed_c: 'Never alter the first term (ax²) or the last constant term (c) when splitting the middle term!'
+      }
+    };
+  }
+  buildHints(ctx) {
+    const { a, b, c, m, n } = ctx.derived;
+    const s10 = ctx.getDisplayNumber('form_groups_split');
+    const good = `${MathToolkit.formatTerm(a, 'x²', true)}${MathToolkit.formatTerm(m, 'x', false)}${MathToolkit.formatTerm(n, 'x', false)}${MathToolkit.formatTerm(c, '', false)} = 0`;
+    return [
+      { tag: 'Anchor Ends', q: 'Which two terms stay completely untouched at the start and end?', a: `The first term (${MathToolkit.formatTerm(a, 'x²', true)}) and last term (${MathToolkit.formatTerm(c, '', false).trim()}) stay untouched.` },
+      { tag: 'Attach x to Pair', q: `Taking our winning numbers ${MathToolkit.signedStr(m)} and ${MathToolkit.signedStr(n)} from Step ${s10}, what must we attach to both numbers?`, a: `Attach x to both, making ${MathToolkit.formatTerm(m, 'x', false).trim()} and ${MathToolkit.formatTerm(n, 'x', false).trim()}.` },
+      { tag: 'Verify Sum', q: `Do those two new terms add back to our original middle term ${MathToolkit.formatTerm(b, 'x', true)}?`, a: `Yes! ${m}x + (${n}x) = ${b}x.` },
+      { tag: 'Write 4-Term Line', q: 'Putting all 4 terms together gives what equation?', a: good }
+    ];
+  }
+}
+
+class Step_12_FactorFirstPair extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'factor_first_pair',
+      ruleName: 'Factoring GCF of Pair 1',
+      title: 'Pull Out the Common Factor from the First Two Terms',
+      readOnlyDependencies: ['a', 'm', 'p1', 'p2', 'q2', 'g1Plain', 'factor2']
+    });
+  }
+  buildWhatWeDo(ctx) {
+    return `Find the biggest number and x-power shared by Pair 1, pull it outside, and divide both terms inside.`;
+  }
+  buildVisualHTML(ctx, ui) {
+    const { a, m, p1, p2, q2, g1Plain, factor2 } = ctx.derived;
+    const pair1HTML = `${MathToolkit.formatTerm(a, 'x<sup>2</sup>', true)}${MathToolkit.formatTerm(m, 'x', false)}`;
+    return `
+      <div class="math-big">First Pair: ${ui.tok('a', pair1HTML)}</div>
+      <div class="sub-arrow">↓ &nbsp; Number GCF of (${a}, ${Math.abs(m)}) is <strong>${p1}</strong>, and both terms share <strong>x</strong> &rarr; Outside = <strong>${g1Plain}</strong> &nbsp; ↓</div>
+      <div class="math-sub" style="margin-bottom:8px;">
+        Divide inside term 1: <code>${a}x² ÷ ${g1Plain} = ${MathToolkit.formatTerm(p2, 'x', true)}</code><br>
+        Divide inside term 2: <code>${MathToolkit.formatTerm(m, 'x', true)} ÷ ${g1Plain} = ${MathToolkit.signedStr(q2)}</code>
+      </div>
+      <div class="math-big">
+        ${ui.tok('a', g1Plain)}${ui.tok('sign', `(${factor2})`)}
+      </div>
+    `;
+  }
+  buildSummaryResult(ctx) {
+    return `Pair 1 → ${ctx.derived.g1Plain}(${ctx.derived.factor2})`;
+  }
+  buildWhyItWorks(ctx) {
+    const { g1Plain, factor2, a, m } = ctx.derived;
+    return `Factoring is just reverse distribution. Check by multiplying back: ${g1Plain} × (${factor2}) = ${MathToolkit.formatTerm(a, 'x²', true)}${MathToolkit.formatTerm(m, 'x', false)}!`;
+  }
+  buildCheckpoint(ctx) {
+    const { a, m, p1, p2, q2, g1Plain, factor2 } = ctx.derived;
+    const ok = `${g1Plain}(${factor2})`;
+    const forgotXDiv = `${g1Plain}(${MathToolkit.formatTerm(p2, 'x', true)}${MathToolkit.formatTerm(q2, 'x', false)})`;
+    const wrongSign = `${g1Plain}(${MathToolkit.formatTerm(p2, 'x', true)}${MathToolkit.formatTerm(-q2, '', false)})`;
+    const keptCoeff = p1 > 1
+      ? `x(${MathToolkit.formatTerm(a, 'x', true)}${MathToolkit.formatTerm(m, '', false)})`
+      : `x²(${MathToolkit.formatTerm(p2, 'x', true)}${MathToolkit.formatTerm(q2, '', false)})`;
+    return {
+      type: 'choice',
+      question: `When we pull out the Greatest Common Factor (${g1Plain}) from ${MathToolkit.formatTerm(a, 'x²', true)}${MathToolkit.formatTerm(m, 'x', false)}, what do we get?`,
+      options: [
+        { label: ok, value: 'ok' },
+        { label: forgotXDiv, value: 'kept_x' },
+        { label: wrongSign, value: 'bad_sign' },
+        { label: keptCoeff, value: 'bad_gcf' }
+      ],
+      correctValue: 'ok',
+      misconceptions: {
+        kept_x: 'Because we pulled x outside, the second term inside loses its x (x ÷ x = 1)!',
+        bad_sign: `Check the sign of ${MathToolkit.formatTerm(m, 'x', true)} ÷ ${g1Plain}: since ${g1Plain} is positive, the sign stays ${q2 > 0 ? '+' : '−'}.`,
+        bad_gcf: p1 > 1 ? `Don't forget the number GCF! Both ${a} and ${Math.abs(m)} also divide cleanly by ${p1}.` : 'The second term only has x (not x²), so we can pull out at most x, never x².'
+      }
+    };
+  }
+  buildHints(ctx) {
+    const { a, m, p1, p2, q2, g1Plain, factor2 } = ctx.derived;
+    return [
+      { tag: 'Number GCF', q: `What is the biggest whole number that divides both ${a} and ${Math.abs(m)} evenly?`, a: `The greatest common factor (GCF) of ${a} and ${Math.abs(m)} is ${p1}.` },
+      { tag: 'Variable GCF', q: 'Between x² and x, what is the highest power of x shared by BOTH terms?', a: `Both share x, so our full outside factor is ${g1Plain}.` },
+      { tag: 'Divide Term 1', q: `What is ${a}x² ÷ ${g1Plain}?`, a: `${a} ÷ ${p1} = ${p2} and x² ÷ x = x, giving ${MathToolkit.formatTerm(p2, 'x', true)}.` },
+      { tag: 'Divide Term 2', q: `What is ${MathToolkit.formatTerm(m, 'x', true)} ÷ ${g1Plain}?`, a: `${m} ÷ ${p1} = ${q2} and x ÷ x = 1, giving ${MathToolkit.signedStr(q2)}. So Pair 1 becomes ${g1Plain}(${factor2}).` }
+    ];
+  }
+}
+
+class Step_13_FactorSecondPair extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'factor_second_pair',
+      ruleName: 'Factoring Pair 2 & Negative Sign-Flip Trap',
+      title: 'Pull Out the Common Factor from the Last Two Terms',
+      readOnlyDependencies: ['n', 'c', 'q1', 'p2', 'q2', 'g2Plain', 'factor2']
+    });
+  }
+  buildWhatWeDo(ctx) {
+    return ctx.derived.q1 < 0
+      ? `Pull out NEGATIVE GCF (${ctx.derived.g2Plain}) from Pair 2 — watch how pulling out a minus FLIPS the sign inside!`
+      : `Pull out POSITIVE GCF (${ctx.derived.g2Plain}) from Pair 2 so the bracket matches Pair 1.`;
+  }
+  buildVisualHTML(ctx, ui) {
+    const { n, c, q1, p2, q2, g2Plain, factor2 } = ctx.derived;
+    const pair2HTML = `${MathToolkit.formatTerm(n, 'x', false).trim()}${MathToolkit.formatTerm(c, '', false)}`;
+    const negAlert = q1 < 0
+      ? `<div class="note-callout"><span class="note-tag">Sign-Flip Alert (Most Common Trap!)</span><p class="note-text">Because the 3rd term (<code>${n}x</code>) is <strong>NEGATIVE</strong>, we pull out <strong>${g2Plain}</strong>. Dividing the 4th term (<code>${MathToolkit.signedStr(c)}</code>) by negative <code>${q1}</code> <strong>FLIPS its sign</strong> to <code>${MathToolkit.signedStr(q2)}</code>!</p></div>`
+      : (Math.abs(q1) === 1 ? `<div class="math-sub">Invisible-1 GCF Rule: When no number bigger than 1 divides both terms, pull out <strong>+1</strong> so the bracket stays visible!</div>` : '');
+    return `
+      <div class="math-big">Second Pair: ${ui.tok('b', pair2HTML)}</div>
+      ${negAlert}
+      <div class="sub-arrow">↓ &nbsp; Divide each term by ${g2Plain} &nbsp; ↓</div>
+      <div class="math-sub" style="margin-bottom:8px;">
+        Term 3: <code>(${n}x) ÷ (${q1}) = ${MathToolkit.formatTerm(p2, 'x', true)}</code><br>
+        Term 4: <code>(${MathToolkit.signedStr(c)}) ÷ (${q1}) = ${MathToolkit.signedStr(q2)}</code>
+      </div>
+      <div class="math-big">
+        ${ui.tok('b', g2Plain)}${ui.tok('sign', `(${factor2})`)}
+      </div>
+    `;
+  }
+  buildSummaryResult(ctx) {
+    return `Pair 2 → ${ctx.derived.g2Plain}(${ctx.derived.factor2})`;
+  }
+  buildWhyItWorks(ctx) {
+    const { q1, factor2, n, c } = ctx.derived;
+    return `Check by multiplying back: (${q1}) × (${factor2}) = ${MathToolkit.formatTerm(n, 'x', true)}${MathToolkit.formatTerm(c, '', false)}. Notice how negative × negative gives positive, which is why the sign inside MUST flip when pulling out a minus!`;
+  }
+  buildCheckpoint(ctx) {
+    const { n, c, q1, p2, q2, g2Plain, factor2 } = ctx.derived;
+    const ok = `${g2Plain}(${factor2})`;
+    const forgotFlip = `${g2Plain}(${MathToolkit.formatTerm(p2, 'x', true)}${MathToolkit.formatTerm(-q2, '', false)})`;
+    const wrongOuter = `${q1 > 0 ? '−' : '+'}${Math.abs(q1)}(${factor2})`;
+    const leftC = `${g2Plain}(${MathToolkit.formatTerm(p2, 'x', true)}${MathToolkit.formatTerm(c, '', false)})`;
+    const opts = [
+      { label: ok, value: 'ok' },
+      { label: forgotFlip, value: 'no_flip' },
+      { label: wrongOuter, value: 'wrong_outer' }
+    ];
+    if (Math.abs(q1) > 1 && c !== q2 && c !== -q2) {
+      opts.push({ label: leftC, value: 'forgot_div_c' });
+    }
+    return {
+      type: 'choice',
+      question: `What do we get when we pull out ${g2Plain} from ${MathToolkit.formatTerm(n, 'x', false).trim()}${MathToolkit.formatTerm(c, '', false)}?`,
+      options: opts,
+      correctValue: 'ok',
+      misconceptions: {
+        no_flip: q1 < 0
+          ? `Aha—caught the classic sign-flip trap! Dividing ${MathToolkit.signedStr(c)} by NEGATIVE ${q1} flips the sign to ${MathToolkit.signedStr(q2)}!`
+          : `Check the division: (${MathToolkit.signedStr(c)}) ÷ (+${q1}) keeps the sign ${q2 > 0 ? '+' : '−'}.`,
+        wrong_outer: `Match the sign of the 3rd term (${n}x): since it is ${q1 < 0 ? 'negative' : 'positive'}, pull out ${g2Plain}.`,
+        forgot_div_c: `Remember to divide BOTH terms inside! ${MathToolkit.signedStr(c)} ÷ (${q1}) = ${MathToolkit.signedStr(q2)}.`
+      }
+    };
+  }
+  buildHints(ctx) {
+    const { n, c, q1, p2, q2, g2Plain, factor2 } = ctx.derived;
+    return [
+      { tag: 'Match 3rd Term Sign', q: `Is the 3rd term (${n}x) positive or negative?`, a: q1 < 0 ? `It is negative, so we pull out a NEGATIVE factor (${g2Plain}).` : `It is positive, so we pull out a POSITIVE factor (${g2Plain}).` },
+      { tag: 'Number GCF', q: `What is the biggest number dividing both ${Math.abs(n)} and ${Math.abs(c)}?`, a: `${Math.abs(q1)}, so our outside factor is ${g2Plain}.` },
+      { tag: 'Divide 3rd Term', q: `What is (${n}x) ÷ (${q1})?`, a: `${MathToolkit.formatTerm(p2, 'x', true)}.` },
+      { tag: 'Divide 4th Term', q: `Now check the sign carefully: what is (${MathToolkit.signedStr(c)}) ÷ (${q1})?`, a: `${MathToolkit.signedStr(q2)}! Putting it together gives ${g2Plain}(${factor2}).` }
+    ];
+  }
+}
+
+class Step_14_CommonBinomial extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'common_binomial',
+      ruleName: 'Twin-Bracket Check & Factored Form',
+      title: 'Check the Twin Brackets & Pull Them Out',
+      readOnlyDependencies: ['g1Plain', 'g2Plain', 'factor1', 'factor2']
+    });
+  }
+  buildWhatWeDo() {
+    return 'Verify both brackets match identically, write the twin bracket once, and put the two outsides in a second bracket.';
+  }
+  buildVisualHTML(ctx, ui) {
+    const { g1Plain, g2Plain, factor1, factor2 } = ctx.derived;
+    return `
+      <div class="math-big">
+        ${ui.tok('a', g1Plain)}${ui.tok('sign', `(${factor2})`)}
+        &nbsp;${ui.tok('b', g2Plain)}${ui.tok('sign', `(${factor2})`)} = 0
+      </div>
+      <div class="sub-arrow">↓ &nbsp; Twin-Bracket Check: <strong>(${factor2})</strong> === <strong>(${factor2})</strong> ✓ &nbsp; ↓</div>
+      <div class="math-big">
+        ${ui.tok('ans', `(${factor1})`)} ${ui.tok('sign', `(${factor2})`)} = 0
+      </div>
+      <div class="math-sub">Outside pieces <strong>${g1Plain}</strong> and <strong>${g2Plain}</strong> join into <strong>(${factor1})</strong>!</div>
+    `;
+  }
+  buildSummaryResult(ctx) {
+    return `(${ctx.derived.factor1})(${ctx.derived.factor2}) = 0`;
+  }
+  buildWhyItWorks(ctx) {
+    const { g1Plain, g2Plain, factor2 } = ctx.derived;
+    return `Think of (${factor2}) as a single Apple. Then "${g1Plain} Apples ${g2Plain} Apples" equals (${g1Plain} ${g2Plain}) Apples! If the two brackets ever do NOT match, it is an automatic alarm to re-check your earlier signs.`;
+  }
+  buildCheckpoint(ctx) {
+    const { p1, q1, p2, q2, factor1, factor2 } = ctx.derived;
+    const ok = `(${factor1})(${factor2}) = 0`;
+    const squaredTwin = `(${factor2})(${factor2}) = 0`;
+    const flippedQ1 = `(${MathToolkit.formatLinearPlain(p1, -q1)})(${factor2}) = 0`;
+    const plusBetween = `(${factor1}) + (${factor2}) = 0`;
+    return {
+      type: 'choice',
+      question: 'Which factored form correctly combines the two outsides and the common twin bracket?',
+      options: [
+        { label: ok, value: 'ok' },
+        { label: squaredTwin, value: 'doubled_twin' },
+        { label: flippedQ1, value: 'wrong_q1' },
+        { label: plusBetween, value: 'plus_sign' }
+      ],
+      correctValue: 'ok',
+      misconceptions: {
+        doubled_twin: 'We write the common twin bracket ONCE—the other bracket is built from the two outside pieces!',
+        wrong_q1: `Check the sign on the second outside piece (${ctx.derived.g2Plain}) from Step ${ctx.getDisplayNumber('factor_second_pair')}.`,
+        plus_sign: 'Factored form MULTIPLIES the two brackets together—never put a + sign between them!'
+      }
+    };
+  }
+  buildHints(ctx) {
+    const { g1Plain, g2Plain, factor1, factor2 } = ctx.derived;
+    const s12 = ctx.getDisplayNumber('factor_first_pair');
+    const s13 = ctx.getDisplayNumber('factor_second_pair');
+    return [
+      { tag: 'Twin Bracket Check', q: `Looking at Steps ${s12} and ${s13}, what exact bracket appears in BOTH pairs?`, a: `(${factor2}) appears in both pairs, confirming our factoring is on track!` },
+      { tag: 'Collect Outsides', q: 'What are the two pieces sitting OUTSIDE the twin brackets?', a: `${g1Plain} from Pair 1 and ${g2Plain} from Pair 2.` },
+      { tag: 'Build First Bracket', q: `Putting those two outside pieces together forms which bracket?`, a: `(${factor1}).` },
+      { tag: 'Multiply Brackets', q: 'Writing both brackets multiplied together equal to 0 gives what equation?', a: `(${factor1})(${factor2}) = 0.` }
+    ];
+  }
+}
+
+class Step_15_ZeroProductSplit extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'zero_product_split',
+      ruleName: 'Zero Product Property',
+      title: 'Split Into Two Mini Equations ("= 0" OR "= 0")',
+      readOnlyDependencies: ['factor1', 'factor2']
+    });
+  }
+  buildWhatWeDo() {
+    return 'Set Factor 1 equal to 0 OR Factor 2 equal to 0 using the Zero Product Property.';
+  }
+  buildVisualHTML(ctx, ui) {
+    const { factor1, factor2 } = ctx.derived;
+    return `
+      <div class="math-big">
+        ${ui.tok('a', `(${factor1})`)} &times; ${ui.tok('b', `(${factor2})`)} = 0
+      </div>
+      <div class="sub-arrow">↓ &nbsp; If Box 1 × Box 2 = 0, then at least one box MUST be 0 &nbsp; ↓</div>
+      <div class="math-big">
+        ${ui.tok('a', `${factor1} = 0`)} &nbsp;<strong>OR</strong>&nbsp; ${ui.tok('b', `${factor2} = 0`)}
+      </div>
+    `;
+  }
+  buildSummaryResult(ctx) {
+    return `${ctx.derived.factor1} = 0  or  ${ctx.derived.factor2} = 0`;
+  }
+  buildWhyItWorks() {
+    return 'Zero has a superpower no other number has: two non-zero numbers can NEVER multiply to 0. So whenever a product equals 0, either the first bracket is 0 or the second bracket is 0!';
+  }
+  buildCheckpoint(ctx) {
+    const { factor1, factor2 } = ctx.derived;
+    return {
+      type: 'choice',
+      question: `Why can we split (${factor1})(${factor2}) = 0 into "${factor1} = 0 OR ${factor2} = 0"?`,
+      options: [
+        { label: 'Because two numbers multiply to 0 only if at least one of them equals 0', value: 'ok' },
+        { label: 'Because you can always split any product equal to any number (like = 10)', value: 'any_num' },
+        { label: 'Because both brackets must always equal 1', value: 'eq_one' }
+      ],
+      correctValue: 'ok',
+      misconceptions: {
+        any_num: 'Watch out! That trick ONLY works for 0! For example, Box 1 × Box 2 = 10 does NOT mean Box 1 = 10 or Box 2 = 10 (it could be 2 × 5).',
+        eq_one: 'Not 1! Multiplying two brackets equal to 0 forces at least one bracket to equal 0.'
+      }
+    };
+  }
+  buildHints(ctx) {
+    const { factor1, factor2 } = ctx.derived;
+    return [
+      { tag: 'Test Non-Zero', q: 'Can you multiply two non-zero numbers (like 3 × 5 or −2 × 4) and ever get 0?', a: 'No! You only get 0 when at least one of the multiplied pieces is 0.' },
+      { tag: 'Apply to Brackets', q: `In (${factor1}) × (${factor2}) = 0, what must be true about at least one bracket?`, a: `Either ${factor1} = 0 OR ${factor2} = 0.` },
+      { tag: 'Confirm Property', q: 'So what is the exact reason the Zero Product Property works?', a: 'Because two numbers multiply to 0 only if at least one of them equals 0.' }
+    ];
+  }
+}
+
+class Step_16_SolveAlpha extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'solve_alpha',
+      ruleName: 'Solving First Zero (α)',
+      title: 'Solve Factor 1 to Find the First Zero (α)',
+      readOnlyDependencies: ['p1', 'q1', 'factor1', 'alpha']
+    });
+  }
+  buildWhatWeDo(ctx) {
+    return ctx.derived.p1 === 1
+      ? `Move ${MathToolkit.signedStr(ctx.derived.q1)} across "=" (flipping its sign) to find α.`
+      : `Move ${MathToolkit.signedStr(ctx.derived.q1)} across "=", then divide both sides by ${ctx.derived.p1} to find α.`;
+  }
+  buildVisualHTML(ctx, ui) {
+    const { p1, q1, factor1, alpha } = ctx.derived;
+    const negQ1 = -q1;
+    const rhsStep = `0 ${negQ1 > 0 ? '+' : '−'} ${Math.abs(negQ1)}`;
+    const divLine = p1 > 1
+      ? `<div class="sub-arrow">↓ &nbsp; Divide both sides by ${p1} &nbsp; ↓</div>
+         <div class="math-big">x = ${ui.fracHTML(alpha)}</div>`
+      : '';
+    return `
+      <div class="math-big">${ui.tok('a', `${factor1} = 0`)}</div>
+      <div class="sub-arrow">↓ &nbsp; Move ${MathToolkit.signedStr(q1)} to RHS (sign flips!) &nbsp; ↓</div>
+      <div class="math-big">${MathToolkit.formatTerm(p1, 'x', true)} = ${rhsStep} = ${negQ1}</div>
+      ${divLine}
+      <div class="math-big" style="margin-top:8px;">&alpha; = ${ui.tok('ans', ui.fracHTML(alpha))}</div>
+    `;
+  }
+  buildSummaryResult(ctx) {
+    return `α = ${MathToolkit.fracPlain(ctx.derived.alpha)}`;
+  }
+  buildWhyItWorks(ctx) {
+    const { p1, q1, alpha } = ctx.derived;
+    return `Plug α = ${MathToolkit.fracPlain(alpha)} back into (${ctx.derived.factor1}): ${p1}(${MathToolkit.fracPlain(alpha)}) ${MathToolkit.formatTerm(q1, '', false)} = ${-q1} ${MathToolkit.formatTerm(q1, '', false)} = 0!`;
+  }
+  buildCheckpoint(ctx) {
+    const { p1, q1, alpha } = ctx.derived;
+    const wrongSign = MathToolkit.makeFrac(q1, p1);
+    const flippedFrac = MathToolkit.makeFrac(-p1, q1);
+    const misc = {
+      [MathToolkit.fracPlain(wrongSign)]: `Sign-flip watch! When ${MathToolkit.signedStr(q1)} crosses "=" to the right side, its sign flips to ${MathToolkit.signedStr(-q1)}.`
+    };
+    if (p1 > 1 && !MathToolkit.eqFrac(flippedFrac, alpha)) {
+      misc[MathToolkit.fracPlain(flippedFrac)] = `Careful not to flip the fraction upside down! Divide ${-q1} by ${p1}: ${-q1}/${p1}.`;
+    }
+    return {
+      type: 'rational',
+      question: `Solve ${ctx.derived.factor1} = 0 for α (type an integer like 2, or fraction like 3/2):`,
+      placeholder: p1 > 1 ? 'e.g. 3/2' : 'e.g. 2',
+      correctFrac: alpha,
+      misconceptions: misc
+    };
+  }
+  buildHints(ctx) {
+    const { p1, q1, factor1, alpha } = ctx.derived;
+    const hints = [
+      { tag: 'Read Equation', q: 'What is our first mini-equation?', a: `${factor1} = 0.` },
+      { tag: 'Transpose Constant', q: `When we move ${MathToolkit.signedStr(q1)} across "=" to the right side, what does the right side become?`, a: `0 ${-q1 > 0 ? '+' : '−'} ${Math.abs(q1)} = ${-q1}. So ${MathToolkit.formatTerm(p1, 'x', true)} = ${-q1}.` }
+    ];
+    if (p1 > 1) {
+      hints.push({
+        tag: 'Divide by x-Coeff',
+        q: `What number is still multiplying x, and how do we undo it?`,
+        a: `${p1} is multiplying x, so divide both sides by ${p1}: x = ${MathToolkit.fracPlain(alpha)}.`
+      });
+    }
+    hints.push({
+      tag: 'Lock First Zero α',
+      q: 'What is the exact value of our first zero α?',
+      a: `α = ${MathToolkit.fracPlain(alpha)}.`
+    });
+    return hints;
+  }
+}
+
+class Step_17_SolveBeta extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'solve_beta',
+      ruleName: 'Solving Second Zero (β)',
+      title: 'Solve Factor 2 to Find the Second Zero (β)',
+      readOnlyDependencies: ['p2', 'q2', 'factor2', 'beta']
+    });
+  }
+  buildWhatWeDo(ctx) {
+    return ctx.derived.p2 === 1
+      ? `Move ${MathToolkit.signedStr(ctx.derived.q2)} across "=" (flipping its sign) to find β.`
+      : `Move ${MathToolkit.signedStr(ctx.derived.q2)} across "=", then divide both sides by ${ctx.derived.p2} to find β.`;
+  }
+  buildVisualHTML(ctx, ui) {
+    const { p2, q2, factor2, beta } = ctx.derived;
+    const negQ2 = -q2;
+    const rhsStep = `0 ${negQ2 > 0 ? '+' : '−'} ${Math.abs(negQ2)}`;
+    const divLine = p2 > 1
+      ? `<div class="sub-arrow">↓ &nbsp; Divide both sides by ${p2} &nbsp; ↓</div>
+         <div class="math-big">x = ${ui.fracHTML(beta)}</div>`
+      : '';
+    return `
+      <div class="math-big">${ui.tok('b', `${factor2} = 0`)}</div>
+      <div class="sub-arrow">↓ &nbsp; Move ${MathToolkit.signedStr(q2)} to RHS (sign flips!) &nbsp; ↓</div>
+      <div class="math-big">${MathToolkit.formatTerm(p2, 'x', true)} = ${rhsStep} = ${negQ2}</div>
+      ${divLine}
+      <div class="math-big" style="margin-top:8px;">&beta; = ${ui.tok('ans', ui.fracHTML(beta))}</div>
+    `;
+  }
+  buildSummaryResult(ctx) {
+    return `β = ${MathToolkit.fracPlain(ctx.derived.beta)}`;
+  }
+  buildWhyItWorks(ctx) {
+    const { p2, q2, beta } = ctx.derived;
+    return `Plug β = ${MathToolkit.fracPlain(beta)} back into (${ctx.derived.factor2}): ${p2}(${MathToolkit.fracPlain(beta)}) ${MathToolkit.formatTerm(q2, '', false)} = ${-q2} ${MathToolkit.formatTerm(q2, '', false)} = 0!`;
+  }
+  buildCheckpoint(ctx) {
+    const { p2, q2, beta } = ctx.derived;
+    const wrongSign = MathToolkit.makeFrac(q2, p2);
+    const flippedFrac = MathToolkit.makeFrac(-p2, q2);
+    const misc = {
+      [MathToolkit.fracPlain(wrongSign)]: `Sign-flip watch! Moving ${MathToolkit.signedStr(q2)} across "=" flips its sign to ${MathToolkit.signedStr(-q2)}.`
+    };
+    if (p2 > 1 && !MathToolkit.eqFrac(flippedFrac, beta)) {
+      misc[MathToolkit.fracPlain(flippedFrac)] = `Careful! Divide ${-q2} by ${p2}, not the other way around: ${-q2}/${p2}.`;
+    }
+    return {
+      type: 'rational',
+      question: `Solve ${ctx.derived.factor2} = 0 for β (type an integer like -5, or fraction like -1/3):`,
+      placeholder: p2 > 1 ? 'e.g. -1/3' : 'e.g. -5',
+      correctFrac: beta,
+      misconceptions: misc
+    };
+  }
+  buildHints(ctx) {
+    const { p2, q2, factor2, beta } = ctx.derived;
+    const hints = [
+      { tag: 'Read Equation', q: 'What is our second mini-equation?', a: `${factor2} = 0.` },
+      { tag: 'Transpose Constant', q: `When ${MathToolkit.signedStr(q2)} crosses "=" to the right side, what does it become?`, a: `0 ${-q2 > 0 ? '+' : '−'} ${Math.abs(q2)} = ${-q2}. So ${MathToolkit.formatTerm(p2, 'x', true)} = ${-q2}.` }
+    ];
+    if (p2 > 1) {
+      hints.push({
+        tag: 'Divide by x-Coeff',
+        q: `How do we isolate x when ${p2} is multiplying it?`,
+        a: `Divide both sides by ${p2}: x = ${MathToolkit.fracPlain(beta)}.`
+      });
+    }
+    hints.push({
+      tag: 'Lock Second Zero β',
+      q: 'What is the exact value of our second zero β?',
+      a: `β = ${MathToolkit.fracPlain(beta)}.`
+    });
+    return hints;
+  }
+}
+
+class Step_18_VerifySumRelation extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'verify_sum_relation',
+      ruleName: 'Relation 1: α + β = −b / a',
+      title: 'Verify Relation 1: Sum of Zeros Equals −b / a',
+      readOnlyDependencies: ['alpha', 'beta', 'a', 'b', 'sumFrac']
+    });
+  }
+  buildWhatWeDo() {
+    return 'Compute LHS (α + β) and RHS (−b/a) separately, and confirm both sides match identically.';
+  }
+  buildVisualHTML(ctx, ui) {
+    const { alpha, beta, a, b, sumFrac } = ctx.derived;
+    const lcd = MathToolkit.lcm(alpha.d, beta.d);
+    const s1 = alpha.n * (lcd / alpha.d);
+    const s2 = beta.n * (lcd / beta.d);
+    const lhsBridge = (alpha.d === 1 && beta.d === 1)
+      ? `<div class="verify-line">${alpha.n} ${beta.n < 0 ? '−' : '+'} ${Math.abs(beta.n)}</div>`
+      : `<div class="verify-line">${ui.rawFracHTML(s1, lcd)} + ${ui.rawFracHTML(s2 < 0 ? `(${s2})` : s2, lcd)} = ${ui.rawFracHTML(s1 + s2, lcd)}</div>`;
+    const rhsNegNote = b < 0
+      ? `<div class="verify-line">−(${b}) = +${Math.abs(b)} &rarr; ${ui.rawFracHTML(Math.abs(b), a)}</div>`
+      : `<div class="verify-line">${ui.rawFracHTML(-b, a)}</div>`;
+    return `
+      <div class="math-big" style="margin-bottom:8px;">Relation 1: &nbsp; ${ui.tok('a', '&alpha; + &beta;')} = ${ui.tok('b', '−b / a')}</div>
+      <div class="verify-grid">
+        <div class="verify-col">
+          <div class="verify-col-head">LHS: &alpha; + &beta;</div>
+          <div class="verify-line">${ui.fracHTML(alpha)} + ${ui.fracHTML(beta, true)}</div>
+          ${lhsBridge}
+          <div class="verify-line">${ui.tok('sign', ui.fracHTML(sumFrac))}</div>
+        </div>
+        <div class="verify-col">
+          <div class="verify-col-head">RHS: −b / a</div>
+          <div class="verify-line">− ${ui.rawFracHTML(MathToolkit.wrapIfNeg(b), a)}</div>
+          ${rhsNegNote}
+          <div class="verify-line">${ui.tok('sign', ui.fracHTML(sumFrac))}</div>
+        </div>
+      </div>
+      <div class="math-big" style="margin-top:8px;font-size:1.15rem;">
+        ${ui.fracHTML(sumFrac)} = ${ui.fracHTML(sumFrac)} &nbsp;&rarr;&nbsp; ${ui.tok('sign', 'LHS = RHS · Hence Verified!')}
+      </div>
+    `;
+  }
+  buildSummaryResult(ctx) {
+    const s = MathToolkit.fracPlain(ctx.derived.sumFrac);
+    return `Relation 1: α + β = −b/a = ${s} ✓`;
+  }
+  buildWhyItWorks() {
+    return 'This formula is a built-in truth detector! If α + β ever disagrees with −b/a, it immediately proves a sign or factoring error slipped in earlier. Watch the double-negative trap when b is negative: −(−|b|) becomes +|b|!';
+  }
+  buildCheckpoint(ctx) {
+    const { sumFrac, b, a } = ctx.derived;
+    const forgotMinus = MathToolkit.makeFrac(b, a);
+    return {
+      type: 'rational',
+      question: `What exact value do BOTH sides (α + β and −b/a) equal?`,
+      placeholder: sumFrac.d > 1 ? 'e.g. 7/6' : 'e.g. -3',
+      correctFrac: sumFrac,
+      misconceptions: {
+        [MathToolkit.fracPlain(forgotMinus)]: `Watch the minus sign in −b/a! Here −(${b})/${a} = ${MathToolkit.fracPlain(sumFrac)}.`
+      }
+    };
+  }
+  buildHints(ctx) {
+    const { alpha, beta, a, b, sumFrac } = ctx.derived;
+    const s16 = ctx.getDisplayNumber('solve_alpha');
+    const s17 = ctx.getDisplayNumber('solve_beta');
+    return [
+      { tag: 'Recall Zeros', q: `From Steps ${s16} and ${s17}, what are α and β?`, a: `α = ${MathToolkit.fracPlain(alpha)} and β = ${MathToolkit.fracPlain(beta)}.` },
+      { tag: 'Compute LHS', q: `Add the two zeros: what is ${MathToolkit.fracPlain(alpha)} + ${MathToolkit.fracPlainBracket(beta)}?`, a: `LHS = ${MathToolkit.fracPlain(sumFrac)}.` },
+      { tag: 'Check Formula −b/a', q: `Plug b = ${b} and a = ${a} into −b/a: what is −(${b}) ÷ ${a}?`, a: b < 0 ? `Minus of minus ${Math.abs(b)} is +${Math.abs(b)}, so RHS = ${Math.abs(b)}/${a} = ${MathToolkit.fracPlain(sumFrac)}.` : `RHS = −${b}/${a} = ${MathToolkit.fracPlain(sumFrac)}.` },
+      { tag: 'Confirm Match', q: 'Do LHS and RHS match identically?', a: `Yes! Both equal ${MathToolkit.fracPlain(sumFrac)}.` }
+    ];
+  }
+}
+
+class Step_19_VerifyProdRelation extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'verify_prod_relation',
+      ruleName: 'Relation 2: α × β = c / a',
+      title: 'Verify Relation 2: Product of Zeros Equals c / a',
+      readOnlyDependencies: ['alpha', 'beta', 'a', 'c', 'prodFrac']
+    });
+  }
+  buildWhatWeDo() {
+    return 'Compute LHS (α × β) and RHS (c/a) separately, and confirm both sides match identically.';
+  }
+  buildVisualHTML(ctx, ui) {
+    const { alpha, beta, a, c, prodFrac } = ctx.derived;
+    const rawNum = alpha.n * beta.n;
+    const rawDen = alpha.d * beta.d;
+    const lhsMid = rawDen > 1
+      ? `<div class="verify-line">${ui.rawFracHTML(rawNum, rawDen)}</div>`
+      : '';
+    return `
+      <div class="math-big" style="margin-bottom:8px;">Relation 2: &nbsp; ${ui.tok('a', '&alpha; &times; &beta;')} = ${ui.tok('b', 'c / a')}</div>
+      <div class="verify-grid">
+        <div class="verify-col">
+          <div class="verify-col-head">LHS: &alpha; &times; &beta;</div>
+          <div class="verify-line">${ui.fracHTML(alpha)} &times; ${ui.fracHTML(beta, true)}</div>
+          ${lhsMid}
+          <div class="verify-line">${ui.tok('sign', ui.fracHTML(prodFrac))}</div>
+        </div>
+        <div class="verify-col">
+          <div class="verify-col-head">RHS: c / a</div>
+          <div class="verify-line">${ui.rawFracHTML(c, a)}</div>
+          <div class="verify-line">${ui.tok('sign', ui.fracHTML(prodFrac))}</div>
+        </div>
+      </div>
+      <div class="math-big" style="margin-top:8px;font-size:1.15rem;">
+        ${ui.fracHTML(prodFrac)} = ${ui.fracHTML(prodFrac)} &nbsp;&rarr;&nbsp; ${ui.tok('sign', 'LHS = RHS · Hence Verified!')}
+      </div>
+    `;
+  }
+  buildSummaryResult(ctx) {
+    const p = MathToolkit.fracPlain(ctx.derived.prodFrac);
+    return `Relation 2: α × β = c/a = ${p} ✓`;
+  }
+  buildWhyItWorks() {
+    return 'Passing BOTH Relation 1 (sum = −b/a) and Relation 2 (product = c/a) gives a 100% mathematical guarantee that your two zeros α and β are completely exact.';
+  }
+  buildCheckpoint(ctx) {
+    const { prodFrac, c, a } = ctx.derived;
+    const wrongSign = MathToolkit.makeFrac(-c, a);
+    return {
+      type: 'rational',
+      question: `What exact value do BOTH sides (α × β and c/a) equal?`,
+      placeholder: prodFrac.d > 1 ? 'e.g. -1/2' : 'e.g. -10',
+      correctFrac: prodFrac,
+      misconceptions: {
+        [MathToolkit.fracPlain(wrongSign)]: `Check the sign! Unlike −b/a, Relation 2 is +c/a (no extra minus sign in front). So c/a = ${c}/${a} = ${MathToolkit.fracPlain(prodFrac)}.`
+      }
+    };
+  }
+  buildHints(ctx) {
+    const { alpha, beta, a, c, prodFrac } = ctx.derived;
+    return [
+      { tag: 'Recall Formula', q: 'Does Relation 2 (c/a) have a minus sign in front like −b/a?', a: 'No! Relation 2 is plain c/a.' },
+      { tag: 'Compute LHS', q: `Multiply the two zeros: what is ${MathToolkit.fracPlain(alpha)} × ${MathToolkit.fracPlainBracket(beta)}?`, a: `LHS = ${MathToolkit.fracPlain(prodFrac)}.` },
+      { tag: 'Compute RHS', q: `Now simplify c/a = ${c}/${a}:`, a: `RHS = ${MathToolkit.fracPlain(prodFrac)}.` },
+      { tag: 'Confirm Match', q: 'What exact verified number do both sides equal?', a: `Both LHS and RHS equal ${MathToolkit.fracPlain(prodFrac)}.` }
+    ];
+  }
+}
+
+class Step_20_FinalConclusion extends BaseMathStep {
+  constructor() {
+    super({
+      stepKey: 'final_conclusion',
+      ruleName: 'Final Answer & Complete Audit',
+      title: 'State the Verified Roots / Zeros Clearly',
+      readOnlyDependencies: ['alpha', 'beta', 'stdPlain', 'sumFrac', 'prodFrac']
+    });
+  }
+  buildWhatWeDo() {
+    return 'Write the final workbook answer clearly, confirming both roots and both verified relations.';
+  }
+  buildVisualHTML(ctx, ui) {
+    const { alpha, beta, variant, sumFrac, prodFrac } = ctx.derived;
+    return `
+      <div style="background:#FFFFFF; border:2px solid var(--ans-border); border-radius:12px; padding:16px;">
+        <div class="math-sub" style="margin-top:0; margin-bottom:10px;">Original Question: <strong>${variant.promptHTML}</strong></div>
+        <div class="math-big" style="font-family:var(--font-sans); font-size:1.3rem;">
+          <strong>Ans:</strong> Roots / Zeros are ${ui.boxed(ui.fracHTML(alpha))} and ${ui.boxed(ui.fracHTML(beta))}
+        </div>
+        <div class="math-sub" style="margin-top:10px;">
+          Relation 1 (&alpha; + &beta; = −b/a = <strong>${MathToolkit.fracPlain(sumFrac)}</strong>) ✓ &nbsp;|&nbsp;
+          Relation 2 (&alpha;&beta; = c/a = <strong>${MathToolkit.fracPlain(prodFrac)}</strong>) ✓
+        </div>
+      </div>
+    `;
+  }
+  buildSummaryResult(ctx) {
+    return `Roots/Zeros are ${MathToolkit.fracPlain(ctx.derived.alpha)} and ${MathToolkit.fracPlain(ctx.derived.beta)}`;
+  }
+  buildWhyItWorks() {
+    return 'Finishing with a clean final statement—after verifying both α + β = −b/a and αβ = c/a—builds exam-proof confidence that your roots are 100% accurate.';
+  }
+  buildCheckpoint(ctx) {
+    const { alpha, beta } = ctx.derived;
+    const aStr = MathToolkit.fracPlain(alpha);
+    const bStr = MathToolkit.fracPlain(beta);
+    const negA = MathToolkit.fracPlain(MathToolkit.negFrac(alpha));
+    const negB = MathToolkit.fracPlain(MathToolkit.negFrac(beta));
+    return {
+      type: 'choice',
+      question: 'Final Verification Check: Which pair states our exact verified roots/zeros?',
+      options: [
+        { label: `Roots / Zeros are ${aStr} and ${bStr}`, value: 'ok' },
+        { label: `Roots / Zeros are ${negA} and ${negB}`, value: 'flipped_both' },
+        { label: `Roots / Zeros are ${negA} and ${bStr}`, value: 'flipped_one' }
+      ],
+      correctValue: 'ok',
+      misconceptions: {
+        flipped_both: `Careful! Those have the opposite signs of our roots (like the numbers inside the brackets before solving = 0). Our verified zeros are ${aStr} and ${bStr}.`,
+        flipped_one: `Check α from Step ${ctx.getDisplayNumber('solve_alpha')}! Its verified value is ${aStr}, not ${negA}.`
+      }
+    };
+  }
+  buildHints(ctx) {
+    const { alpha, beta, sumFrac, prodFrac } = ctx.derived;
+    const aStr = MathToolkit.fracPlain(alpha);
+    const bStr = MathToolkit.fracPlain(beta);
+    const s18 = ctx.getDisplayNumber('verify_sum_relation');
+    const s19 = ctx.getDisplayNumber('verify_prod_relation');
+    return [
+      { tag: 'Check Sum Verification', q: `In Step ${s18}, what did our two zeros add up to?`, a: `${aStr} + ${MathToolkit.fracPlainBracket(beta)} = ${MathToolkit.fracPlain(sumFrac)}, matching −b/a.` },
+      { tag: 'Check Product Verification', q: `In Step ${s19}, what did our two zeros multiply to?`, a: `${aStr} × ${MathToolkit.fracPlainBracket(beta)} = ${MathToolkit.fracPlain(prodFrac)}, matching c/a.` },
+      { tag: 'Confirm Final Statement', q: 'So which exact pair is our verified final answer?', a: `Roots / Zeros are ${aStr} and ${bStr}.` }
+    ];
+  }
+}
+
+/* ================= [MODULE: StepRegistry] ================= */
+class StepRegistry {
+  constructor(stepInstances) {
+    this.steps = Object.freeze([...stepInstances]);
+    this.keyToIndex = new Map();
+    this.steps.forEach((s, idx) => {
+      if (this.keyToIndex.has(s.stepKey)) throw new Error(`Duplicate stepKey: ${s.stepKey}`);
+      this.keyToIndex.set(s.stepKey, idx);
+    });
+  }
+  getTotalSteps() { return this.steps.length; }
+  getStepAt(index) { return this.steps[index]; }
+  getDisplayNumber(stepKey) {
+    const idx = this.keyToIndex.get(stepKey);
+    if (idx === undefined) throw new Error(`Unknown stepKey in getDisplayNumber: ${stepKey}`);
+    return idx + 1;
+  }
+}
+
+/* ================= [MODULE: HintEngine] ================= */
+const HintEngine = Object.freeze({
+  renderTrailHTML(hints, revealedCount) {
+    if (revealedCount <= 0) return '';
+    const total = hints.length;
+    const items = hints.slice(0, revealedCount).map((h, idx) => {
+      const isLatest = idx === revealedCount - 1;
+      return `
+        <div class="hint-item ${isLatest ? 'is-latest' : ''}">
+          <div class="hint-meta">Hint ${idx + 1} of ${total} &middot; ${h.tag}</div>
+          <p class="hint-q">Q: ${h.q}</p>
+          <p class="hint-a">A: ${h.a}</p>
+        </div>
+      `;
+    }).join('');
+    return `<div class="hint-panel" data-region="hint-panel">${items}</div>`;
+  }
+});
+
+/* ================= [MODULE: StorageService] ================= */
+const StorageService = Object.freeze({
+  load(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return { completed: 0, streak: 0 };
+      const parsed = JSON.parse(raw);
+      return { completed: Number(parsed.completed) || 0, streak: Number(parsed.streak) || 0 };
+    } catch (e) {
+      return { completed: 0, streak: 0 };
+    }
+  },
+  save(key, stats) {
+    try { localStorage.setItem(key, JSON.stringify(stats)); } catch (e) {}
+  }
+});
+
+/* ================= [MODULE: StateManager] ================= */
+class StateManager {
+  constructor() {
+    this.ctx = null;
+    this.currentIndex = 0;
+    this.mode = CONFIG.defaultMode;
+    this.completedProblem = false;
+    this.solvedKeys = new Set();
+    this.hintTierByKey = {};
+    this.whyOpenByKey = {};
+    this.feedbackByKey = {};
+    this.selectedChoiceByKey = {};
+    this.stats = StorageService.load(CONFIG.storageKey);
+  }
+  startNewProblem(ctx) {
+    this.ctx = ctx;
+    this.currentIndex = 0;
+    this.completedProblem = false;
+    this.solvedKeys = new Set();
+    this.hintTierByKey = {};
+    this.whyOpenByKey = {};
+    this.feedbackByKey = {};
+    this.selectedChoiceByKey = {};
+  }
+  isSolved(stepKey) { return this.solvedKeys.has(stepKey); }
+  markSolved(stepKey) { this.solvedKeys.add(stepKey); }
+  getHintTier(stepKey) { return this.hintTierByKey[stepKey] || 0; }
+  advanceHint(stepKey, totalHints) {
+    const cur = this.getHintTier(stepKey);
+    const next = Math.min(cur + 1, totalHints);
+    this.hintTierByKey[stepKey] = next;
+    if (next >= totalHints) {
+      this.markSolved(stepKey);
+      this.feedbackByKey[stepKey] = { ok: true, msg: 'All hints unlocked with zero penalty. Click Next Step whenever you are ready.' };
+    }
+  }
+  toggleWhy(stepKey) { this.whyOpenByKey[stepKey] = !this.whyOpenByKey[stepKey]; }
+  completeProblem() {
+    if (!this.completedProblem) {
+      this.completedProblem = true;
+      this.stats.completed += 1;
+      this.stats.streak += 1;
+      StorageService.save(CONFIG.storageKey, this.stats);
+    }
+  }
+}
+
+/* ================= [MODULE: UIRenderer] ================= */
+const UIRenderer = Object.freeze({
+  renderShell(state, registry) {
+    const ctx = state.ctx;
+    const total = registry.getTotalSteps();
+
+    document.getElementById('stat-completed').textContent = `Completed: ${state.stats.completed}`;
+    document.getElementById('stat-streak').textContent = `Streak: ${state.stats.streak}`;
+
+    const banner = document.getElementById('problem-banner');
+    banner.setAttribute('data-problem-id', ctx.problemId);
+    document.getElementById('problem-statement').innerHTML =
+      `Find the zeros of <span class="tok tok-a">${ctx.derived.variant.promptHTML}</span> and verify the coefficient relations.`;
+    document.getElementById('problem-variant-badge').innerHTML =
+      `<span class="variant-pill">${ctx.derived.variant.label}</span>`;
+
+    const shownNum = state.completedProblem ? total : state.currentIndex + 1;
+    const pct = Math.round((shownNum / total) * 100);
+    document.getElementById('progress-text').textContent = state.completedProblem
+      ? `All ${total} Steps Completed!`
+      : `Step ${shownNum} of ${total}`;
+    document.getElementById('progress-pct').textContent = `${pct}%`;
+    document.getElementById('progress-fill').style.width = `${pct}%`;
+
+    const auditTrail = document.getElementById('audit-trail');
+    const auditList = document.getElementById('audit-list');
+    const doneCount = state.completedProblem ? total : state.currentIndex;
+
+    if (doneCount === 0) {
+      auditTrail.classList.add('hidden');
+    } else {
+      auditTrail.classList.remove('hidden');
+      const rows = [];
+      for (let i = 0; i < doneCount; i++) {
+        const s = registry.getStepAt(i);
+        rows.push(`
+          <div class="completed-step" data-step-key="${s.stepKey}">
+            <span class="completed-step-title">✓ Step ${i + 1}: ${s.title}</span>
+            <span class="completed-step-result">${s.buildSummaryResult(ctx)}</span>
+          </div>
+        `);
+      }
+      auditList.innerHTML = rows.join('');
+    }
+  },
+
+  renderActiveStepCard(state, registry, step, vm) {
+    const total = registry.getTotalSteps();
+    const num = state.currentIndex + 1;
+    const isFirst = state.currentIndex === 0;
+    const isLast = state.currentIndex === total - 1;
+    const solved = state.isSolved(vm.stepKey);
+    const needUnlock = state.mode === 'practice' && !solved;
+    const hintTier = state.getHintTier(vm.stepKey);
+    const totalHints = vm.checkpoint.hints.length;
+    const whyOpen = !!state.whyOpenByKey[vm.stepKey];
+    const fb = state.feedbackByKey[vm.stepKey];
+    const picked = state.selectedChoiceByKey[vm.stepKey];
+
+    let checkpointHTML = '';
+    if (state.mode === 'practice') {
+      const cp = vm.checkpoint;
+      let controls = '';
+      if (cp.type === 'choice') {
+        controls = `<div class="choice-row">` + cp.options.map((opt) => {
+          let cls = 'choice-btn';
+          if (picked === String(opt.value)) {
+            cls += (String(opt.value) === String(cp.correctValue)) ? ' correct' : ' wrong';
+          }
+          return `<button type="button" class="${cls}" data-choice-val="${opt.value}">${opt.label}</button>`;
+        }).join('') + `</div>`;
+      } else {
+        controls = `
+          <div class="input-row">
+            <input type="text" inputmode="text" autocomplete="off" class="ans-input" id="practice-input" placeholder="${cp.placeholder || '?'}" aria-label="Your answer">
+            <button type="button" class="btn-primary" id="btn-check-input">Check</button>
+          </div>
+        `;
+      }
+      const fbHTML = fb
+        ? `<div class="feedback-msg ${fb.ok ? 'feedback-ok' : 'feedback-hint'}" data-region="feedback">${fb.msg}</div>`
+        : `<div id="feedback-slot" data-region="feedback"></div>`;
+
+      checkpointHTML = `
+        <div class="checkpoint-box" data-region="checkpoint">
+          <p class="checkpoint-q">Your turn: ${cp.question}</p>
+          ${controls}
+          ${fbHTML}
+        </div>
+      `;
+    }
+
+    const hintBtnLabel = hintTier === 0
+      ? `Need a Hint? (0/${totalHints})`
+      : (hintTier < totalHints ? `Show Next Hint (${hintTier}/${totalHints})` : `All Hints Shown (${totalHints}/${totalHints})`);
+
+    return `
+      <article class="step-card step--${vm.stepKey}"
+        data-region="step-card"
+        data-step-key="${vm.stepKey}"
+        data-step-num="${num}"
+        data-step-total="${total}"
+        data-step-version="${vm.version}">
+        <div class="step-badge-row" data-region="badge-row">
+          <span class="step-badge">Step ${num} of ${total}</span>
+          <span class="rule-chip">${vm.ruleName}</span>
+        </div>
+        <h2 class="step-title" data-region="title">${vm.title}</h2>
+        <p class="what-we-do" data-region="what-we-do">${vm.whatWeDo}</p>
+
+        <div class="math-stage" data-region="math-stage">${vm.visualHTML}</div>
+
+        ${checkpointHTML}
+
+        <div class="helper-row">
+          <button type="button" class="btn-sm" id="btn-why">${whyOpen ? 'Hide Why' : 'Why does this work?'}</button>
+          ${state.mode === 'practice' ? `<button type="button" class="btn-sm" id="btn-hint" ${hintTier >= totalHints ? 'disabled' : ''}>${hintBtnLabel}</button>` : ''}
+        </div>
+
+        ${whyOpen ? `<div class="info-panel" data-region="why-panel"><strong>Why:</strong> ${vm.whyItWorks}</div>` : ''}
+        ${HintEngine.renderTrailHTML(vm.checkpoint.hints, hintTier)}
+
+        <div class="nav-footer" data-region="nav-footer">
+          <button type="button" id="btn-prev" ${isFirst ? 'disabled' : ''}>&larr; Previous Step</button>
+          <button type="button" id="btn-next" class="btn-primary" ${needUnlock ? 'disabled' : ''}>
+            ${isLast ? 'Finish Problem ✓' : 'Next Step &rarr;'}
+          </button>
+        </div>
+      </article>
+    `;
+  },
+
+  renderSummaryHTML(ctx, totalSteps) {
+    const d = ctx.derived;
+    return `
+      <div class="summary-card">
+        <h2>Well Done! All ${totalSteps} Steps Mastered</h2>
+        <p style="margin:0; color:var(--text-muted);">You converted the quadratic, split the middle term with the AC-method, solved both zeros, and verified both coefficient relations.</p>
+        <table class="summary-table">
+          <tr><th>Original Question</th><td>${d.variant.promptPlain}</td></tr>
+          <tr><th>Standard Form</th><td>${d.stdPlain} = 0 (a = ${d.a}, b = ${d.b}, c = ${d.c})</td></tr>
+          <tr><th>AC Product &amp; Primes</th><td>ac = ${d.ac} &nbsp;|&nbsp; |ac| = ${d.primes.join(' × ')}</td></tr>
+          <tr><th>Winning Group Split</th><td>${MathToolkit.signedStr(d.m)} and ${MathToolkit.signedStr(d.n)} (sum = ${d.b})</td></tr>
+          <tr><th>Factored Form</th><td>(${d.factor1})(${d.factor2}) = 0</td></tr>
+          <tr><th>Zeros / Roots</th><td>&alpha; = ${MathToolkit.fracPlain(d.alpha)}, &nbsp; &beta; = ${MathToolkit.fracPlain(d.beta)}</td></tr>
+          <tr><th>Relation 1 (&alpha; + &beta; = −b/a)</th><td>${MathToolkit.fracPlain(d.sumFrac)} = ${MathToolkit.fracPlain(d.sumFrac)} (Verified ✓)</td></tr>
+          <tr><th>Relation 2 (&alpha;&beta; = c/a)</th><td>${MathToolkit.fracPlain(d.prodFrac)} = ${MathToolkit.fracPlain(d.prodFrac)} (Verified ✓)</td></tr>
+        </table>
+        <div class="btn-group" style="justify-content:center; margin-top:16px;">
+          <button type="button" class="btn-primary" id="btn-summary-new">Practice Another (New Numbers)</button>
+          <button type="button" id="btn-summary-review">Review Steps Again</button>
+        </div>
+      </div>
+    `;
+  },
+
+  renderErrorBoundary(step, index, total, problemId, err) {
+    return `
+      <article class="error-boundary-card">
+        <h3 style="margin-top:0;">Step Error Boundary Triggered</h3>
+        <p><strong>Step:</strong> ${index + 1} of ${total} (<code>${step.stepKey}</code> v${step.version})<br>
+        <strong>Problem ID:</strong> <code>${problemId}</code><br>
+        <strong>Message:</strong> ${err.message}</p>
+        <div class="nav-footer">
+          <button type="button" id="btn-prev" ${index === 0 ? 'disabled' : ''}>&larr; Previous Step</button>
+          <button type="button" id="btn-next" class="btn-primary">Skip Step &rarr;</button>
+        </div>
+      </article>
+    `;
+  }
+});
+
+/* ================= [MODULE: GameController] ================= */
+class GameController {
+  constructor() {
+    this.registry = new StepRegistry([
+      new Step_01_ReadProblem(),
+      new Step_02_MoveToOneSide(),
+      new Step_03_StandardOrder(),
+      new Step_04_ExtractA(),
+      new Step_05_ExtractB(),
+      new Step_06_ExtractC(),
+      new Step_07_ComputeAC(),
+      new Step_08_ACSignRule(),
+      new Step_09_PrimeFactorize(),
+      new Step_10_FormGroupsSplit(),
+      new Step_11_SplitMiddleTerm(),
+      new Step_12_FactorFirstPair(),
+      new Step_13_FactorSecondPair(),
+      new Step_14_CommonBinomial(),
+      new Step_15_ZeroProductSplit(),
+      new Step_16_SolveAlpha(),
+      new Step_17_SolveBeta(),
+      new Step_18_VerifySumRelation(),
+      new Step_19_VerifyProdRelation(),
+      new Step_20_FinalConclusion()
+    ]);
+    this.state = new StateManager();
+    this.forcedVariant = 'random';
+  }
+
+  init() {
+    document.getElementById('btn-mode-guided').addEventListener('click', () => this.setMode('guided'));
+    document.getElementById('btn-mode-practice').addEventListener('click', () => this.setMode('practice'));
+    document.getElementById('btn-new-top').addEventListener('click', () => this.startNewProblem(false));
+    document.getElementById('btn-settings-toggle').addEventListener('click', () => {
+      document.getElementById('settings-drawer').classList.toggle('hidden');
+    });
+    document.getElementById('variant-select').addEventListener('change', (e) => {
+      this.forcedVariant = e.target.value;
+      this.startNewProblem(false);
+    });
+    document.getElementById('btn-load-pdf').addEventListener('click', () => this.startNewProblem(true));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || this.state.completedProblem) return;
+      if (e.key === 'ArrowRight' || (e.key === 'Enter' && e.target.tagName !== 'BUTTON')) {
+        const nextBtn = document.getElementById('btn-next');
+        if (nextBtn && !nextBtn.disabled) nextBtn.click();
+      } else if (e.key === 'ArrowLeft') {
+        const prevBtn = document.getElementById('btn-prev');
+        if (prevBtn && !prevBtn.disabled) prevBtn.click();
+      }
+    });
+
+    this.startNewProblem(false);
+  }
+
+  startNewProblem(loadClassic = false) {
+    const params = MathToolkit.generateProblem(this.forcedVariant, loadClassic);
+    const ctx = createProblemContext(params, this.registry);
+    this.state.startNewProblem(ctx);
+    this.render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  setMode(newMode) {
+    this.state.mode = newMode;
+    document.getElementById('btn-mode-guided').classList.toggle('active', newMode === 'guided');
+    document.getElementById('btn-mode-practice').classList.toggle('active', newMode === 'practice');
+    this.render();
+  }
+
+  render() {
+    UIRenderer.renderShell(this.state, this.registry);
+    const activeArea = document.getElementById('active-step-area');
+    const summaryArea = document.getElementById('summary-area');
+
+    if (this.state.completedProblem) {
+      activeArea.classList.add('hidden');
+      summaryArea.classList.remove('hidden');
+      summaryArea.innerHTML = UIRenderer.renderSummaryHTML(this.state.ctx, this.registry.getTotalSteps());
+      document.getElementById('btn-summary-new').addEventListener('click', () => this.startNewProblem(false));
+      document.getElementById('btn-summary-review').addEventListener('click', () => {
+        this.state.completedProblem = false;
+        this.state.currentIndex = 0;
+        this.render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      return;
+    }
+
+    summaryArea.classList.add('hidden');
+    activeArea.classList.remove('hidden');
+
+    const step = this.registry.getStepAt(this.state.currentIndex);
+    try {
+      const vm = step.buildViewModel(this.state.ctx, MathNotationRenderer);
+      activeArea.innerHTML = UIRenderer.renderActiveStepCard(this.state, this.registry, step, vm);
+      this.bindStepEvents(step, vm);
+    } catch (err) {
+      activeArea.innerHTML = UIRenderer.renderErrorBoundary(step, this.state.currentIndex, this.registry.getTotalSteps(), this.state.ctx.problemId, err);
+      this.bindFallbackNav();
+    }
+  }
+
+  bindFallbackNav() {
+    const prev = document.getElementById('btn-prev');
+    const next = document.getElementById('btn-next');
+    if (prev) prev.addEventListener('click', () => { if (this.state.currentIndex > 0) { this.state.currentIndex--; this.render(); } });
+    if (next) next.addEventListener('click', () => { if (this.state.currentIndex < this.registry.getTotalSteps() - 1) { this.state.currentIndex++; this.render(); } });
+  }
+
+  bindStepEvents(step, vm) {
+    const isLast = this.state.currentIndex === this.registry.getTotalSteps() - 1;
+
+    document.getElementById('btn-prev').addEventListener('click', () => {
+      if (this.state.currentIndex > 0) {
+        this.state.currentIndex -= 1;
+        this.render();
+      }
+    });
+
+    document.getElementById('btn-next').addEventListener('click', () => {
+      if (isLast) {
+        this.state.completeProblem();
+        this.render();
+        document.getElementById('summary-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        this.state.currentIndex += 1;
+        this.render();
+        document.getElementById('active-step-area').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+
+    document.getElementById('btn-why').addEventListener('click', () => {
+      this.state.toggleWhy(vm.stepKey);
+      this.render();
+    });
+
+    const hintBtn = document.getElementById('btn-hint');
+    if (hintBtn) {
+      hintBtn.addEventListener('click', () => {
+        this.state.advanceHint(vm.stepKey, vm.checkpoint.hints.length);
+        this.render();
+      });
+    }
+
+    if (this.state.mode === 'practice') {
+      if (vm.checkpoint.type === 'choice') {
+        document.querySelectorAll('[data-choice-val]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const val = btn.getAttribute('data-choice-val');
+            const res = step.evaluate(val, this.state.ctx);
+            this.state.selectedChoiceByKey[vm.stepKey] = val;
+            this.state.feedbackByKey[vm.stepKey] = { ok: res.ok, msg: res.feedbackMessage };
+            if (res.ok) this.state.markSolved(vm.stepKey);
+            this.render();
+          });
+        });
+      } else {
+        const submit = () => {
+          const inp = document.getElementById('practice-input');
+          const res = step.evaluate(inp.value, this.state.ctx);
+          this.state.feedbackByKey[vm.stepKey] = { ok: res.ok, msg: res.feedbackMessage };
+          if (res.ok) this.state.markSolved(vm.stepKey);
+          this.render();
+          const newInp = document.getElementById('practice-input');
+          if (newInp && !res.ok) { newInp.value = inp.value; newInp.focus(); }
+        };
+        document.getElementById('btn-check-input').addEventListener('click', submit);
+        document.getElementById('practice-input').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') submit();
+        });
+      }
+    }
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const controller = new GameController();
+  controller.init();
+});
+</script>
+</body>
+</html>
